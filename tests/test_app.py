@@ -1375,6 +1375,8 @@ async def first_run_setup_flow(ctx):
     await pg.click("[data-w-bill=rent]"); await pg.fill("[data-w-amt=rent]", "1500"); await pg.click("[data-setup] .wiz-bar [data-w-next]"); await pg.wait_for_timeout(150)
     assert "1 · £1,500" in await text(pg, "[data-setup]")
     await pg.click("[data-setup] .wiz-bar [data-w-finish]"); await pg.wait_for_timeout(200)
+    rd = await pg.inner_text(".ready-sheet"); assert "£1,860" in rd and "£4,200" in rd and "−£1,500" in rd and "−£840" in rd, rd   # the number straight away, and how it adds up
+    await pg.click("[data-ready-ok]"); await pg.wait_for_timeout(100); assert await pg.locator(".ready-sheet").count() == 0
     st = await state(pg)
     assert st["income"] == 4200 and st["cur"] == "GBP" and st["example"] is False and [e["amount"] for e in st["expenses"]] == [1500] and st["subs"] == []
     assert await pg.locator("#tabbar").is_visible() and "£1,860" in await tc(pg, "[data-out=headline]")   # 4,200 in, 1,500 rent, 20% held as everyday money
@@ -1390,7 +1392,7 @@ async def existing_people_never_see_setup(ctx):
 
 @test
 async def monthly_statements(ctx):
-    pg = await open_app(ctx)
+    pg = await open_app(ctx, at=(2026, 11, 20, 10, 0))   # mid-month: the sample's two example months sit before this one
     st = await state(pg); keys = sorted(st["statements"])
     assert len(keys) == 3 and sum(1 for k in keys if st["statements"][k].get("example")) == 2, keys
     cur = st["statements"][keys[-1]]
@@ -1416,7 +1418,7 @@ async def monthly_statements(ctx):
 
 @test
 async def statement_prints_cleanly(ctx):
-    pg = await open_app(ctx)
+    pg = await open_app(ctx, at=(2026, 11, 20, 10, 0))
     await pg.click("[data-history]"); await pg.locator(".stmt-row").first.click(); await pg.wait_for_timeout(150)
     await pg.emulate_media(media="print")
     hidden = await pg.evaluate("['.app-header','#tabbar','.no-print'].map(s => getComputedStyle(document.querySelector(s)).display)")
@@ -3514,7 +3516,7 @@ async def data_moves_from_browser_to_home_screen_app(ctx):
 
 @test
 async def explanations_sit_behind_info_buttons_everywhere(ctx):
-    pg = await open_app(ctx)
+    pg = await open_app(ctx, at=(2026, 11, 20, 10, 0))
     async def check(key, words):
         b = pg.locator(f"[data-info={key}]"); assert await b.count() == 1, key
         assert await pg.locator("[data-info-tip]").count() == 0, f"{key}: nothing is open before a tap"
@@ -5489,7 +5491,7 @@ async def contacts_from_phone_picker_and_app(ctx):
 
 @test
 async def other_income_counts_and_logs(ctx):
-    pg = await open_app(ctx)
+    pg = await open_app(ctx, at=(2026, 11, 16, 10, 0))   # a Monday mid-month: Friday's pay is in the next 7 days
     base = money(await text(pg, "[data-out=headline] .big"))
     await pg.click("[data-inc-add]"); f = pg.locator("form[data-form=income]")
     await f.locator("button[type=submit]").click(); assert "where the money comes from" in await pg.inner_text("#toast")
@@ -5764,12 +5766,51 @@ async def business_split_pay_rules_and_profit_report(ctx):
     assert not pg.errors, pg.errors
 
 @test
+async def a_free_trial_is_free_until_it_ends_and_asks_before(ctx):
+    pg = await open_app(ctx, at=(2026, 11, 28, 10, 0)); await pg.add_init_script("window.KEEPWISE_TEST_HOOK = true"); await pg.reload(); await pg.wait_for_timeout(500); await tab(pg, "subs")
+    cost = "(() => { const K = window.__kw, C = K.compute(); return C.liveSubs.reduce((a, s) => a + K.subCostIn(s, C.planKey), 0); })()"
+    before = await pg.evaluate(cost)
+    await pg.click("text=Add a subscription"); f = pg.locator("form[data-form=addSub]")
+    assert await f.locator("[data-trial-end]").is_hidden(), "the end date only shows for a trial"
+    await f.locator("[name=name]").fill("Peacock"); await f.locator("[name=price]").fill("9.99")
+    await f.locator("[name=trial][value=yes]").check(force=True); await f.locator("[name=trialEnd]").fill("2026-12-03")
+    await f.locator("button[type=submit]").click(); await pg.wait_for_timeout(250)
+    x = [s for s in (await state(pg))["subs"] if s["name"] == "Peacock"][0]
+    assert x["trialEnd"] == "2026-12-03" and x["renewDay"] == 3 and "paidOn" not in x, x
+    after = await pg.evaluate(cost)
+    assert abs(after - before) < 0.01, ("free this month", before, after)
+    assert abs(await pg.evaluate("window.__kw.subCostIn(window.__kw.S.subs.find(s => s.name === 'Peacock'), '2026-12')") - 9.99) < 0.01, "charged the month it ends"
+    card = pg.locator("[data-trial]"); assert await card.count() == 1 and "5 days left" in await card.inner_text()
+    assert "Free trial" in await pg.locator(f"[data-sub={x['id']}]").inner_text()
+    assert await pg.evaluate("(window.__kw.S.remind = {on: true}, window.__kw.trialPlan().length)") == 2, "2 days before and on the day"
+    assert await pg.evaluate("window.__kw.renewPlan().every(r => r.sub.name !== 'Peacock')"), "no second 'still using?' question"
+    await card.locator("[data-trial-drop]").click(); await pg.wait_for_timeout(250)
+    assert [s for s in (await state(pg))["subs"] if s["name"] == "Peacock"][0]["keep"] == "drop" and await pg.locator("[data-trial]").count() == 0
+    assert "cancelled" in await pg.inner_text("#toast")
+    assert not pg.errors, pg.errors
+
+@test
+async def the_rating_ask_waits_for_a_win_and_is_rare(ctx):
+    pg = await open_app(ctx); await pg.add_init_script("window.KEEPWISE_TEST_HOOK = true"); await pg.reload(); await pg.wait_for_timeout(500)
+    assert await pg.evaluate("window.__kw.rateCan()") is False, "the website never asks"
+    await seed(pg, "s.rate = {first: Date.now() - 864e5}")
+    await pg.evaluate("window.KEEPWISE_RATE_TEST = true"); await tab(pg, "subs")
+    await pg.evaluate("(() => { const K = window.__kw; K.S.subs[0].keep = 'drop'; K.save(); })()"); await pg.wait_for_timeout(2200)
+    assert await pg.locator(".rate-ask").count() == 0, "not in the first 3 days"
+    await pg.evaluate("(() => { const K = window.__kw; K.S.rate.first = Date.now() - 5 * 864e5; K.S.subs[1].keep = 'drop'; K.save(); })()"); await pg.wait_for_timeout(2200)
+    assert await pg.locator(".rate-ask").count() == 1, "asks right after a sub is cancelled"
+    await pg.click("[data-rate-no]"); assert await pg.locator(".rate-ask").count() == 0
+    await pg.evaluate("(() => { const K = window.__kw; K.S.subs[2].keep = 'drop'; K.save(); })()"); await pg.wait_for_timeout(2200)
+    assert await pg.locator(".rate-ask").count() == 0, "not again within 60 days"
+    assert not pg.errors, pg.errors
+
+@test
 async def keepwise_never_flags_itself(ctx):
     pg = await open_app(ctx); await tab(pg, "subs")
     flagged = lambda s: re.search(r"Save \$[\d,.]+ a year on unused", s).group(0)
     flag0 = flagged(await text(pg, "[data-out=subsSummary]"))
     await pg.click("text=Add a subscription"); f = pg.locator("form[data-form=addSub]")
-    await f.locator("[name=name]").fill("KeepWise Plus"); await f.locator("[name=price]").fill("15"); await f.locator("[name=last]").fill("2025-01-01"); await f.locator("[name=group]").fill("Video")
+    await f.locator("[name=name]").fill("KeepWise Plus"); await f.locator("[name=price]").fill("15"); await f.locator(".sf-more summary").click(); await f.locator("[name=last]").fill("2025-01-01"); await f.locator("[name=group]").fill("Video")
     await f.locator("button[type=submit]").click(); await pg.wait_for_timeout(150)
     row = pg.locator("[data-sub]", has_text="KeepWise Plus"); t = await row.inner_text()
     assert "Unused for" not in t and "Duplicate" not in t, t
@@ -5781,7 +5822,7 @@ async def keepwise_never_flags_itself(ctx):
 
 @test
 async def chosen_currency_shows_everywhere(ctx):
-    pg = await open_app(ctx)
+    pg = await open_app(ctx, at=(2026, 11, 20, 10, 0))
     await showpay(pg) or await pg.select_option("#m-cur", "GBP"); await pg.wait_for_timeout(200)
     async def clean(where):
         v = await pg.evaluate("(() => { const c = document.querySelector('#view').cloneNode(true); c.querySelectorAll('.es-stage').forEach(e => e.remove()); return c.textContent; })()")
@@ -6268,7 +6309,7 @@ async def date_fields_open_on_a_tap_and_keep_to_sensible_limits(ctx):
     await tab(pg, "subs"); await pg.click("text=Add a subscription"); f = "form[data-form=addSub] "
     assert await pg.locator(f + "[data-renew-mo]").is_visible() and not await pg.locator(f + "[data-renew-yr]").is_visible()
     opts = await pg.locator(f + "[name=renewDay] option").all_inner_texts(); assert opts[0] == "Pick a day" and opts[1] == "1st of each month" and opts[31] == "31st of each month" and len(opts) == 32
-    assert await pg.get_attribute(f + "[name=last]", "max") == today, "last used cannot be ahead of today"
+    await pg.click(f + ".sf-more summary"); assert await pg.get_attribute(f + "[name=last]", "max") == today, "last used cannot be ahead of today"
     await check_opens(f + "[name=last]")
     await pg.fill(f + "[name=last]", future); await pg.locator(f + "[name=last]").dispatch_event("change"); await pg.wait_for_timeout(100)
     assert await pg.input_value(f + "[name=last]") == today and "has not happened yet" in await pg.inner_text("#toast")

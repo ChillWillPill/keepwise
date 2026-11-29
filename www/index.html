@@ -58,7 +58,8 @@ try { var kp = location.pathname.replace(/\/index\.html$/, "").replace(/\/+$/, "
 .sh-big{display:flex;flex-wrap:wrap;align-items:baseline;min-width:0;font:800 clamp(1.8rem,10vw,2.6rem)/1.1 var(--display);color:#fff}.sh-big small{font-size:1rem;font-weight:600;opacity:.75;margin-left:4px}
 .sh-yr{margin:0;font-size:.88rem;color:rgba(255,255,255,.85)}.sh-yr b{color:#fff}
 .subs-hero .ss-bar{height:8px;margin:8px 0 4px;background:rgba(255,255,255,.12)}
-.sh-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
+.sh-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sf-more{border-top:1px solid var(--line,rgba(127,127,127,.2));padding-top:10px}.sf-more summary{cursor:pointer;font-weight:600;color:var(--green);list-style:none;padding:4px 0}.sf-more summary::-webkit-details-marker{display:none}.sf-more summary::before{content:"+ "}.sf-more[open] summary::before{content:"− "}.sf-more[open] summary{margin-bottom:8px}
 .sh-tiles>*{all:unset;box-sizing:border-box;background:rgba(255,255,255,.12);border-radius:14px;padding:9px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
 .sh-tiles button{cursor:pointer}.sh-tiles small{font-size:.76rem;color:rgba(255,255,255,.8)}.sh-tiles b{font-size:1.02rem;color:#fff;white-space:nowrap}
 .sh-save{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:6px;background:#fff;color:#4b2fa0;border-radius:14px;padding:11px 14px;font-weight:700;font-size:.9rem}
@@ -68,6 +69,19 @@ try { var kp = location.pathname.replace(/\/index\.html$/, "").replace(/\/+$/, "
 .sub-sub{display:block;font-size:.8rem;line-height:1.35;color:var(--muted)}.sub-t .sub-flags{margin-left:0}.sub-sub>*{display:inline}.sub-sub>*+*::before{content:" · ";color:var(--muted)}
 .sub-sub .renew-btn{font-size:.8rem}.sub-sub .renew-btn.add{color:var(--muted)}
 .sub-flags .sub-tag{display:inline-block;white-space:nowrap;margin-top:3px;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:8px;background:var(--rust-soft);color:var(--rust)}.sub-tag.grey{background:var(--chip);color:var(--muted)}
+.trial-card{display:flex;flex-direction:column;gap:10px}.tr-top{display:flex;gap:12px;align-items:center}.tr-top b{display:block}.tr-top small{color:var(--muted);font-size:.84rem}
+.tr-pill{align-self:flex-start;font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:9px;background:color-mix(in srgb,var(--gold,#c9952b) 18%,transparent);color:color-mix(in srgb,var(--gold,#c9952b) 70%,var(--ink))}
+.tr-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.trial-card p{margin:0}
+.sub-flags .sub-tag.trial{background:color-mix(in srgb,var(--gold,#c9952b) 18%,transparent);color:color-mix(in srgb,var(--gold,#c9952b) 70%,var(--ink))}
+.sf-trial{display:flex}.sf-trial label{flex:1;position:relative}.sf-trial input{position:absolute;opacity:0}.sf-trial span{display:block;text-align:center;padding:9px 6px;border-radius:12px;font-weight:600;font-size:.9rem;cursor:pointer}.sf-trial input:checked+span{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12);color:var(--ink)}
+.rate-ask{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:1000;background:var(--card);color:var(--ink);border-radius:20px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.25);border:1.5px solid color-mix(in srgb,var(--green) 30%,transparent);max-width:440px;margin:0 auto}
+.rate-ask p{margin:3px 0 0;color:var(--muted);font-size:.88rem}.ra-stars{font-size:1.6rem;letter-spacing:4px;color:#e3a72f;margin-top:6px}.ra-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.ready-wrap{position:fixed;inset:0;z-index:1000;background:rgba(10,20,15,.45);display:flex;align-items:flex-end;justify-content:center}
+.ready-sheet{width:100%;max-width:480px;background:var(--bg);color:var(--ink);border-radius:26px 26px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px}
+.rd-h{margin:0;font:800 1.4rem/1.2 var(--display)}
+.rd-hero{background:linear-gradient(160deg,#0f7a55,#0b5e42);color:#fff;border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:4px}.rd-hero small{font-size:.75rem;font-weight:700;letter-spacing:.08em;opacity:.85}.rd-hero>b{font:800 2.6rem/1.1 var(--display)}.rd-hero span{font-size:.9rem;opacity:.92}.rd-hero span b{font-weight:700}
+.rd-lines{background:var(--card);border-radius:18px;padding:4px 16px}.rd-lines div{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line,rgba(127,127,127,.18))}.rd-lines div:last-child{border:0}
+.rd-note{margin:0;font-size:.86rem;color:var(--muted)}
 /* Home: three answers */
 [data-out="home"]{display:flex;flex-direction:column;gap:14px}
 .card.home-left{background:var(--green);color:#fff;border:0;border-radius:24px;padding:22px 22px 18px;display:flex;flex-direction:column;gap:6px}
@@ -862,7 +876,7 @@ details summary::-webkit-details-marker{display:none}
 .bill-spends{margin-top:8px;display:flex;flex-direction:column;gap:2px;max-width:320px}.bs-row{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line)}.sub-row{display:flex;flex-direction:column;gap:8px}.sub-top{display:grid;grid-template-columns:40px minmax(0,1fr) auto 22px;column-gap:12px;align-items:start;cursor:pointer}
 .sub-ic{width:40px;height:40px;border-radius:12px;background:var(--chip);display:grid;place-items:center;font-size:20px;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;margin-top:1px}
 .sub-t{min-width:0;display:flex;flex-direction:column;gap:2px}.sub-v{text-align:right}.sub-chev{appearance:none;border:0;background:none;color:var(--muted);padding:0;margin-top:10px;cursor:pointer;display:grid;place-items:center}.sub-chev svg{width:18px;height:18px;transition:transform .15s}.sub-chev[aria-expanded=true] svg{transform:rotate(90deg)}
-.sub-flags,.sub-acts,.sub-row>.renew-set,.sub-row>.drop-help{margin-left:52px}.sub-acts{justify-content:space-between;flex-wrap:wrap;gap:10px}
+.sub-flags,.sub-acts,.sub-row>.renew-set,.sub-row>.drop-help,.sub-row>.cancel-any{margin-left:52px}.sub-acts{justify-content:space-between;flex-wrap:wrap;gap:10px}
 .note-ic{position:relative;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none}.note-ic svg{width:18px;height:18px}.note-ic .note-dot{position:absolute;top:-3px;right:-3px;margin:0;border:2px solid var(--card)}
 .nk-bill{background:color-mix(in srgb,#3e7bc4 16%,var(--card));color:#3e7bc4}.nk-sub{background:color-mix(in srgb,var(--gold,#b08a3e) 18%,var(--card));color:var(--gold,#b08a3e)}.nk-in{background:var(--green-soft);color:var(--green)}
 .nk-warn{background:color-mix(in srgb,var(--bad,#b5523a) 14%,var(--card));color:var(--bad,#b5523a)}.nk-loan{background:color-mix(in srgb,var(--gold,#b08a3e) 14%,var(--card));color:color-mix(in srgb,var(--gold,#b08a3e) 75%,var(--ink))}.nk-split{background:color-mix(in srgb,#7d64b0 16%,var(--card));color:#7d64b0}
@@ -2066,6 +2080,32 @@ const SKINS = [["classic", "KeepWise", "Mint Pop: bright and fresh, the default"
 const SKIN_MAP = {simple: "classic", ledger: "mocha", blue: "ocean", plum: "rose", sand: "mocha", slate: "midnight", forest: "classic"};   // themes that were folded into the seven
 const skinNow = () => { const k = SKIN_MAP[S.skin] || S.skin; return SKINS.some(x => x[0] === k) ? k : "classic"; };
 // A native plugin of the Android app: Capacitor.Plugins holds them (registerPlugin only exists when @capacitor/core is bundled)
+// Ask for a store rating only right after a win (a subscription cancelled, the 10th spend logged, a month closed with
+// money kept), never in the first 3 days, at most once every 60 days, and never again after "Rate it".
+const rateCan = () => !!(window.KEEPWISE_RATE_TEST || (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() && window.Capacitor.getPlatform && window.Capacitor.getPlatform() === "android"));
+function rateWatch(){ try { const R = S.rate || (S.rate = {first: Date.now()}), d = S.subs.filter(x => x.keep === "drop").length, n = (S.spends || []).length;
+  if (R.d == null){ R.d = d; R.n = n; return; }
+  if (d > R.d || (R.n < 10 && n >= 10)) rateSoon(); R.d = d; R.n = n; } catch(e){} }
+function rateSoon(){ const R = S.rate || {}, now = Date.now();
+  if (!rateCan() || R.done || now - (R.first || now) < 3 * DAY || (R.last && now - R.last < 60 * DAY)) return;
+  R.last = now; setTimeout(rateShow, 1800); }
+function rateShow(){ if (document.querySelector(".rate-ask")) return; const el = document.createElement("div"); el.className = "rate-ask"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Rate KeepWise");
+  el.innerHTML = `<b>Is KeepWise helping you keep more?</b><p>A quick rating helps other people find it.</p><div class="ra-stars" aria-hidden="true">★★★★★</div><div class="ra-btns"><button type="button" class="btn primary" data-rate-go>Rate it</button><button type="button" class="btn" data-rate-no>Not now</button></div>`;
+  el.addEventListener("click", e => { if (e.target.closest("[data-rate-go]")) rateGo(); else if (e.target.closest("[data-rate-no]")) el.remove(); });
+  document.body.appendChild(el); }
+// Right after setup: the number they came for, and how it adds up (the same sum as Why?)
+function readyShow(){ try { if (document.querySelector(".ready-sheet")) return; const C = compute(), M = moneyNow(C), P = C.planPeriod, by = P && P.end ? dayMonth(P.end) : "month end", keep = C.savings;
+  const el = document.createElement("div"); el.className = "ready-wrap"; el.innerHTML = `<div class="ready-sheet" role="dialog" aria-label="Your month">
+    <p class="rd-h">🦉 Here’s your month</p>
+    <div class="rd-hero"><small>${keep >= 0 ? `YOU’LL KEEP BY ${esc(by.toUpperCase())}` : `SHORT BY ${esc(by.toUpperCase())}`}</small><b class="tnum">${fmt(Math.abs(keep))}</b><span>About <b class="tnum">${fmt(M.safe)} a day</b> left to spend on everyday things.</span></div>
+    <div class="rd-lines"><div><span>Coming in</span><b class="tnum">${fmt(C.income)}</b></div><div><span>Bills, cards and loans</span><b class="tnum">${C.needs > 0.004 ? "−" : ""}${fmt(C.needs)}</b></div><div><span>Everyday budget</span><b class="tnum">${Math.max(C.misc, C.envMiscBase) > 0.004 ? "−" : ""}${fmt(Math.max(C.misc, C.envMiscBase))}</b></div></div>
+    <p class="rd-note">Add other bills, cards or loans whenever you like. The more you add, the sharper this number gets.</p>
+    <button type="button" class="btn primary" data-ready-ok>Start using KeepWise</button></div>`;
+  el.addEventListener("click", e => { if (e.target.closest("[data-ready-ok]") || e.target === el) el.remove(); });
+  document.body.appendChild(el); } catch(e){ toast("Your month is ready."); } }
+async function rateGo(){ (S.rate || (S.rate = {})).done = true; save(); const el = document.querySelector(".rate-ask"); if (el) el.remove();
+  try { const R = capPlugin("ReviewBridge"); if (R && R.ask){ await R.ask(); return; } } catch(e){}
+  window.open("https://play.google.com/store/apps/details?id=app.keepwise.money", "_blank"); }
 function capPlugin(n){ const C = window.Capacitor; if (!C) return null; return (C.Plugins && C.Plugins[n]) || (C.registerPlugin ? C.registerPlugin(n) : null); }
 // In the Android app the home screen icon is the owl in the chosen theme's colours (it changes once the app is in the background).
 let iconSent = null;
@@ -2098,7 +2138,7 @@ function applyTheme(){
 matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", applyTheme);
 (S.settlements || (S.settlements = [])).forEach(x => { if (!x.id) x.id = uid(); });
 if (!S.subAskFrom) S.subAskFrom = isoDaysAgo(0);   // "Did it charge you?" asks only about renewals from today on
-const save = () => { if (UI.welcome != null || window.__kwErasing || window.__kwTour) return; recordStatement(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} remindSync(); pushSync(); if (typeof syncSoon === "function") syncSoon(); widgetSoon(); };
+const save = () => { if (UI.welcome != null || window.__kwErasing || window.__kwTour) return; recordStatement(); rateWatch(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} remindSync(); pushSync(); if (typeof syncSoon === "function") syncSoon(); widgetSoon(); };
 // The Android home screen widget: what you'll keep and what's due next, sent to the phone a moment after each change.
 // "Hide the big number" hides it on the widget too. Nothing leaves the phone.
 let widgetT = 0;
@@ -2118,9 +2158,11 @@ function widgetPush(){ try {
   const recent = (S.spends || []).filter(x => +x.amount > 0).slice().sort((a, b) => (b.date || "").localeCompare(a.date || "") || (+b.at || 0) - (+a.at || 0)).slice(0, 3)
     .map(x => { const n = Math.round((todayMid() - isoDate(x.date)) / DAY); return {n: String(x.name || "Spending"), w: n <= 0 ? "Today" : n === 1 ? "Yesterday" : isoDate(x.date).toLocaleDateString("en-US", {month: "short", day: "numeric"}), a: "−" + fmt(+x.amount)}; });
   const weekSum = wo ? `−${fmt(wo)} out` : wi ? "" : "Nothing due", weekInSum = !wi ? "" : `+${short(wi)} in`;
-  W.update({label: C.savings >= 0 ? `You'll keep by ${by}` : `Short by ${by}`, amount: fmt(Math.abs(C.savings)), next, week: JSON.stringify(week), weekSum, weekInSum, recent: JSON.stringify(recent), pct: C.income > 0 ? Math.max(0, Math.min(100, Math.round(C.savings / C.income * 100))) : -1, safe: `Safe today\n${fmt(moneyNow(C).safe)}`, said: String(ASK.last || "").replace(/\s+/g, " ").trim().slice(0, 160), hide: !!S.hideBal, parts: (() => { try { const D = donutParts(false); return JSON.stringify(D.out > 0 ? D.parts.map(x => ({p: Math.round(x.pct * 10) / 10, c: x.keep ? "#FFFFFF" : /^#[0-9a-f]{6}$/i.test(x.color) ? x.color : "#FFFFFF"})) : []); } catch(e){ return "[]"; } })()}).catch(() => {});
+  const lft = r2(C.miscLeft), Mw = moneyNow(C);
+  W.update({label: lft >= 0 ? `Left to spend · ${C.planMonth}` : `Over everyday budget · ${C.planMonth}`, amount: fmt(Math.abs(lft)), next: next || (C.savings >= 0 ? `You'll keep ${fmt(C.savings)} by ${by}` : `Short ${fmt(-C.savings)} by ${by}`), week: JSON.stringify(week), weekSum, weekInSum, recent: JSON.stringify(recent), pct: C.envMiscBase > 0 ? Math.max(0, Math.min(100, Math.round(lft / C.envMiscBase * 100))) : -1, safe: `${fmt(Mw.safe)} a day\n${Mw.daysLeft} day${Mw.daysLeft === 1 ? "" : "s"} left`, said: String(ASK.last || "").replace(/\s+/g, " ").trim().slice(0, 160), hide: !!S.hideBal, parts: (() => { try { const D = donutParts(false); return JSON.stringify(D.out > 0 ? D.parts.map(x => ({p: Math.round(x.pct * 10) / 10, c: x.keep ? "#FFFFFF" : /^#[0-9a-f]{6}$/i.test(x.color) ? x.color : "#FFFFFF"})) : []); } catch(e){ return "[]"; } })()}).catch(() => {});
 } catch(e){} }
 window.kwWidgetPush = widgetPush;
+if (window.KEEPWISE_TEST_HOOK) window.__kw = {get S(){ return S; }, save: () => save(), compute: () => compute(), subCostIn: (x, k) => subCostIn(x, k), trialPlan: () => trialPlan(), renewPlan: () => renewPlan(), rateCan: () => rateCan()};   // tests only
 window.addEventListener("pagehide", save);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden"){ save(); widgetPush(); } });   // the widgets catch up as you leave
 // Back from the email app: if the email was just verified, the profile says so without a tap.
@@ -2145,6 +2187,7 @@ function subsKeep(list){ const p = subPer(list);
 // What a subscription takes out of this month: a monthly one its price; a yearly one its whole price in the month it is
 // charged (the month it was paid, or the month it renews), and nothing in the eleven months between.
 function subCharged(s, k){
+  if (s.trialEnd && periodKeyOfIso(s.trialEnd) > k) return 0;   // still free that month: the first charge is when the trial ends
   if (SUB_WK(s.cycle)){ if (!s.renewDate) return r2(subPerMo(s)); const t = todayMid(), n = subWkDates(s, dayPlus(t, -800), dayPlus(t, 400)).filter(d => inMonth(isoOf(d), k)).length; return r2(n * (+s.price || 0)); }   // each charge that falls in the month
   if (s.cycle !== "yr") return +s.price || 0;
   const r = nextRenewal(s);
@@ -5302,6 +5345,7 @@ V.subs = () => `
   ${subSeg()}${coach("subs", "Pay less for subscriptions")}
   <div class="subs-head"><h1>Subscriptions</h1><button class="icon-btn" type="button" data-import-open aria-label="Find subscriptions in a bank statement" title="Find subscriptions in a bank statement">${STMT_IC}</button></div>
   <div data-out="subsSummary">${OUT.subsSummary()}</div>
+  <div data-out="trialCard">${OUT.trialCard()}</div>
   <div data-out="reviewCard">${OUT.reviewCard()}</div>
   <div data-out="remindBox">${OUT.remindBox()}</div>
   <div data-out="subsList">${OUT.subsList()}</div>
@@ -5315,10 +5359,13 @@ const subAddWiz = () => `<form class="wiz sf" data-form="addSub"><div class="wiz
       <label class="field"><span>Name</span><input name="name" required placeholder="e.g. YouTube Premium" value="${esc(UI.subAddName || "")}" autocomplete="off"></label>
       <div class="grid2"><label class="field"><span>Price</span><input name="price" required inputmode="decimal" placeholder="13.99"></label>
       <label class="field"><span>Billed</span><select name="cycle">${subCycOpts("mo")}</select></label></div>
-      <div class="grid2"><label class="field"><span>Last used</span><input name="last" type="date"${dUpTo()} value="${isoDaysAgo(0)}"></label>
       <label class="field" data-renew-mo><span>Renews on <span class="muted small">(optional)</span></span><select name="renewDay">${dayOptions(0)}</select></label>
-      <label class="field" data-renew-yr hidden><span>Next charge <span class="muted small">(optional)</span></span><input name="renew" type="date"${dFrom("")}></label></div>
-      <label class="field"><span>Kind</span><input name="group" placeholder="Video, Music, Fitness…" list="groups"></label>
+      <label class="field" data-renew-yr hidden><span>Next charge <span class="muted small">(optional)</span></span><input name="renew" type="date"${dFrom("")}></label>
+      <div class="field"><span>Is it a free trial?</span><div class="seg sf-trial" role="radiogroup"><label><input type="radio" name="trial" value="yes"><span>Yes, free trial</span></label><label><input type="radio" name="trial" value="no" checked><span>No</span></label></div></div>
+      <label class="field" data-trial-end hidden><span>Trial ends <span class="muted small">(the price above is what it costs after)</span></span><input name="trialEnd" type="date"${dFrom("")}></label>
+      <details class="sf-more"><summary>More details <span class="muted small">(optional)</span></summary>
+        <div class="grid2"><label class="field"><span>Last used</span><input name="last" type="date"${dUpTo()} value="${isoDaysAgo(0)}"></label>
+        <label class="field"><span>Kind</span><input name="group" placeholder="Video, Music…" list="groups"></label></div></details>
       <datalist id="groups">${[...new Set(S.subs.map(s => s.group).filter(Boolean))].map(g => `<option value="${esc(g)}">`).join("")}</datalist>
       <button class="btn primary" type="submit">Add subscription</button></div></form>`;
 // All, Monthly or Yearly: the totals and the list below follow the switch.
@@ -5335,16 +5382,16 @@ OUT.subsSummary = () => {
   const next = live.map(s => ({s, d: nextRenewal(s)})).filter(x => x.d).sort((a, b) => a.d - b.d)[0] || null;
   const mo = r2(live.reduce((a, s) => a + subMonthly(s), 0));
   const nd = next ? daysUntil(next.d) : null, when = next ? (nd === 0 ? "today" : nd === 1 ? "tomorrow" : dayMonth(next.d)) : "";
-  const P = periodOf(new Date()), from = isoOf(P.start), to = isoOf(P.end), ms = S.subs.filter(x => x.keep !== "drop" && x.cycle !== "yr" && x.renewDay && subInCycle(x)), charged = ms.filter(x => (x.paidOn || "") >= from && (x.paidOn || "") <= to).length;
+  const P = periodOf(new Date()), from = isoOf(P.start), to = isoOf(P.end), ms = S.subs.filter(x => x.keep !== "drop" && x.cycle !== "yr" && x.renewDay && !trialActive(x) && subInCycle(x)), charged = ms.filter(x => (x.paidOn || "") >= from && (x.paidOn || "") <= to).length;
   const bg = n => { const b = BRANDS.find(x => x[0].test(n)); return b ? b[1] : `hsl(${avatarHue(n)} 50% 60%)`; };
   const kinds = SUB_KINDS.map(([k, t]) => [k, t, C.liveSubs.filter(x => subKindOf(x) === k).length]).filter(x => x[2]);
   if (!S.subs.length) return "";
   const hero = !live.length ? `<div class="card subs-hero subs-hero-empty"><span class="label">Subscriptions</span><b class="sh-big">${fmt(0)}<small>/mo</small></b><p class="sh-yr">Nothing ${cyc === "yr" ? "yearly" : cyc === "mo" ? "monthly" : ""} here yet.</p></div>` : `<section class="card subs-hero">
     <span class="label">Subscriptions · ${cyc === "yr" ? "yearly ones, per month" : "every month"}</span>
     <b class="sh-big tnum">${fmt(mo)}<small>/mo</small></b>
-    <p class="sh-yr"><b data-subs-year class="tnum">${fmt(subPer(live).year)}</b> a year${next ? ` · next: <span data-subs-next>${esc(next.s.name)} ${when}</span>` : ""}</p>
+    <p class="sh-yr"><b data-subs-year class="tnum">${fmt(subPer(live).year)}</b> a year${next ? ` · next: <span data-subs-next>${esc(next.s.name)} ${when}</span>` : ""}${cyc === "yr" || Math.abs(now - mo) < 0.01 ? "" : `<br><b data-subs-now class="tnum">${fmt(now)}</b> comes out this month`}</p>
     <div class="ss-bar" aria-hidden="true">${live.slice().sort((a, b) => subMonthly(b) - subMonthly(a)).map(x => `<i style="flex:${subMonthly(x).toFixed(2)};background:${bg(x.name)}" title="${esc(x.name)}"></i>`).join("")}</div>
-    <div class="sh-tiles">${ms.length && cyc !== "yr" ? `<div data-subs-charged><small>Charged so far</small><b class="tnum">${charged} of ${ms.length}</b></div>` : ""}${cyc === "yr" || Math.abs(now - mo) < 0.01 ? "" : `<div><small>Comes out this month</small><b data-subs-now class="tnum">${fmt(now)}</b></div>`}<button type="button" data-sub-kind="${flagged.length ? "flag" : ""}"><small>Barely used</small><b>${flagged.length} ${flagged.length === 1 ? "sub" : "subs"}</b></button></div>
+    <div class="sh-tiles">${ms.length && cyc !== "yr" ? `<div data-subs-charged><small>Charged so far</small><b class="tnum">${charged} of ${ms.length}</b></div>` : ""}<button type="button" data-sub-kind="${flagged.length ? "flag" : ""}"><small>Barely used</small><b>${flagged.length} ${flagged.length === 1 ? "sub" : "subs"}</b></button></div>
     ${flagged.length ? `<button type="button" class="sh-save" data-sub-kind="flag"><span>Save ${fmt(subPer(flagged).year)} a year on unused subs</span><span aria-hidden="true">›</span></button>` : dropped.length ? `<p class="sh-yr">Dropping ${dropped.length} keeps ${subsKeep(dropped)}.</p>` : ""}</section>`;
   const chips = `<div class="ss-chips sh-ctl" data-scroll-x role="group" aria-label="Show">${[["", "All", C.liveSubs.length], ...kinds, ...(C.flagged.length ? [["flag", "Unused", C.flagged.length]] : [])].map(([k, t, n]) => `<button type="button" class="ss-chip${(UI.subKind || "") === k && (k || cyc === "all") ? " on" : ""}${k === "flag" ? " bad" : ""}" data-sub-kind="${k}"${k ? "" : ' data-sub-cycle="all"'}>${t} <small>${n}</small></button>`).join("")}<i class="ss-div" aria-hidden="true"></i>${SUB_CYCLES.slice(1).map(([k, t]) => `<button type="button" class="ss-chip${cyc === k ? " on" : ""}" data-sub-cycle="${cyc === k ? "all" : k}" aria-pressed="${cyc === k}">${t} <small>${n(k)}</small></button>`).join("")}</div>`;
   return hero + (S.subs.length ? chips : "");
@@ -5374,7 +5421,7 @@ OUT.subsList = () => {
     const usage = !s.last ? "Usage not checked yet" : unused ? "" : d === 0 ? "Last used today" : d === 1 ? "Last used yesterday" : `Last used ${d} days ago`;
     return `<div class="row sub-row${open ? " open" : ""}${UI.flashSub === s.id ? " flash" : ""}" data-sub="${s.id}"><div class="sub-top" data-sub-toggle>${hasBrand(s.name) ? brandTile(s.name, 40) : `<span class="sub-ic emo" aria-hidden="true">${subEmo(s)}</span>`}<div class="sub-t"><div class="name">${esc(s.name)}</div>
       <div class="sub-sub">${renew}${usage ? `<span class="muted small">${usage}</span>` : ""}${s.since ? `<span class="muted small">${esc(paidFor(s))}</span>` : ""}</div>
-      ${f.length ? `<div class="sub-flags"><span class="sub-tag${k === "keep" ? " grey" : ""}" title="${esc(f.join("; "))}">${esc(f[0])}${f.length > 1 ? ` +${f.length - 1}` : ""}</span></div>` : ""}</div>
+      ${trialActive(s) ? `<div class="sub-flags"><span class="sub-tag trial">Free trial · ${trialLeft(s) === 0 ? "ends today" : `${trialLeft(s)}d left`}</span></div>` : f.length && !(open && f.length > 1) ? `<div class="sub-flags"><span class="sub-tag${k === "keep" ? " grey" : ""}" title="${esc(f.join("; "))}">${esc(f[0])}${f.length > 1 ? ` +${f.length - 1}` : ""}</span></div>` : ""}</div>
       <div class="sub-v"><div class="name tnum">${fmt(s.price)}</div><div class="muted small">/${subUnit(s)}</div>${s.cycle === "yr" ? `<div class="muted small" data-sub-yearly>Once a year</div>` : SUB_WK(s.cycle) ? `<div class="muted small" data-sub-weekly>${fmt(subPerMo(s))} a month</div>` : ""}</div>
       <button class="sub-chev" type="button" data-sub-open aria-expanded="${open}" aria-label="${open ? "Hide" : "Show"} choices for ${esc(s.name)}">${KW_CH}</button></div>
       ${renewEditor}
@@ -5382,7 +5429,7 @@ OUT.subsList = () => {
       ${open ? `<div class="inline sub-acts">
         <div class="seg" role="group" aria-label="${esc(s.name)}"><button type="button" data-keep="keep" aria-pressed="${k === "keep"}">Keep</button><button type="button" data-keep="auto" aria-pressed="${k === "auto"}" title="Let your rules decide">Auto</button><button type="button" class="drop" data-keep="drop" aria-pressed="${k === "drop"}">Drop</button></div>
         <span class="inline">${d === 0 ? `<button class="btn small done" type="button" data-used disabled aria-label="${esc(s.name)} is marked as used today">${I.check}Used today</button>` : `<button class="btn small" type="button" data-used aria-label="Mark ${esc(s.name)} as used today">I used it today</button>`}<button class="link plain small" type="button" data-sub-edit aria-label="Edit ${esc(s.name)}">Edit</button></span></div>` : ""}
-      ${k === "drop" ? `<div class="drop-help"><p class="small">Cancel ${nr ? `before ${nd === 0 ? "today ends" : dateWithYear(nr, s.cycle === "yr")}` : "before it renews"}, in the app or site where you signed up.</p>${cancelLink(s)}</div>` : ""}</div>`;}).join("")}</div>`;
+      ${k === "drop" ? `<div class="drop-help"><p class="small">Cancel ${nr ? `before ${nd === 0 ? "today ends" : dateWithYear(nr, s.cycle === "yr")}` : "before it renews"}, in the app or site where you signed up.</p>${cancelLink(s)}</div>` : open ? `<div class="cancel-any">${cancelLink(s)}</div>` : ""}</div>`;}).join("")}</div>`;
 };
 
 // ---- Cheaper ----
@@ -6547,6 +6594,15 @@ function statementFile(){
 
 /* ================= renewals ================= */
 const daysInMonth = (y, m) => new Date(y, m + 1, 0).getDate();
+// A free trial still running: not kept on purpose yet, not cancelled, and the end is today or later
+const trialActive = s => !!(s && s.trialEnd && s.keep !== "drop" && !s.trialOk && s.trialEnd >= isoOf(todayMid()));
+const trialLeft = s => Math.max(0, Math.round((isoDate(s.trialEnd) - todayMid()) / DAY));
+OUT.trialCard = () => { const tr = S.subs.filter(trialActive).sort((a, b) => a.trialEnd.localeCompare(b.trialEnd)); if (!tr.length) return "";
+  return tr.map(x => { const n = trialLeft(x), yr = subPer([x]).year;
+    return `<section class="card trial-card" data-trial="${x.id}"><div class="tr-top">${brandTile(x.name, 42)}<div><b>${esc(x.name)} · free trial</b><small>Ends ${esc(isoDate(x.trialEnd).toLocaleDateString("en-US", {weekday: "short", month: "short", day: "numeric"}))} · then ${fmt(x.price)}/${subUnit(x)}</small></div></div>
+      <span class="tr-pill">⏳ ${n === 0 ? "Ends today" : n === 1 ? "1 day left" : `${n} days left`}</span>
+      <div class="tr-btns"><button type="button" class="btn primary" data-trial-keep="${x.id}">Keep it</button><button type="button" class="btn" data-trial-drop="${x.id}">Cancel it</button></div>
+      <p class="muted small">Cancel it with ${esc(x.name)} before it ends, then tap Cancel it here. You'd save ${fmt(yr)} a year.</p>${cancelLink(x)}</section>`; }).join(""); };
 function nextRenewal(s){
   const t = todayMid();
   if (SUB_WK(s.cycle)){ const ds = subWkDates(s, t, dayPlus(t, 30)); return ds.find(d => !(s.paidOn && isoOf(d) <= s.paidOn)) || null; }
@@ -6568,7 +6624,7 @@ function subLastDue(s, days){
   if (SUB_WK(s.cycle)){ const ds = subWkDates(s, dayPlus(t, -days - 1), dayPlus(t, -1)); d = ds.length ? ds[ds.length - 1] : null; }
   else if (s.cycle === "yr"){ if (!s.renewDate) return null; const [y, m, dd] = s.renewDate.split("-").map(Number); for (const yy of [t.getFullYear(), t.getFullYear() - 1]){ const r = new Date(yy, m - 1, dd); if (r < t){ d = r; break; } } }
   else if (s.renewDay){ const on = (y, mo) => new Date(y, mo, Math.min(s.renewDay, daysInMonth(y, mo))); d = on(t.getFullYear(), t.getMonth()); if (d >= t) d = on(t.getFullYear(), t.getMonth() - 1); }
-  if (!d || daysUntil(d) < -days || isoOf(d) < from) return null;
+  if (!d || daysUntil(d) < -days || isoOf(d) < from || (s.trialEnd && isoOf(d) < s.trialEnd)) return null;   // nothing is charged before a free trial ends
   const iso = isoOf(d); if ((s.paidOn || "") >= iso || (s.ans || "") >= iso) return null; return d;
 }
 const subsDue = () => S.subs.map(s => ({s, d: subLastDue(s, 7)})).filter(v => v.d);
@@ -6766,7 +6822,7 @@ OUT.backupBox = () => {
 // knows, so the server keeps a sealed copy it cannot read. A new device joins with the same passphrase. Items are merged
 // by id: the newest copy wins, and anything added on this phone since the last sync is kept. App lock stays per device.
 const SYNC = {key: null, busy: false, err: "", t: 0, pullT: 0, quiet: false};
-const SYNC_SKIP = ["tab", "lock", "push", "plusTester", "plusPaid", "plusTrial", "sync", "syncAt", "syncIds", "lastBackup"];
+const SYNC_SKIP = ["rate", "tab", "lock", "push", "plusTester", "plusPaid", "plusTrial", "sync", "syncAt", "syncIds", "lastBackup"];
 const devId = () => { let d = ""; try { d = localStorage.getItem("keepwise-dev") || ""; if (!d){ d = uid() + uid(); localStorage.setItem("keepwise-dev", d); } } catch(e){} return d; };
 const b64e = buf => { const a = new Uint8Array(buf); let s = ""; for (let i = 0; i < a.length; i += 32768) s += String.fromCharCode.apply(null, a.subarray(i, i + 32768)); return btoa(s); };
 const b64d = str => Uint8Array.from(atob(str), c => c.charCodeAt(0));
@@ -8901,7 +8957,7 @@ function remindPlan(){
 }
 // A subscription that renews outside the days before payday gets its own question, a week before the charge
 // (or 5 days before, if a week has already passed). One answered in the last 20 days is left alone.
-const RENEW_IDS = Array.from({length: 12}, (_, i) => 7200 + i), ARRIVE_IDS = Array.from({length: 10}, (_, i) => 7300 + i), BILL_IDS = Array.from({length: 12}, (_, i) => 7400 + i);
+const TRIAL_IDS = Array.from({length: 10}, (_, i) => 7500 + i), RENEW_IDS = Array.from({length: 12}, (_, i) => 7200 + i), ARRIVE_IDS = Array.from({length: 10}, (_, i) => 7300 + i), BILL_IDS = Array.from({length: 12}, (_, i) => 7400 + i);
 function billPlan(){  // the morning after a bill you pay yourself was due, unless it has been answered by then
   const R = S.remind || {}; if (!R.on) return [];
   const now = new Date(), t = todayMid(), out = [], at = d => new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1, 10, 0);
@@ -8912,10 +8968,18 @@ function billPlan(){  // the morning after a bill you pay yourself was due, unle
     if (before > now) out.push({at: before, key: e.id, date: isoOf(d), pre: true, title: `${e.name} is due tomorrow`, body: `${fmt(e.amount)} on ${dayMonth(d)}. You pay this one yourself.`}); });
   return out.sort((a, b) => a.at - b.at).slice(0, BILL_IDS.length).map((x, i) => ({...x, id: BILL_IDS[i]}));
 }
+function trialPlan(){  // 2 days before a free trial ends, and the morning it ends
+  const R = S.remind || {}; if (!R.on) return [];
+  const now = new Date(), out = [];
+  S.subs.filter(trialActive).forEach(x => { const e = isoDate(x.trialEnd);
+    [[2, `${x.name} trial ends in 2 days`], [0, `${x.name} trial ends today`]].forEach(([n, title]) => { const at = new Date(e.getFullYear(), e.getMonth(), e.getDate() - n, REMIND_AT[0], REMIND_AT[1]);
+      if (at > now) out.push({at, key: x.id, title, body: `After that it charges ${fmt(x.price)} ${subUnit(x) === "yr" ? "a year" : `every ${subEvery(x)}`}. Keep it?`}); }); });
+  return out.sort((a, b) => a.at - b.at).slice(0, TRIAL_IDS.length).map((x, i) => ({...x, id: TRIAL_IDS[i]}));
+}
 function renewPlan(){
   const R = S.remind || {}; if (!R.on) return [];
   const now = new Date(), cyc = remindCycles(), recent = isoDaysAgo(20), out = [];
-  S.subs.filter(s => s.keep !== "drop" && !isOurs(s) && !(s.reviewedAt && s.reviewedAt >= recent)).forEach(s => {
+  S.subs.filter(s => s.keep !== "drop" && !isOurs(s) && !trialActive(s) && !(s.reviewedAt && s.reviewedAt >= recent)).forEach(s => {
     const r = nextRenewal(s); if (!r) return;
     const at = [7, 5].map(n => new Date(r.getFullYear(), r.getMonth(), r.getDate() - n, REMIND_AT[0], REMIND_AT[1])).find(d => d > now); if (!at) return;
     const day = new Date(at.getFullYear(), at.getMonth(), at.getDate());
@@ -8945,8 +9009,8 @@ async function remindApply(){
       // Android: one channel with the soft KeepWise hoot. People can change the sound or mute it in the phone's settings.
       try { if (P.createChannel) await P.createChannel({id: KW_CHANNEL, name: "Reminders", description: "Subscription questions and money that was due", importance: 4, sound: "keepwise_hoot.wav", vibration: true, visibility: 0, lights: true, lightColor: "#1B6843"}); } catch(x){}
       P.addListener("localNotificationActionPerformed", remindAnswer); }
-    await P.cancel({notifications: [...REMIND_IDS, ...RENEW_IDS, ...ARRIVE_IDS, ...BILL_IDS].map(id => ({id}))});
-    const plan = [...remindPlan(), ...renewPlan()], inc = [...arrivePlan().map(x => ({...x, kind: "income"})), ...billPlan().map(x => ({...x, kind: "bill"}))]; if (!plan.length && !inc.length) return;
+    await P.cancel({notifications: [...REMIND_IDS, ...RENEW_IDS, ...ARRIVE_IDS, ...BILL_IDS, ...TRIAL_IDS].map(id => ({id}))});
+    const plan = [...remindPlan(), ...renewPlan()], inc = [...arrivePlan().map(x => ({...x, kind: "income"})), ...billPlan().map(x => ({...x, kind: "bill"})), ...trialPlan().map(x => ({...x, kind: "trial"}))]; if (!plan.length && !inc.length) return;
     await P.schedule({notifications: [...plan.map(x => ({id: x.id, ...KW_LOOK, ...remindText(x), schedule: {at: x.at, allowWhileIdle: true}, actionTypeId: "KW_USE", extra: {subId: x.sub.id, cycle: x.cycle, at: isoOf(x.at)}})),
       ...inc.map(x => ({id: x.id, ...KW_LOOK, title: x.title, body: x.body, schedule: {at: x.at, allowWhileIdle: true}, extra: {kind: x.kind, key: x.key, date: x.date, ...(x.pre ? {pre: true} : {})}}))]});
   } catch(e){}
@@ -8959,6 +9023,7 @@ function remindAnswer(e){
     if (open) goTo("month", `[data-bill-due="${bill.id}"]`); else if (bill && x.date && !((bill.ans || "") >= x.date)) goTo("plan", `[data-exp="${bill.id}"]`);   // a heads-up, or not due yet: show the bill
     else if (bill){ goTo("plan", `[data-exp="${bill.id}"]`); toast(`You already answered about ${bill.name}. Thanks.`); } else goTo("plan");
     return; }
+  if (x.kind === "trial"){ const t = S.subs.find(v => v.id === x.key); goTo("subs", t && trialActive(t) ? `[data-trial="${t.id}"]` : t ? `[data-sub="${t.id}"]` : ""); return; }
   if (x.kind === "income"){ const still = arrivals(true).find(a => a.key === x.key && (!x.date || isoOf(a.date) === x.date));
     if (still){ S.arriveSnooze = null; goTo("month", `[data-arrive="${still.key}"]`); } else { goTo("month", x.key === "pay" ? '[data-out="payBox"]' : `[data-inc="${x.key}"]`); toast("That one is already logged. Thanks."); }
     return; }
@@ -9848,7 +9913,9 @@ document.addEventListener("change", e => { const t = e.target; if (!t || !t.matc
   if (t.matches("input[type=date]") && t.value){
     if (t.min && t.value < t.min){ t.value = t.min; toast(t.min === isoDaysAgo(0) ? "That date has passed, so today is used." : "The end cannot come before the start."); }
     else if (t.max && t.value > t.max){ t.value = t.max; toast("That date has not happened yet, so today is used."); } }
-  if (t.matches('form[data-form="addSub"] [name=cycle]')){ const f = t.form, yr = t.value === "yr" || SUB_WK(t.value); f.querySelector("[data-renew-mo]").hidden = yr; f.querySelector("[data-renew-yr]").hidden = !yr; }
+  if (t.matches('form[data-form="addSub"] [name=trial]')){ const f = t.form, on = t.value === "yes" && t.checked, d = f.querySelector("[data-trial-end]"), yr = f.querySelector("[name=cycle]").value; d.hidden = !on; d.querySelector("input").required = on;
+    f.querySelector("[data-renew-mo]").hidden = on || yr === "yr" || SUB_WK(yr); f.querySelector("[data-renew-yr]").hidden = on || !(yr === "yr" || SUB_WK(yr)); }
+  if (t.matches('form[data-form="addSub"] [name=cycle]')){ const f = t.form, yr = t.value === "yr" || SUB_WK(t.value), tr = !!f.querySelector("[name=trial][value=yes]:checked"); f.querySelector("[data-renew-mo]").hidden = yr || tr; f.querySelector("[data-renew-yr]").hidden = !yr || tr; }
   if (t.matches('form[data-form="trip"] [name=start]')){ const en = t.form.querySelector("[name=end]"); if (en){ en.min = t.value; if (en.value && t.value && en.value < t.value) en.value = t.value; } }
 }, true);
 document.addEventListener("click", e => {
@@ -10156,7 +10223,7 @@ view.addEventListener("click", async e => {
   if (b.hasAttribute("data-w-skip")){ DRAFT.home = ""; UI.welcome = 3; render(false); return; }
   if (b.hasAttribute("data-w-example")){ UI.welcome = null; welcomeDone(); S.tab = "month"; save(); render(false); return; }
   if (b.hasAttribute("data-w-skipall")){ finishWelcome(); render(false); toast("You’re in. Set up your month whenever you like."); return; }
-  if (b.hasAttribute("data-w-finish")){ finishWelcome(); render(false); toast("Your month is ready."); return; }
+  if (b.hasAttribute("data-w-finish")){ finishWelcome(); render(false); readyShow(); return; }
   if (b.hasAttribute("data-w-import")){ finishWelcome(); render(false); $("stmt").click(); return; }
   // ---- how you are paid
   if (b.hasAttribute("data-payday-edit")){ const p = S.pay || {}; UI.payEdit = true; UI.payDraft = {when: p.when || "monthly", day: p.day || 1, day2: p.day2 || 15, wd: p.wd != null ? p.wd : 5, next: nextBiweekly(p.next), amount: p.amount ? String(p.amount) : (+S.income ? String(S.income) : ""), monthStart: monthStartDay()}; render(true); const pf = view.querySelector("[data-out=payBox]"); if (pf) pf.scrollIntoView({behavior: "smooth", block: "center"}); return; }
@@ -10224,7 +10291,11 @@ view.addEventListener("click", async e => {
     else { S.paidHist = S.paidHist || {}; const h = S.paidHist[k] = S.paidHist[k] || {on: {}, amt: {}}; if (h.on[id]) delete h.on[id]; else h.on[id] = isoOf(keyRange(k).end); }
     save(); render(false); return; }
   if (b.hasAttribute("data-mc-add")){ UI.mcAdd = true; render(false); const i = document.querySelector("[data-form=mcAdd] [name=name]"); if (i) i.focus(); return; }
-  if (b.hasAttribute("data-mc-ok")){ const s0 = monthToClose(); if (!s0) return; s0.checked = true; UI.mcAdd = false; save(); render(false); return; }
+  if (b.dataset.trialKeep || b.dataset.trialDrop){ const x = S.subs.find(v => v.id === (b.dataset.trialKeep || b.dataset.trialDrop)); if (!x) return; const u = undoable();
+    if (b.dataset.trialKeep){ x.trialOk = true; save(); refreshOuts(); toast(`Keeping ${x.name}. It's ${fmt(x.price)}/${subUnit(x)} from ${dayMonth(isoDate(x.trialEnd))}.`, u); }
+    else { x.keep = "drop"; x.reviewedAt = isoOf(todayMid()); save(); refreshOuts(); toast(`${x.name} cancelled. You keep ${fmt(subPer([x]).year)} a year.`, u); }
+    return; }
+  if (b.hasAttribute("data-mc-ok")){ const s0 = monthToClose(); if (!s0) return; s0.checked = true; if (keptOf(s0) > 0) rateSoon(); UI.mcAdd = false; save(); render(false); return; }
   if (b.hasAttribute("data-why")){ UI.why = UI.why ? false : (b.dataset.whyAt || "left"); render(false); return; }
   if (b.hasAttribute("data-why-budget")){ UI.why = false; UI.mseg = "budget"; UI.openEnv = "misc"; render(true); goTo("month", "[data-env-open=misc]"); return; }
   if (b.hasAttribute("data-home-bills")){ UI.why = false; goTo("month", "[data-bills-card]"); return; }
@@ -11140,7 +11211,9 @@ view.addEventListener("submit", async e => {
   if (kind === "addSub"){ const name = String(fd.get("name")).trim(), price = numv(fd.get("price")); if (!name || !price){ toast("Add a name and a price."); return; }
     const ns = {id:uid(), name, price, cycle:fd.get("cycle"), last:fd.get("last") || isoDaysAgo(0), group:String(fd.get("group")||"").trim(), env:"misc", keep:"auto"};
     const rn = String(fd.get("renew") || ""), rd = +fd.get("renewDay") || 0; if ((ns.cycle === "yr" || SUB_WK(ns.cycle)) && rn) ns.renewDate = rn; else if (ns.cycle !== "yr" && !SUB_WK(ns.cycle) && rd >= 1 && rd <= 31) ns.renewDay = rd; else startCycle(ns);
-    S.subs.push(ns); UI.subAdd = false; UI.subAddName = ""; save(); goTo("subs", `[data-sub="${ns.id}"]`); toast(`Added ${name}.`); return; }   // show the one just added, wherever it sorts
+    const te = fd.get("trial") === "yes" ? String(fd.get("trialEnd") || "") : "";
+    if (te){ if (te < isoOf(todayMid())){ toast("The trial end date has already passed."); return; } ns.trialEnd = te; delete ns.renewDay; delete ns.renewDate; delete ns.paidOn; delete ns.ans; if (ns.cycle === "yr" || SUB_WK(ns.cycle)) ns.renewDate = te; else ns.renewDay = +te.slice(8, 10); ns.last = isoDaysAgo(0); }
+    S.subs.push(ns); UI.subAdd = false; UI.subAddName = ""; save(); goTo("subs", `[data-sub="${ns.id}"]`); toast(te ? `Added ${name}. We'll remind you 2 days before the trial ends.` : `Added ${name}.`); return; }   // show the one just added, wherever it sorts
   if (kind === "addSwap"){ const link = fd.get("link"), alt = String(fd.get("alt")).trim(); if (!link || !alt){ toast("Pick what you pay for and name the cheaper option."); return; }
     const [type,id] = link.split(":"), src = type === "expense" ? S.expenses.find(x=>x.id===id) : S.subs.find(x=>x.id===id);
     S.swaps.push({id:uid(), link, title: src ? src.name : "", alt, altCost:numv(fd.get("altCost")), note:"", on:false}); save(); render(true); toast("Comparison added."); return; }

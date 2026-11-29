@@ -15,6 +15,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(WidgetBridge.class);   // the home screen widget's link to the app
         registerPlugin(VoiceBridge.class);    // speaking to the owl
         registerPlugin(IconBridge.class);     // the home screen icon follows the theme
+        registerPlugin(ReviewBridge.class);   // Google Play's rating sheet
         WidgetBridge.note(getIntent());       // opened from a widget tap
         super.onCreate(savedInstanceState);
         capTextZoom();
