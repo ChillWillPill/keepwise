@@ -5526,7 +5526,7 @@ async def other_income_counts_and_logs(ctx):
 @test
 async def month_start_check_in(ctx):
     import datetime
-    pg = await open_app(ctx); await pg.wait_for_timeout(100)
+    pg = await open_app(ctx, at=(2026, 11, 16, 10, 0)); await pg.wait_for_timeout(100)   # mid-month, so the sample months sit where the test expects
     assert await text(pg, "[data-out=monthClose]") == "", "nothing to close in the first month"
     kept = money(await text(pg, "[data-out=headline] .big")); saved = (await state(pg))["efSaved"]
     await pg.close()
@@ -6731,16 +6731,16 @@ async def the_chart_opens_and_closes_with_a_tap(ctx):
 
 @test
 async def statements_show_spending_by_icon_and_trends(ctx):
-    pg = await open_app(ctx, month_tabs=True)
+    pg = await open_app(ctx, month_tabs=True, at=(2026, 11, 16, 10, 0))
     import datetime as _d
-    d = _d.date.today().isoformat()
+    d = "2026-11-16"
     await seed(pg, f"s.spends = [['Coffee', 4], ['Coffee', 5], ['Lunch', 14], ['Uber', 18]].map((x, i) => ({{id: 'q' + i, date: '{d}', name: x[0], amount: x[1]}}))")
     await pg.click("[data-tab=banks]"); await pg.click("[data-bankseg=statements]"); await pg.wait_for_timeout(200)
     assert await pg.locator("[data-trends] svg rect").count() > 0
     await pg.click("[data-trend-by=day]"); await pg.click("[data-trend-kind=line]"); await pg.wait_for_timeout(150)
     assert await pg.locator("[data-trends] svg polyline").count() == 1 and "Spent $41" in await text(pg, "[data-trends]")
     await pg.locator("[data-history]").first.click(); await pg.wait_for_timeout(300)
-    await pg.locator("button, [role=button], a", has_text=_d.date.today().strftime("%B")).first.click(); await pg.wait_for_timeout(300)
+    await pg.locator("button, [role=button], a", has_text="November").first.click(); await pg.wait_for_timeout(300)
     t = await text(pg, "[data-st-spends]"); assert "Coffee or tea" in t and "2×" in t and "$9" in t and "4 times" in t, t
     assert not pg.errors, pg.errors
 
@@ -7142,7 +7142,7 @@ async def everyday_lines_list_each_charge_and_show_going_over(ctx):
 @test
 async def statement_lines_add_up_to_the_totals(ctx):
     # Someone cutting back wants every cent: each loan, card payment, overspend and gift is its own line, and the lines add up to each total.
-    pg = await open_app(ctx, month_tabs=True)
+    pg = await open_app(ctx, month_tabs=True, at=(2026, 11, 16, 10, 0))
     await seed(pg, """s.expenses.push({id:'gx', name:'Groceries', amount:300, env:'needs'});
       s.giving = [{id:'g1', name:'Food bank', cause:'community', every:'mo', amount:14.22}];
       s.loans = (s.loans || []).concat([{id:'hbl', kind:'personal', name:'Personal loan', total:798.5, pay:106.69, left:9, every:'mo'}])""")
