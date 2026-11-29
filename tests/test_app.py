@@ -5550,6 +5550,8 @@ async def month_start_check_in(ctx):
     await p2.click("#toast .toast-undo"); await p2.wait_for_timeout(200)
     assert abs(tot(await state(p2)) - (saved + 300)) < 0.01 and "is done" in await text(p2, "[data-out=monthClose]"), "undo brings the question back"
     await p2.click("[data-close-yes]"); await p2.wait_for_timeout(200)
+    assert "You kept" in await text(p2, ".cheer"), "setting money aside gets a small celebration"
+    await p2.click("[data-cheer-ok]"); await p2.wait_for_timeout(100)
     assert tot(await state(p2)) >= saved + 300 + kept - 0.01 and "Set aside" in await p2.inner_text("#toast")
     await p2.click("[data-history]"); await p2.wait_for_timeout(150)
     assert "Closed" in await text(p2, ".stmt-row:nth-child(2)")
@@ -5572,6 +5574,7 @@ async def on_payday_whats_left_is_set_aside_for_the_goal(ctx):
     await p2.fill("form[data-form=closeMonth] [name=amount]", "200"); await p2.wait_for_timeout(100)
     live = await text(p2, "[data-close-live]"); assert "To Vacation $200" in live and "To emergency fund $0" in live, live
     await p2.click("[data-close-yes]"); await p2.wait_for_timeout(250)
+    if await p2.locator("[data-cheer-ok]").count(): await p2.click("[data-cheer-ok]"); await p2.wait_for_timeout(100)
     st = await state(p2); assert st["goalSaved"] == 200 and st["efSaved"] == 0, (st["goalSaved"], st["efSaved"])
     assert "Set aside $200 for Vacation" in await p2.inner_text("#toast")
     assert "$200 of $4,000" in await text(p2, "[data-save-goal]")
@@ -6054,7 +6057,7 @@ async def four_tabs_with_cheaper_and_codes_inside_subs(ctx):
         pg = await open_app(ctx, w=w, h=760)
         assert await pg.locator("#tabbar .tab").all_inner_texts() == ["Month", "Subs", "Banks", "Split"], "four tabs, in this order"
         await tab(pg, "subs"); seg = pg.locator("#view .sub-seg button")
-        assert await seg.all_inner_texts() == ["Yours", "Cheaper", "Codes"] and await seg.nth(0).get_attribute("aria-pressed") == "true"
+        assert await seg.all_inner_texts() == ["Subs", "Cheaper", "Codes"] and await seg.nth(0).get_attribute("aria-pressed") == "true"
         assert await pg.locator("[data-out=subsList]").count() == 1, "Yours still holds the whole subscriptions list"
         await pg.click("#view [data-go=cheaper]"); await pg.wait_for_timeout(150)
         assert await pg.locator("[data-out=cheapIdeas]").count() == 1 and await pg.locator("#view .sub-seg button[aria-pressed=true]").inner_text() == "Cheaper"
@@ -6689,7 +6692,7 @@ async def themes_switch_light_dark_and_the_look(ctx):
     assert await pg.evaluate("document.documentElement.dataset.theme") == "dark"
     await pg.click("[data-theme-set=light]"); await pg.wait_for_timeout(100)
     assert await pg.evaluate("document.documentElement.dataset.theme") == "light"
-    assert await pg.locator("[data-skin-set]").count() == 10
+    assert await pg.locator("[data-skin-set]").count() == 11
     # Terminal is always dark and has a Glow bar; Liquid Glass has a Glass bar
     await pg.click("[data-skin-set=terminal]"); await pg.wait_for_timeout(100)
     assert await pg.evaluate("document.documentElement.dataset.skin") == "terminal" and await pg.locator("[data-lvl=terminal]").count() == 1
@@ -7060,7 +7063,7 @@ async def cheaper_knows_common_apps_and_yearly_plans(ctx):
 async def subs_switch_between_all_monthly_and_yearly(ctx):
     pg = await open_app(ctx)
     await tab(pg, "subs")
-    assert await pg.locator(".subs-head [data-import-open]").count() == 1 and await pg.locator("#view .subs-import[data-import-open]").count() == 1
+    assert await pg.locator(".subs-hero [data-import-open]").count() == 1 and await pg.locator("#view .subs-import[data-import-open]").count() == 1
     sw = [x.strip().split()[0] for x in await pg.locator("[data-sub-cycle]").all_inner_texts()]; assert sw == ["All", "Monthly", "Yearly"], sw
     n_all = await pg.locator("[data-out=subsList] [data-sub]").count()
     await pg.click("[data-sub-cycle=yr]"); await pg.wait_for_timeout(150)
