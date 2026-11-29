@@ -7285,7 +7285,7 @@ function siteOpen(){
     while (i < N - 1 && y0 >= secs[i + 1].offsetTop - H * .35) i++;
     let k = 0; if (i < N - 1){ const top = secs[i + 1].offsetTop; k = ease(Math.max(0, Math.min(1, (y0 - (top - H)) / (H * .65)))); }
     const a = pt(i), b = pt(Math.min(N - 1, i + 1));
-    const x = a.x + (b.x - a.x) * k, y = a.y + (b.y - a.y) * k - Math.sin(k * Math.PI) * H * (innerWidth < 760 ? .06 : .14);
+    const nb = (root.querySelector('nav') || {getBoundingClientRect: () => ({bottom: 0})}).getBoundingClientRect().bottom, x = a.x + (b.x - a.x) * k, y = Math.max(nb + owl.offsetHeight + 6, a.y + (b.y - a.y) * k - Math.sin(k * Math.PI) * H * (innerWidth < 760 ? .06 : .14));
     const tilt = Math.max(-24, Math.min(24, (b.x - a.x) * .05)) * Math.sin(k * Math.PI), s = 1 + Math.sin(k * Math.PI) * .25;
     owl.style.transform = `translate(${x}px,${y}px) rotate(${tilt}deg) scale(${s})`;
     if (k > 0 && k < 1){ owl.classList.add("nf-flying"); clearTimeout(idle); idle = setTimeout(() => owl.classList.remove("nf-flying"), 200); } };
@@ -11507,6 +11507,7 @@ initShared();
 @keyframes nf-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#kws .nf-moon::before{animation:none}}
 @media (max-width:760px){#kws[data-nf=light] .nf-moon::after{width:170px;height:68px;top:-34px}#kws[data-nf=light] .nf-moon .nf-perch{top:-30px}}
+@media (min-width:761px){#kws main>.nf-sc:first-child .nf-art{padding-top:190px}}
 #kws .nf-faq summary{color:var(--text)}#kws summary,#kws h1,#kws h2,#kws h3{color:var(--text)}
 .bad{color:var(--rust)!important}
 #kws{--text:#eef1ff;--dim:#aeb5dc;--honey:#f5b731;--mint:#3ef0b0;--onmint:#06281c;--glass1:rgba(255,255,255,.16);--glass2:rgba(255,255,255,.05);--edge:rgba(225,220,255,.35);--shadow:0 30px 80px rgba(0,0,0,.45);--ground:#060a1c;--btn:#eef1ff;--onbtn:#070b20;--line:rgba(255,255,255,.13);--soft:rgba(255,255,255,.08);color-scheme:dark;
