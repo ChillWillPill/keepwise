@@ -2075,7 +2075,7 @@ function readyShow(){ try { if (document.querySelector(".ready-sheet")) return; 
   document.body.appendChild(el); } catch(e){ toast("Your month is ready."); } }
 async function rateGo(){ (S.rate || (S.rate = {})).done = true; save(); const el = document.querySelector(".rate-ask"); if (el) el.remove();
   try { const R = capPlugin("ReviewBridge"); if (R && R.ask){ await R.ask(); return; } } catch(e){}
-  window.open("https://play.google.com/store/apps/details?id=app.keepwise.money", "_blank"); }
+  window.open("https://play.google.com/store/apps/details?id=com.mykeepwise.app", "_blank"); }
 function capPlugin(n){ const C = window.Capacitor; if (!C) return null; return (C.Plugins && C.Plugins[n]) || (C.registerPlugin ? C.registerPlugin(n) : null); }
 // In the Android app the home screen icon is the owl in the chosen theme's colours (it changes once the app is in the background).
 let iconSent = null;
