@@ -14,21 +14,21 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 @CapacitorPlugin(name = "IconBridge")
 public class IconBridge extends Plugin {
     static final String PREFS = "keepwise_icon";
-    static final String[] THEMES = {"classic", "owl", "cream", "midnight", "ocean", "mocha", "rose", "contrast", "glass", "terminal"};
+    static final String[] THEMES = {"flight", "classic", "owl", "cream", "midnight", "ocean", "mocha", "rose", "contrast", "glass", "terminal"};
 
     @PluginMethod
     public void set(PluginCall call) {
-        String t = call.getString("name", "classic");
+        String t = call.getString("name", "flight");
         boolean known = false;
         for (String x : THEMES) if (x.equals(t)) known = true;
-        if (!known) t = "classic";
+        if (!known) t = "flight";
         getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("want", t).apply();
         call.resolve();
     }
 
     static void apply(Context ctx) {
         SharedPreferences p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-        String want = p.getString("want", null), now = p.getString("now", "classic");
+        String want = p.getString("want", null), now = p.getString("now", "flight");
         if (want == null || want.equals(now)) return;
         PackageManager pm = ctx.getPackageManager();
         try {

@@ -13,7 +13,7 @@ const sized = (svg, s) => svg.replace('<svg ', `<svg width="${s}" height="${s}" 
   const shot = async (file, w, h, html, transparent) => { mk(path.dirname(file)); await p.setViewportSize({width: w, height: h}); await p.setContent(page(w, h, html)); await p.screenshot({path: file, omitBackground: !!transparent}); };
   const icon = (bg, c, s, r) => `<div style="width:${s}px;height:${s}px;border-radius:${r};background:${bg};display:grid;place-items:center;overflow:hidden">${sized(owl(c), s * .86)}</div>`;
   for (const [k, , bg, c] of T){
-    const id = k === 'classic' ? 'ic_launcher' : 'ic_kw_' + k;
+    const id = k === 'flight' ? 'ic_launcher' : 'ic_kw_' + k;
     for (const [d, f] of Object.entries(D)){
       const L = Math.round(48 * f), A = Math.round(108 * f);
       await shot(`${RES}/mipmap-${d}/${id}.png`, L, L, icon(bg, c, L, Math.round(L * .22) + 'px'), true);
@@ -34,7 +34,7 @@ const sized = (svg, s) => svg.replace('<svg ', `<svg width="${s}" height="${s}" 
       const s = Math.round(Math.min(W, H) * .42), bgc = f.includes('night') ? '#0c1713' : '#f2faf6';
       await shot(`${RES}/${f}/splash.png`, W, H, `<div style="width:${W}px;height:${H}px;background:${bgc};display:grid;place-items:center">${icon(mbg, mc, s, Math.round(s * .24) + 'px')}</div>`);
     }
-  // web and store icons (Mint Pop)
+  // web and store icons (Night Flight)
   await shot(`${WEB}/icon-512.png`, 512, 512, icon(mbg, mc, 512, '112px'), true);
   await shot(`${WEB}/icon-192.png`, 192, 192, icon(mbg, mc, 192, '42px'), true);
   await shot(`${WEB}/apple-touch-icon.png`, 180, 180, icon(mbg, mc, 180, '0'));

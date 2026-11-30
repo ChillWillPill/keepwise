@@ -9,7 +9,8 @@ exports.owl=(c,vb='5 8.5 54 54')=>`<svg xmlns="http://www.w3.org/2000/svg" viewB
 <path d="M26 57.5l1.6-2 1.6 2M34.8 57.5l1.6-2 1.6 2" fill="none" stroke="${c.beak}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const base={face:'#ffffff',iris:'#f5b52e',pupil:'#10231c',frame:'#10231c',beak:'#f5b52e',cheek:'#ff9e8f'};
 exports.T=[
- ['classic','Mint Pop (default · Play Store icon)','linear-gradient(160deg,#ffffff,#d7f5e8)',{...base,tuft:'#05432f',body:'#075a3f',wing:'#0e9f6e',wline:'#075a3f',belly:'#d7f5e8',chev:'#8fd9b8'}],
+ ['flight','Night Flight (default · Play Store icon)','radial-gradient(circle at 78% 20%,#fbf7e6 0 7%,rgba(251,247,230,.28) 8%,transparent 22%),radial-gradient(circle at 30% 25%,#4a36a8,#1a1450 58%,#0a0e2a)',{...base,tuft:'#0a4a33',body:'#11704d',wing:'#1fae78',wline:'#0a4a33',belly:'#e3f7ee',chev:'#8fd9b8'}],
+ ['classic','Mint Pop','linear-gradient(160deg,#ffffff,#d7f5e8)',{...base,tuft:'#05432f',body:'#075a3f',wing:'#0e9f6e',wline:'#075a3f',belly:'#d7f5e8',chev:'#8fd9b8'}],
  ['owl','Night Owl','radial-gradient(circle at 30% 25%,#22324d,#0d1420)',{...base,tuft:'#9fd12a',body:'#c6f432',wing:'#a8dc22',wline:'#7fae12',belly:'#f4ffd6',chev:'#a8dc22',frame:'#0d1420',pupil:'#0d1420'}],
  ['cream','Classic','linear-gradient(160deg,#fbf8f2,#efe4d4)',{...base,tuft:'#134d31',body:'#1b6843',wing:'#2a8a5a',wline:'#134d31',belly:'#e4f2ea',chev:'#a9d6bd',iris:'#d9a43a',beak:'#d9a43a'}],
  ['midnight','Midnight','radial-gradient(circle at 30% 25%,#2a2d33,#0b0c0e)',{...base,tuft:'#c9ced6',body:'#f2f3f5',wing:'#d5dae1',wline:'#aab1bb',belly:'#ffffff',chev:'#0f6e46',frame:'#0b0c0e',pupil:'#0b0c0e',iris:'#2fbf7f'}],

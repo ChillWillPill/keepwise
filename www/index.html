@@ -279,7 +279,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);-webkit-tex
 .app-main{display:flex;flex-direction:column}.app-main>.view{flex:none;width:100%;box-sizing:border-box}
 .owl-bg{flex:none;margin:auto auto 0;width:var(--owl-w,200px);aspect-ratio:1;padding-bottom:14px;pointer-events:none;color:var(--mint,var(--green));transition:opacity .4s}.owl-bg[hidden]{display:none!important}
 .owl-bg .ol{opacity:.4}.owl-bg .od{opacity:.85}.owl-bg .oe{fill:var(--green-soft)}.owl-bg .op{fill:var(--ink)}.owl-bg .ok{fill:var(--bg)}.owl-bg .ob{fill:var(--gold)}
-.owl-bg .opp{transition:transform .18s ease-out}.owl-bg .olid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);transition:transform .09s}
+.owl-bg .opp{transition:transform .18s ease-out}.owl-bg svg{opacity:.92;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}.owl-bg .olid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);transition:transform .09s}
 .app.flowing .owl-bg,.app.sheeting .owl-bg,.app.typing .owl-bg{opacity:0}
 /* Mint Pop (the default) and Night Owl: pill switches, a bold savings card with a bit of play, tabs that light up */
 :root:is([data-skin="classic"],[data-skin="owl"],[data-skin="flight"]) .seg{border-radius:999px;padding:3px;gap:3px;background:var(--chip);border-color:transparent}
@@ -1200,7 +1200,7 @@ button.card.banks-row{display:flex;flex-direction:row;align-items:center;justify
 .w-lg{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;flex:none}
 .w-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .w-tile{display:grid;justify-items:center;gap:4px;padding:11px 4px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--green);font-size:.78rem;font-weight:700}.w-tile span{color:var(--ink)}
-.w-more{display:flex;justify-content:center;align-items:center;gap:6px;color:var(--muted);margin:2px 0 0}
+.w-more{display:flex;justify-content:center;align-items:center;gap:6px;color:var(--muted);margin:2px 0 0}.w-more .link{white-space:nowrap;font-size:min(.95rem,3.6vw)}
 /* the first screen fits without scrolling: everything scales with the screen height */
 .w-first{gap:clamp(8px,1.6vh,14px)}
 .w-first .w-hero{padding:clamp(14px,2.6vh,26px) 18px clamp(64px,10vh,88px)}
@@ -2211,8 +2211,8 @@ window.kwWidgetTap = () => { try {
     go.n = 0; go(); }).catch(() => {}); } catch(e){} };
 function applyTheme(){
   let setting = false; try { setting = UI.welcome != null; } catch(e){}   // every new person sets up their month in the light look
-  const t = setting ? "light" : THEMES.includes(S.theme) ? S.theme : "system", root = document.documentElement;
-  root.setAttribute("data-skin", setting ? "classic" : skinNow()); root.setAttribute("data-text", ["l", "xl"].includes(S.textSize) ? S.textSize : "m"); root.setAttribute("data-glow", ["off", "on", "max"].includes(S.glow) ? S.glow : "on");
+  const t = setting ? "system" : THEMES.includes(S.theme) ? S.theme : "system", root = document.documentElement;
+  root.setAttribute("data-skin", setting ? "flight" : skinNow()); root.setAttribute("data-text", ["l", "xl"].includes(S.textSize) ? S.textSize : "m"); root.setAttribute("data-glow", ["off", "on", "max"].includes(S.glow) ? S.glow : "on");
   { const gl = Math.max(0, Math.min(100, +(S.glassLvl ?? 60))), gw = Math.max(0, Math.min(100, +(S.glowLvl ?? 50)));
     root.style.setProperty("--glass-a", (0.86 - gl * 0.0055).toFixed(3)); root.style.setProperty("--glass-b", (4 + gl * 0.2).toFixed(1) + "px");
     root.style.setProperty("--glow", (gw / 100).toFixed(2)); if (skinNow() === "terminal") root.setAttribute("data-glow", gw < 8 ? "off" : gw > 70 ? "max" : "on"); }
@@ -9212,7 +9212,7 @@ function tourStart(){
   window.__kwTour = true; TOUR.on = true; TOUR.i = 0; TOUR.paused = false; TOUR.welcome = UI.welcome; TOUR.saved = UI.welcome != null ? null : S; TOUR.tab = S.tab;
   if (TOUR.saved){ window.__kwTour = false; save(); window.__kwTour = true; S = example(); }   // the person's month is saved first, then set aside
   UI.welcome = null; UI.inbox = false; UI.account = false; UI.plus = false; UI.history = false; UI.banks = false; UI.stmt = null; UI.memories = false; UI.biz = false; UI.share = false;
-  TOUR.skin = S.skin; S.skin = "classic"; applyTheme();   // the tour is shown in the default KeepWise look, then each person's own look comes back
+  TOUR.skin = S.skin; S.skin = "flight"; applyTheme();   // the tour is shown in the default KeepWise look (Night Flight), then each person's own look comes back
   appEl.classList.add("touring"); tourShow();
 }
 // On the step about asking, the owl itself is shown, lifted just above the tour card, then put back where it was.
@@ -11476,10 +11476,26 @@ try { if (/[?&]site\b/.test(location.search)) window.KEEPWISE_SITE = true; if ((
 (() => { try {
   const app = document.querySelector(".app"), main = document.getElementById("main"); if (!app || !main || app.querySelector(".owl-bg")) return;
   const w = document.createElement("div"); w.className = "owl-bg"; w.setAttribute("aria-hidden", "true");
-  w.innerHTML = `<svg viewBox="0 0 260 260" width="100%" height="100%"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path class="ol" stroke-width="1.4" d="M130,64 L149.8,66.2 L167.4,59.6 L180.6,37.6 L185,61.8 L192.7,88.2 L197.1,121.2 L198.2,154.2 L192.7,185 L179.5,209.2 L157.5,223.5 L130,226.8 L102.5,223.5 L80.5,209.2 L67.3,185 L61.8,154.2 L62.9,121.2 L67.3,88.2 L75,61.8 L79.4,37.6 L92.6,59.6 L110.2,66.2Z M101.2,126.3 L91.3,122.9 L83.2,116.3 L77.9,107.3 L76.1,97 L77.9,86.7 L83.2,77.7 L91.3,71.1 L101.2,67.7 L111.6,67.9 L121.3,71.7 L129.1,78.6 L134,87.8 M126,87.8 L130.9,78.6 L138.7,71.7 L148.4,67.9 L158.8,67.7 L168.7,71.1 L176.8,77.7 L182.1,86.7 L183.9,97 L182.1,107.3 L176.8,116.3 L168.7,122.9 L158.8,126.3 M81.6,72.8 L110.2,81.6 L130,92.6 L149.8,81.6 L178.4,72.8 M185,119 L182.8,152 L176.2,179.5 L165.2,202.6 M75,119 L77.2,152 L83.8,179.5 L94.8,202.6 M118.6,148.1 L115.4,152.5 L110.2,154.2 L105,152.5 L101.8,148.1 M138.4,148.1 L135.2,152.5 L130,154.2 L124.8,152.5 L121.6,148.1 M158.2,148.1 L155,152.5 L149.8,154.2 L144.6,152.5 L141.4,148.1 M118.6,164.6 L115.4,169 L110.2,170.7 L105,169 L101.8,164.6 M138.4,164.6 L135.2,169 L130,170.7 L124.8,169 L121.6,164.6 M158.2,164.6 L155,169 L149.8,170.7 L144.6,169 L141.4,164.6 M108,232.3 L111.3,225.7 M114.6,233.4 L114.6,225.7 M121.2,232.3 L117.9,225.7 M138.8,232.3 L142.1,225.7 M145.4,233.4 L145.4,225.7 M152,232.3 L148.7,225.7 M25.5,234.5 L234.5,234.5"/><path class="od" stroke-width="4" stroke-dasharray="0 8" d="M130,64 L149.8,66.2 L167.4,59.6 L180.6,37.6 L185,61.8 L192.7,88.2 L197.1,121.2 L198.2,154.2 L192.7,185 L179.5,209.2 L157.5,223.5 L130,226.8 L102.5,223.5 L80.5,209.2 L67.3,185 L61.8,154.2 L62.9,121.2 L67.3,88.2 L75,61.8 L79.4,37.6 L92.6,59.6 L110.2,66.2Z M81.6,72.8 L110.2,81.6 L130,92.6 L149.8,81.6 L178.4,72.8 M25.5,234.5 L234.5,234.5"/></g>
-    <circle class="oe" cx="105.8" cy="97" r="17"/><circle class="oe" cx="154.2" cy="97" r="17"/>
-    <g class="opp"><circle class="op" cx="105.8" cy="97" r="8"/><circle class="op" cx="154.2" cy="97" r="8"/><circle fill="#fff" cx="108.6" cy="94" r="2.4"/><circle fill="#fff" cx="157" cy="94" r="2.4"/></g>
-    <rect class="olid ok" x="86" y="78" width="40" height="40" rx="20"/><rect class="olid ok" x="134" y="78" width="40" height="40" rx="20"/><path class="ob" d="M124,108 L130,118 L136,108 Z"/></svg>`;
+  w.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" width="100%" height="100%">
+ <g id="wingL" transform="translate(120 200) rotate(-7) scale(.86 1) translate(-120 -200)"><path d="M120 190 C60 200 30 270 40 330 C46 370 80 392 112 380 C128 330 134 260 120 190Z" fill="#13A26B" stroke="#0B4A35" stroke-width="6" stroke-linejoin="round"/><path d="M66 260 C62 300 68 336 84 360M88 250 C84 290 90 326 104 350" fill="none" stroke="#0B6B49" stroke-width="7" stroke-linecap="round"/></g>
+ <g id="wingR" transform="translate(280 200) rotate(7) scale(.86 1) translate(-280 -200)"><path d="M280 190 C340 200 370 270 360 330 C354 370 320 392 288 380 C272 330 266 260 280 190Z" fill="#13A26B" stroke="#0B4A35" stroke-width="6" stroke-linejoin="round"/><path d="M334 260 C338 300 332 336 316 360M312 250 C316 290 310 326 296 350" fill="none" stroke="#0B6B49" stroke-width="7" stroke-linecap="round"/></g>
+  <ellipse cx="200" cy="250" rx="112" ry="140" fill="#0D5A3F"/>
+ <ellipse cx="200" cy="290" rx="78" ry="92" fill="#DFF5EC"/>
+ <path d="M168 268l12 12 12-12M208 268l12 12 12-12M188 300l12 12 12-12" fill="none" stroke="#8EDCBE" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<g><ellipse cx="200" cy="175" rx="104" ry="82" fill="#0D5A3F"/><path fill="#0D5A3F" d="M112 70 L150 120 L250 120 L288 70 L300 150 L100 150Z"/>
+ <g id="eyes">
+  <circle cx="148" cy="170" r="54" fill="#10241C"/><circle cx="252" cy="170" r="54" fill="#10241C"/>
+  <rect x="190" y="160" width="20" height="16" rx="6" fill="#10241C"/>
+  <circle cx="148" cy="170" r="42" fill="#FBFFFD"/><circle cx="252" cy="170" r="42" fill="#FBFFFD"/>
+  <g class="opp"><circle fill="#F5B731" cx="150" cy="172" r="29"/><circle cx="250" cy="172" r="29" fill="#F5B731"/>
+  <circle cx="150" cy="172" r="17" fill="#10241C"/><circle cx="250" cy="172" r="17" fill="#10241C"/>
+  <circle cx="158" cy="163" r="6" fill="#fff"/><circle cx="258" cy="163" r="6" fill="#fff"/></g>
+  <rect class="olid" fill="#0D5A3F" x="104" y="126" width="88" height="92" rx="8"/><rect class="olid" fill="#0D5A3F" x="208" y="126" width="88" height="92" rx="8"/>
+ </g>
+ <ellipse cx="112" cy="232" rx="18" ry="10" fill="#EE9C8E" opacity=".9"/><ellipse cx="288" cy="232" rx="18" ry="10" fill="#EE9C8E" opacity=".9"/>
+ <path d="M186 214L214 214 L200 240Z" fill="#F5B731" stroke="#E09B13" stroke-width="3" stroke-linejoin="round"/></g>
+ <g class="nf-feet" fill="none" stroke="#F5B731" stroke-width="9" stroke-linecap="round"><path d="M160 384l-8 16M170 386v16M180 384l8 16"/><path d="M220 384l-8 16M230 386v16M240 384l8 16"/></g>
+</svg>`;
   main.appendChild(w);
   const pp = w.querySelector(".opp"), lids = w.querySelectorAll(".olid"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fit = () => { const t = document.getElementById("tabbar"); app.style.setProperty("--tabbar-h", (t && t.offsetHeight ? t.offsetHeight : 0) + "px"); };
@@ -11496,7 +11512,7 @@ try { if (/[?&]site\b/.test(location.search)) window.KEEPWISE_SITE = true; if ((
   if (calm) return;
   setInterval(() => { if (document.hidden || getComputedStyle(w).opacity === "0") return; const now = Date.now();
     if (now > until && now > next){ const a = Math.random() * 6.283, r = Math.random() * 7; tx = Math.cos(a) * r; ty = Math.sin(a) * r * .7; next = now + 1400 + Math.random() * 2200; }
-    x += (tx - x) * .22; y += (ty - y) * .22; pp.style.transform = `translate(${x.toFixed(2)}px,${y.toFixed(2)}px)`;
+    x += (tx - x) * .22; y += (ty - y) * .22; pp.style.transform = `translate(${(x * 1.3).toFixed(2)}px,${(y * 1.3).toFixed(2)}px)`;
     const b = (now % 5200) < 130; lids.forEach(l => { l.style.transform = b ? "scaleY(1)" : "scaleY(0)"; }); }, 60);
 } catch(e){} })();
 try { widgetSoon(); } catch(e){}   // the widget catches up when the app opens
@@ -11598,7 +11614,7 @@ initShared();
 
 <section class="nf-sc nf-flip" id="kws-android" style="--sky:var(--s8)"><div class="nf-copy"><h2>Fly through the month.</h2><p>Start free in your browser, or get the app on Android. Your budget never leaves your phone.</p>
  <div class="nf-cta"><button type="button" class="nf-b-main" data-kws-start>Start free</button><a class="nf-b-play" href="https://play.google.com/store/apps/details?id=com.mykeepwise.app"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34a853" d="M3.6 2.2 13.4 12l-9.8 9.8c-.4-.2-.6-.6-.6-1.1V3.3c0-.5.2-.9.6-1.1z"/><path fill="#fbbc04" d="m16.7 15.3-3.3-3.3 3.3-3.3 3.8 2.2c1 .6 1 1.6 0 2.2z"/><path fill="#ea4335" d="M16.7 15.3 13.4 12l-9.8 9.8c.4.2.9.2 1.4-.1z"/><path fill="#4285f4" d="M16.7 8.7 5 2.3c-.5-.3-1-.3-1.4-.1l9.8 9.8z"/></svg> Get it on Google Play</a></div></div>
- <div class="nf-art"><div class="nf-jar"><i class="nf-perch"></i></div></div></section>
+ <div class="nf-art"><div class="nf-jar"><i class="nf-perch"></i><b class="nf-lid"></b><i class="nf-honey"></i><i class="nf-coin c1"></i><i class="nf-coin c2"></i><i class="nf-coin c3"></i><i class="nf-coin c4"></i><i class="nf-coin nf-drop"></i><i class="nf-shine"></i><span class="nf-label"><small>kept this month</small>$813.86</span></div><i class="nf-jshadow"></i></div></section>
 </main>
 <div class="nf-dock" aria-hidden="true"><span><b>Free</b> · No ads · Takes a minute</span><button type="button" class="nf-b-main" data-kws-start tabindex="-1">Start free</button></div>
 <div class="nf-sheet" data-nf-sheet hidden><button type="button" class="nf-sback" data-nf-close aria-label="Close"></button><div class="nf-sbox" role="dialog" aria-modal="true" aria-label="Add KeepWise to your iPhone"><button type="button" class="nf-sx" data-nf-close aria-label="Close">✕</button>
@@ -11733,6 +11749,22 @@ initShared();
 @media (max-width:860px){#kws .nf-calcin{grid-template-columns:1fr;gap:96px}#kws .nf-pin{grid-template-columns:1fr;gap:34px}#kws .nf-pb{--r:86px}#kws .nf-ctext{text-align:center}#kws .nf-ctext .nf-lead{margin-inline:auto}#kws .nf-pphone{width:200px;margin:0 auto}#kws .nf-ptext{text-align:center}#kws .nf-ptext .nf-lead{margin-inline:auto}#kws .nf-cout b{font-size:clamp(28px,8.4vw,40px);white-space:nowrap}}
 @media (prefers-reduced-motion:reduce){#kws .nf-shoot,#kws .nf-pb{display:none}#kws .nf-plock,#kws .nf-pd,#kws .nf-iv1 svg,#kws .nf-iv2::after,#kws .nf-iv3 img,#kws .nf-moon.nf-rise{animation:none}#kws .nf-isteps li{opacity:1;animation:none}}
 #kws .nf-owl:not(.nf-flying):not(.nf-wave) .nf-wl{transform:rotate(-7deg) scaleX(.86)}#kws .nf-owl:not(.nf-flying):not(.nf-wave) .nf-wr{transform:rotate(7deg) scaleX(.86)}#kws .nf-wl,#kws .nf-wr{transition:transform .3s}
+#kws.kws .nf-jar{width:220px;height:260px;border-radius:34px 34px 52px 52px;border:6px solid rgba(255,255,255,.75);background:rgba(255,255,255,.08);box-shadow:inset 0 0 40px rgba(255,255,255,.08),0 0 90px rgba(245,183,49,.35);overflow:visible;position:relative}
+#kws[data-nf=light] .nf-jar{border-color:#0f5e43;background:rgba(255,255,255,.55);box-shadow:0 20px 60px rgba(15,94,67,.18)}
+#kws .nf-lid{position:absolute;left:14px;right:14px;top:-18px;height:20px;border-radius:12px 12px 6px 6px;background:linear-gradient(#e9eef8,#b9c2d8);border:4px solid rgba(255,255,255,.75);border-bottom:0}
+#kws[data-nf=light] .nf-lid{background:linear-gradient(#1a8a62,#0f5e43);border-color:#0f5e43}
+#kws .nf-honey{position:absolute;left:0;right:0;bottom:0;height:58%;border-radius:0 0 44px 44px;background:linear-gradient(#f8c24a,#e39a12);overflow:hidden}
+#kws .nf-honey::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:rgba(255,255,255,.28);border-radius:50%}
+#kws .nf-coin{position:absolute;width:52px;height:20px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#ffe08a,#f2b53a 60%,#c98a12);box-shadow:inset 0 -3px 0 rgba(150,95,0,.35)}
+#kws .nf-coin.c1{left:30px;bottom:56%}#kws .nf-coin.c2{left:78px;bottom:57.5%}#kws .nf-coin.c3{left:124px;bottom:56.5%}#kws .nf-coin.c4{left:56px;bottom:61%}
+#kws .nf-drop{left:96px;top:14%;animation:nf-coin 3.2s cubic-bezier(.5,0,.8,.6) infinite}
+@keyframes nf-coin{0%{transform:translateY(-70px) rotate(-10deg);opacity:0}12%{opacity:1}55%{transform:translateY(46px) rotate(8deg);opacity:1}62%,100%{transform:translateY(52px);opacity:0}}
+#kws .nf-shine{position:absolute;left:18px;top:28px;width:10px;height:62%;border-radius:10px;background:linear-gradient(rgba(255,255,255,.75),rgba(255,255,255,.1))}
+#kws .nf-label{position:absolute;left:50%;bottom:22%;transform:translateX(-50%) rotate(-4deg);padding:8px 16px;border-radius:12px;background:#fff;border:3px solid #0f5e43;color:#10241c;font:700 24px/1.05 "Bricolage Grotesque",system-ui,sans-serif;text-align:center;white-space:nowrap;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+#kws .nf-label small{display:block;font:400 12px "Atkinson Hyperlegible",system-ui,sans-serif;color:#4c5f57}
+#kws .nf-art:has(.nf-jshadow){flex-direction:column;align-items:center}#kws .nf-jshadow{display:block;width:240px;height:22px;margin:14px auto 0;flex:none;border-radius:50%;background:radial-gradient(rgba(0,0,0,.35),transparent 70%)}
+@media (max-width:760px){#kws.kws .nf-jar{width:170px;height:200px}#kws .nf-coin{width:40px;height:16px}#kws .nf-coin.c1{left:20px}#kws .nf-coin.c2{left:58px}#kws .nf-coin.c3{left:96px}#kws .nf-coin.c4{left:40px}#kws .nf-drop{left:70px}#kws .nf-label{font-size:19px}#kws .nf-jshadow{width:180px}}
+@media (prefers-reduced-motion:reduce){#kws .nf-drop{animation:none;opacity:0}}
 #kws .nf-faq summary{color:var(--text)}#kws summary,#kws h1,#kws h2,#kws h3{color:var(--text)}
 .bad{color:var(--rust)!important}
 #kws{--text:#eef1ff;--dim:#aeb5dc;--honey:#f5b731;--mint:#3ef0b0;--onmint:#06281c;--glass1:rgba(255,255,255,.16);--glass2:rgba(255,255,255,.05);--edge:rgba(225,220,255,.35);--shadow:0 30px 80px rgba(0,0,0,.45);--ground:#060a1c;--btn:#eef1ff;--onbtn:#070b20;--line:rgba(255,255,255,.13);--soft:rgba(255,255,255,.08);color-scheme:dark;

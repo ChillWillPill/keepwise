@@ -18,12 +18,25 @@
         </activity>
         <!-- One home screen icon per theme; the app turns on the one that matches the chosen theme (IconBridge). -->
         <activity-alias
-            android:name=".Icon_classic"
+            android:name=".Icon_flight"
             android:targetActivity=".MainActivity"
             android:icon="@mipmap/ic_launcher"
             android:roundIcon="@mipmap/ic_launcher_round"
             android:label="@string/app_name"
             android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Icon_classic"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_kw_classic"
+            android:roundIcon="@mipmap/ic_kw_classic_round"
+            android:label="@string/app_name"
+            android:enabled="false"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

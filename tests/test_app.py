@@ -1367,7 +1367,7 @@ async def first_run_setup_flow(ctx):
     assert (await state(pg)) is None, "nothing saved until setup is finished"
     await pg.click("[data-w-next]"); await pg.click("[data-setup] .wiz-bar [data-w-next]")
     assert "Enter what comes in" in await pg.inner_text("#toast"), "income is needed, or Skip for now"
-    assert await pg.evaluate("document.documentElement.dataset.theme") == "light", "setup is always in the light look"
+    assert await pg.evaluate("document.documentElement.dataset.skin") == "flight" and await pg.evaluate("document.documentElement.dataset.theme") in (None, "light", "dark"), "setup is in the default Night Flight look, following the phone's light or dark"
     await pg.select_option("[data-w=cur]", "GBP"); await pg.wait_for_timeout(80)
     assert "£" in await text(pg, ".sf-amt em")
     await pg.fill("[data-w=income]", "4200"); await pg.keyboard.press("Enter"); await pg.wait_for_timeout(150)
@@ -6893,9 +6893,9 @@ async def the_widgets_get_the_week_and_open_the_owl(ctx):
 async def the_tour_plays_by_itself_and_pauses(ctx):
     pg = await open_app(ctx, month_tabs=True)
     await pg.click("#acct-btn"); await pg.wait_for_timeout(280); await pg.click("#sidenav [data-menu=tour]"); await pg.wait_for_timeout(300)
-    assert "1 of 12" in await pg.inner_text("#tour") and await pg.evaluate("document.documentElement.dataset.skin") == "classic", "the tour runs in the Blue look"
+    assert "1 of 12" in await pg.inner_text("#tour") and await pg.evaluate("document.documentElement.dataset.skin") == "flight", "the tour runs in the default Night Flight look"
     bg = await pg.evaluate("[getComputedStyle(document.getElementById('tour')).backgroundColor, getComputedStyle(document.querySelector('#tour .tour-go')).backgroundColor]")
-    assert bg[1] == "rgb(11, 122, 85)", ("the tour wears the default KeepWise green", bg)
+    g = [int(v) for v in re.findall(r"\d+", bg[1])[:3]]; assert g[1] > g[0] + 40 and g[1] > g[2], ("the tour button wears the Night Flight green", bg)
     await pg.wait_for_timeout(6400); assert "2 of 12" in await pg.inner_text("#tour"), "the next scene follows on its own"
     await pg.click("#tour [data-tour-pause]"); await pg.wait_for_timeout(6400); assert "2 of 12" in await pg.inner_text("#tour"), "paused stays put"
     assert await pg.get_attribute("#tour [data-tour-pause]", "aria-label") == "Play"
