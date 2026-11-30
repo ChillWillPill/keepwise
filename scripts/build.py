@@ -9,7 +9,7 @@ head = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="description" content="See what you keep at month end: subscriptions, cheaper swaps, codes, budget and bill splitting.">
+<meta name="description" content="KeepWise shows what you can spend today and what you will keep by month end. Bills, subscriptions, splits, trips and loans in one calm app. Free, and your budget stays on your phone.">
 <link rel="canonical" href="https://mykeepwise.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KeepWise">
