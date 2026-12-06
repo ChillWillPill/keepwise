@@ -33,6 +33,354 @@
 <script>/* the website covers the app at mykeepwise.com: keep the app hidden from the first frame so it never flashes */
 try { var kp = location.pathname.replace(/\/index\.html$/, "").replace(/\/+$/, "") || "/";
   if (!window.Capacitor && !(window.matchMedia && matchMedia("(display-mode: standalone)").matches) && !/[?&#]app\b/.test(location.href) && (kp === "/" || /^\/(features|how-it-works|android|plus)$/.test(kp) || /[?&]site\b/.test(location.search))) document.documentElement.classList.add("kw-site-boot"); } catch(e){}</script>
+<template id="site-tpl">
+<div class="kws" id="kws" data-nf="dark"><nav aria-label="Main"><a class="nf-brand" href="/" data-kws-top><img src="icons/icon-192.png" alt="" width="30" height="30"><b>KeepWise</b></a><div class="nf-links"><a href="#kws-tour">More</a><a href="#kws-feat">Features</a><a href="#kws-plus">Pricing</a><a href="#kws-faq">Questions</a></div>
+ <button class="nf-tbtn" id="nf-tbtn" type="button" aria-label="Switch to light theme"></button><span class="kws-act"><button type="button" class="nf-signin" data-kws-signin>Sign in</button><button type="button" class="nf-start" data-kws-start>Start free</button></span></nav>
+<div class="nf-owl" id="nf-owl"><svg class="nf-owlsvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" aria-hidden="true">
+ <g id="wingL" class="nf-wing nf-wl"><path d="M120 190 C60 200 30 270 40 330 C46 370 80 392 112 380 C128 330 134 260 120 190Z" fill="#13A26B" stroke="#0B4A35" stroke-width="6" stroke-linejoin="round"/><path d="M66 260 C62 300 68 336 84 360M88 250 C84 290 90 326 104 350" fill="none" stroke="#0B6B49" stroke-width="7" stroke-linecap="round"/></g>
+ <g id="wingR" class="nf-wing nf-wr"><path d="M280 190 C340 200 370 270 360 330 C354 370 320 392 288 380 C272 330 266 260 280 190Z" fill="#13A26B" stroke="#0B4A35" stroke-width="6" stroke-linejoin="round"/><path d="M334 260 C338 300 332 336 316 360M312 250 C316 290 310 326 296 350" fill="none" stroke="#0B6B49" stroke-width="7" stroke-linecap="round"/></g>
+  <ellipse cx="200" cy="250" rx="112" ry="140" fill="#0D5A3F"/>
+ <ellipse cx="200" cy="290" rx="78" ry="92" fill="#DFF5EC"/>
+ <path d="M168 268l12 12 12-12M208 268l12 12 12-12M188 300l12 12 12-12" fill="none" stroke="#8EDCBE" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="nf-head"><ellipse cx="200" cy="175" rx="104" ry="82" fill="#0D5A3F"/><path d="M112 70 L150 120 L250 120 L288 70 L300 150 L100 150Z" fill="#0D5A3F"/>
+ <g id="eyes">
+  <circle cx="148" cy="170" r="54" fill="#10241C"/><circle cx="252" cy="170" r="54" fill="#10241C"/>
+  <rect x="190" y="160" width="20" height="16" rx="6" fill="#10241C"/>
+  <circle cx="148" cy="170" r="42" fill="#FBFFFD"/><circle cx="252" cy="170" r="42" fill="#FBFFFD"/>
+  <g class="nf-look"><circle cx="150" cy="172" r="29" fill="#F5B731"/><circle cx="250" cy="172" r="29" fill="#F5B731"/>
+  <circle cx="150" cy="172" r="17" fill="#10241C"/><circle cx="250" cy="172" r="17" fill="#10241C"/>
+  <circle cx="158" cy="163" r="6" fill="#fff"/><circle cx="258" cy="163" r="6" fill="#fff"/></g>
+  <g class="nf-lids" fill="#0D5A3F"><rect x="104" y="126" width="88" height="0" rx="8"/><rect x="208" y="126" width="88" height="0" rx="8"/></g>
+ </g>
+ <ellipse cx="112" cy="232" rx="18" ry="10" fill="#EE9C8E" opacity=".9"/><ellipse cx="288" cy="232" rx="18" ry="10" fill="#EE9C8E" opacity=".9"/>
+ <path d="M186 214 L214 214 L200 240Z" fill="#F5B731" stroke="#E09B13" stroke-width="3" stroke-linejoin="round"/></g>
+ <g class="nf-feet" fill="none" stroke="#F5B731" stroke-width="9" stroke-linecap="round"><path d="M160 384l-8 16M170 386v16M180 384l8 16"/><path d="M220 384l-8 16M230 386v16M240 384l8 16"/></g>
+</svg>
+</div>
+<main>
+<section class="nf-sc" style="--sky:var(--s0)"><i class="nf-shoot" aria-hidden="true"></i><div class="nf-copy"><h1>Money that finally feels calm.</h1><p>A wise little owl watches your bills, subscriptions and spending, so you always know what you can spend and what you'll keep.</p>
+ <div class="nf-cta"><button type="button" class="nf-b-main" data-kws-start>Start free</button><a class="nf-b-play" href="https://play.google.com/store/apps/details?id=com.mykeepwise.app"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34a853" d="M3.6 2.2 13.4 12l-9.8 9.8c-.4-.2-.6-.6-.6-1.1V3.3c0-.5.2-.9.6-1.1z"/><path fill="#fbbc04" d="m16.7 15.3-3.3-3.3 3.3-3.3 3.8 2.2c1 .6 1 1.6 0 2.2z"/><path fill="#ea4335" d="M16.7 15.3 13.4 12l-9.8 9.8c.4.2.9.2 1.4-.1z"/><path fill="#4285f4" d="M16.7 8.7 5 2.3c-.5-.3-1-.3-1.4-.1l9.8 9.8z"/></svg> Get it on Google Play</a><button type="button" class="nf-ios" data-nf-ios hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.1-1.2 2.9-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.4-.9-2.4-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>Add to your iPhone</button><span class="nf-fine">Free forever. No bank login. No ads.</span></div></div>
+ <div class="nf-art"><div class="nf-moon"><i class="nf-perch"></i></div></div></section>
+<section class="nf-wide nf-calc" id="kws-calc" style="--sky:var(--s1)"><div class="nf-calcin">
+ <div class="nf-ctext"><h2>What will you keep?</h2><p class="nf-lead">Move the sliders. The owl will tell you how it looks.</p></div>
+ <div class="nf-cbox"><i class="nf-perch" style="left:84%;top:0"></i>
+  <label class="nf-sl"><span>Take-home pay a month <b data-o="pay"></b></span><input type="range" min="1000" max="12000" step="50" value="4200" data-k="pay" aria-label="Take-home pay a month"></label>
+  <label class="nf-sl"><span>Bills and subscriptions <b data-o="bills"></b></span><input type="range" min="0" max="8000" step="50" value="2350" data-k="bills" aria-label="Bills and subscriptions a month"></label>
+  <label class="nf-sl"><span>Everyday spending <b data-o="spend"></b></span><input type="range" min="0" max="5000" step="50" value="1100" data-k="spend" aria-label="Everyday spending a month"></label>
+  <div class="nf-cout"><small>You'd keep</small><b data-o="keep"></b><span data-o="yr"></span><em data-o="mood"></em></div>
+  <button type="button" class="nf-b-main" data-kws-start>Find my real number</button><p class="nf-cnote">A quick estimate. KeepWise works it out from your real pay and bills.</p></div>
+</div></section>
+<section class="nf-sc nf-flip" id="kws-how" style="--sky:var(--s1)"><div class="nf-copy"><div class="nf-n"><em>01</em> of 04</div><h2>Know what's safe to spend today.</h2><p>One number each morning, worked out from your pay and bills. If the coffee fits, enjoy it.</p></div>
+ <div class="nf-art"><div class="nf-glass"><i class="nf-perch"></i><small>Safe to spend today</small><div class="nf-big">$71.46</div><small>$643.13 left this month, 9 days to go</small></div></div></section>
+<section class="nf-sc" style="--sky:var(--s2)"><div class="nf-copy"><div class="nf-n"><em>02</em> of 04</div><h2>Bills handled before payday.</h2><p>Rent, phone and car are set aside first. Get a heads-up before each one, and tick them off as they're paid.</p></div>
+ <div class="nf-art"><div class="nf-glass"><i class="nf-perch"></i><small>Bills this month</small><div class="nf-row"><span>Rent</span><span class="nf-ok">Paid ✓</span></div><div class="nf-row"><span>Phone</span><span class="nf-ok">Paid ✓</span></div><div class="nf-row"><span>Car insurance</span><span>$142 · Dec 3</span></div><div class="nf-row"><span>Electric</span><span>$88 · Dec 6</span></div></div></div></section>
+<section class="nf-sc nf-flip" style="--sky:var(--s3)"><div class="nf-copy"><div class="nf-n"><em>03</em> of 04</div><h2>No free trial sneaks into a charge.</h2><p>Subscriptions you barely use get flagged, and you get a nudge two days before a trial ends, with the link to cancel.</p></div>
+ <div class="nf-art"><div class="nf-glass"><i class="nf-perch"></i><small>Free trial</small><div class="nf-big" style="font-size:34px">Streaming trial</div><small>Ends Tuesday, then $9.99 a month</small><br><span class="nf-pill">2 days left</span><div class="nf-two"><span>Keep it</span><span>Cancel it</span></div></div></div></section>
+<section class="nf-sc" style="--sky:var(--s4)"><div class="nf-copy"><div class="nf-n"><em>04</em> of 04</div><h2>Ask the owl anything.</h2><p>It answers from your own numbers, right on your phone. Or just tell it "coffee 5" and it's logged.</p></div>
+ <div class="nf-art"><div class="nf-glass"><i class="nf-perch"></i><div class="nf-b1">Can I afford $200 this weekend?</div><div class="nf-b2">Yes. You'd still have $443.13 left for 9 days, about $49 a day.</div></div></div></section>
+
+<section class="nf-wide nf-tour" id="kws-tour" style="--sky:var(--s4)" data-nftour><div class="nf-tg"><div class="nf-left"><div class="nf-head nf-thead"><h2 style="position:relative"><i class="nf-perch" style="left:44px;top:calc(.14em - 6px)"></i>There's more.</h2><p class="nf-lead">The real app, in motion.</p></div>
+ <div class="nf-tabs" role="tablist" aria-label="What KeepWise does"><button type="button" role="tab" class="nf-tt" data-tt="split" id="nf-tt-split" aria-controls="nf-tp-split" aria-selected="true" tabindex="0">Splits</button><button type="button" role="tab" class="nf-tt" data-tt="trips" id="nf-tt-trips" aria-controls="nf-tp-trips" aria-selected="false" tabindex="-1">Trips</button><button type="button" role="tab" class="nf-tt" data-tt="loans" id="nf-tt-loans" aria-controls="nf-tp-loans" aria-selected="false" tabindex="-1">Loans</button><button type="button" role="tab" class="nf-tt" data-tt="biz" id="nf-tt-biz" aria-controls="nf-tp-biz" aria-selected="false" tabindex="-1">Business <small>Plus</small></button></div></div>
+ <div class="nf-stage"><div class="nf-copy2"><div class="nf-tp" role="tabpanel" id="nf-tp-split" aria-labelledby="nf-tt-split" data-glow="#5aa9ff"><h3>Splits without <em>the awkward texts.</em></h3><ol class="nf-steps" hidden><li data-at="0.5">Who owes who</li><li data-at="3.0">Person by person</li><li data-at="7.3">✓ Got paid</li></ol><button type="button" class="nf-b-main" data-kws-start>Start free</button></div><div class="nf-tp" role="tabpanel" id="nf-tp-trips" aria-labelledby="nf-tt-trips" data-glow="#4cc9f0" hidden><h3>A budget for <em>every trip.</em></h3><ol class="nf-steps" hidden><li data-at="2.0">Miami, $1,200</li><li data-at="5.2">Dinner $64</li><li data-at="7.3">✓ $1,136 left</li></ol><button type="button" class="nf-b-main" data-kws-start>Start free</button></div><div class="nf-tp" role="tabpanel" id="nf-tp-loans" aria-labelledby="nf-tt-loans" data-glow="#ff8f7a" hidden><h3>See when you'll be <em>debt-free.</em></h3><ol class="nf-steps" hidden><li data-at="3.0">Debt-free Nov 2029</li><li data-at="7.6">Log $350</li><li data-at="11.0">✓ $12,250 left</li></ol><button type="button" class="nf-b-main" data-kws-start>Start free</button></div><div class="nf-tp" role="tabpanel" id="nf-tp-biz" aria-labelledby="nf-tt-biz" data-glow="#f5b731" hidden><h3>Your side business, <em>at a glance.</em></h3><ol class="nf-steps" hidden><li data-at="2.3">Profit, live</li><li data-at="4.5">Sales vs costs</li><li data-at="6.8">7 days to 6 months</li></ol><button type="button" class="nf-b-main" data-kws-plusjoin>Join the early list</button></div></div><div class="nf-phone"><div class="nf-callout" aria-live="polite"></div><video muted playsinline preload="none" poster="site/clips/split-dark.jpg" aria-label="A short clip of the app"></video><button type="button" class="nf-play" data-nftour-play aria-label="Play the clip" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button><div class="nf-dots" aria-hidden="true"><i></i><i></i><i></i></div></div></div></div></section>
+<section class="nf-wide nf-xray" id="kws-xray" style="--sky:var(--s4)"><div class="nf-xin">
+ <div class="nf-head nf-xhead"><h2 style="position:relative"><i class="nf-perch" style="left:50%;top:calc(.14em - 6px)"></i>What do your subscriptions cost a year?</h2><p class="nf-lead">Tap the ones you pay for.</p></div>
+ <div class="nf-xchips" data-xray></div>
+ <div class="nf-xout"><div><small data-x="n">Tap a few to start</small><b data-x="yr">$0</b><span>a year</span></div><div class="nf-xbar"><i data-x="bar"></i></div><p data-x="cut"></p></div>
+ <p class="nf-cnote">US prices for one common plan of each. Yours may differ.</p>
+</div></section>
+<section class="nf-wide" id="kws-feat" style="--sky:var(--s5)"><div class="nf-head"><h2 style="position:relative"><i class="nf-perch" style="left:min(90px,30%);top:calc(.14em - 6px)"></i>Everything it does, free.</h2><p class="nf-lead">No trial, no ads, no limits on the basics. Your budget stays on your phone.</p></div>
+ <div class="nf-feats"><div class="nf-feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="#f5b731" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg></i><h3>Left to spend, every day</h3><p>What's safe today and what you'll keep by month end, with Why? to show the math.</p></div><div class="nf-feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="#3ef0b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9H3z"/><path d="m9 15 2 2 4-4"/></svg></i><h3>Bills and reminders</h3><p>Everything due in the next 7 days, a heads-up before payday, and a tick when it's paid.</p></div><div class="nf-feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="#ff8f7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><h3>Subscriptions and trials</h3><p>Monthly and yearly costs, unused ones flagged, trial alerts and how to cancel.</p></div><div class="nf-feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="#a99bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></i><h3>Ask the owl</h3><p>"How much will I save?" or "coffee 5". Answers and logging, worked out on your phone.</p></div><div class="nf-feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="#7cc8ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="3"/><path d="M2 10h20"/></svg></i><h3>Cards and loans</h3><p>Limits, payments and what paying a little extra saves you.</p></div><div class="nf-feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="#f5b731" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V9l6-5 6 5v11"/></svg></i><h3>Statement import</h3><p>Bring in a bank statement as CSV, PDF or a photo and see it sorted.</p></div><div class="nf-feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="#3ef0b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16l20-8M7 14l-2 6M17 10l3 6"/></svg></i><h3>Trips and events</h3><p>A budget for each trip, with your flights and a checklist before you go.</p></div><div class="nf-feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="#ff8f7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3"/><circle cx="17" cy="9" r="3"/><path d="M3 20c0-3 2-5 5-5s5 2 5 5M13 20c0-3 2-5 4-5s4 2 4 5"/></svg></i><h3>Splits</h3><p>Split a bill with friends and get the message written for you.</p></div><div class="nf-feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="#a99bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 7h6M9 11h6"/></svg></i><h3>Widget and app lock</h3><p>Your number on the home screen, and the app locked with your fingerprint.</p></div></div></section>
+
+<section class="nf-wide nf-priv" id="kws-private" style="--sky:var(--s5)"><div class="nf-pin">
+ <div class="nf-pphone" aria-hidden="true"><div class="nf-plock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+  <span class="nf-pd" style="--x:36%;--y:16%;--d:0s">Pay $4,200</span><span class="nf-pd" style="--x:64%;--y:31%;--d:.8s">Rent $1,450</span><span class="nf-pd" style="--x:36%;--y:69%;--d:1.6s">Netflix $19.99</span><span class="nf-pd" style="--x:64%;--y:84%;--d:2.4s">Coffee $5</span>
+  <i class="nf-pb" style="--a:-30deg;--d:0s"></i><i class="nf-pb" style="--a:40deg;--d:1.2s"></i><i class="nf-pb" style="--a:160deg;--d:2.1s"></i><i class="nf-pb" style="--a:220deg;--d:3s"></i></div>
+ <div class="nf-ptext"><h2>Your budget stays on your phone.</h2><p class="nf-lead">No bank login needed. Nothing about your budget is sent to our servers. Sync is optional, and it's locked with your passphrase before it leaves your phone.</p></div>
+</div></section>
+<section class="nf-wide" id="kws-plus" style="--sky:var(--s6)"><div class="nf-head"><h2>Free for everyone. Plus when you want more.</h2><p class="nf-lead">Plus is coming soon. Join the early list and we'll email you the day it opens. Each paid plan will start with 7 days free.</p></div>
+ <div class="nf-plans">
+  <div class="nf-plan"><h3>Free</h3><div class="nf-price">$0 <small>forever</small></div><ul><li>Your month-end number and what's safe to spend</li><li>Bills, subscriptions and free-trial reminders</li><li>Ask the owl, log a spend in seconds</li><li>Cards, loans, trips and splits</li><li>Statement import, trends and backups</li><li>Themes, home-screen widget, app lock</li></ul><button type="button" class="nf-b-main" data-kws-start>Start free</button></div>
+  <div class="nf-plan nf-hot kws-pro"><i class="nf-perch"></i><h3>Plus</h3><div class="nf-price">$9.99 <small>a month, or $79 a year</small></div><ul><li>Everything in Free</li><li>Your money on every device, kept in sync and locked with your passphrase</li><li>A business page with your logo and a Pay button</li><li>Invoices, costs and reports for a side business</li><li>Split emails sent for you</li><li>Today's prices in Cheaper</li></ul><button type="button" class="nf-b-play" data-kws-plusjoin>Join the early list</button></div>
+  <div class="nf-plan kws-ultra"><h3>Plus Ultra</h3><div class="nf-price">$19.99 <small>a month, or $159 a year</small></div><ul><li>Everything in Plus</li><li>Connect your US bank accounts, so spending comes in by itself</li><li>"Since last time": what changed since you last looked</li></ul><button type="button" class="nf-b-play" data-kws-plusjoin>Join the early list</button></div>
+ </div>
+ <div id="kws-plusx" class="nf-plusx"><div class="nf-px"><b>Your banks, live</b><span>Plus Ultra connects your US bank accounts, so spending comes in by itself.</span></div><div class="nf-px"><b>Run your business</b><span>A business page with your logo, invoices, costs and reports.</span></div><div class="nf-pxcta"><button type="button" class="nf-b-main" data-kws-plusjoin>Join the early list</button><span class="nf-fine">Free to join. We'll email you the day it opens.</span></div></div>
+ <p class="nf-note">Plus Ultra is for the United States. Outside the US, Plus is priced for your country, and checkout shows the final amount with any local tax. <a href="https://mykeepwise.com/pricing.html">See all prices</a></p></section>
+
+<section class="nf-wide" id="kws-faq" style="--sky:var(--s7)"><div class="nf-head"><h2>Questions</h2></div><div class="nf-faq"><details><summary>Is it really free?</summary><p>Yes. Your month plan, bills, subscriptions, trips, splits and the owl are free forever, with no ads. Plus adds sync across devices and business tools, and Plus Ultra adds US bank connections.</p></details><details><summary>Do I have to connect my bank?</summary><p>No. Most people start by typing their pay and bills, which takes about a minute. Bank connections are optional, on Plus Ultra in the US.</p></details><details><summary>Where is my data?</summary><p>On your phone. Nothing about your budget is sent to our servers. If you turn on sync with Plus, it's locked with your passphrase before it leaves your device.</p></details><details><summary>How will the free trial work?</summary><p>When Plus opens, Plus and Plus Ultra will start with 7 days free. Cancel any time before the trial ends and you won't be charged.</p></details><details><summary>Does it work on iPhone?</summary><p>Yes. Open mykeepwise.com in Safari, tap Share, then Add to Home Screen. It works like an app. <button type="button" class="nf-plain" data-nf-ios-open>Show me how</button></p></details><details><summary>Is this financial advice?</summary><p>No. KeepWise gives estimates from the numbers you enter, to help you plan. It isn't financial advice.</p></details></div></section>
+
+<section class="nf-sc nf-flip" id="kws-android" style="--sky:var(--s8)"><div class="nf-copy"><h2>Fly through the month.</h2><p>Start free in your browser, or get the app on Android. Your budget never leaves your phone.</p>
+ <div class="nf-cta"><button type="button" class="nf-b-main" data-kws-start>Start free</button><a class="nf-b-play" href="https://play.google.com/store/apps/details?id=com.mykeepwise.app"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34a853" d="M3.6 2.2 13.4 12l-9.8 9.8c-.4-.2-.6-.6-.6-1.1V3.3c0-.5.2-.9.6-1.1z"/><path fill="#fbbc04" d="m16.7 15.3-3.3-3.3 3.3-3.3 3.8 2.2c1 .6 1 1.6 0 2.2z"/><path fill="#ea4335" d="M16.7 15.3 13.4 12l-9.8 9.8c.4.2.9.2 1.4-.1z"/><path fill="#4285f4" d="M16.7 8.7 5 2.3c-.5-.3-1-.3-1.4-.1l9.8 9.8z"/></svg> Get it on Google Play</a></div></div>
+ <div class="nf-art"><div class="nf-jar"><i class="nf-perch"></i><b class="nf-lid"></b><i class="nf-honey"></i><i class="nf-coin c1"></i><i class="nf-coin c2"></i><i class="nf-coin c3"></i><i class="nf-coin c4"></i><i class="nf-coin nf-drop"></i><i class="nf-shine"></i><span class="nf-label"><small>kept this month</small>$813.86</span></div><i class="nf-jshadow"></i></div></section>
+</main>
+<div class="nf-dock" aria-hidden="true"><span><b>Free</b> · No ads · Takes a minute</span><button type="button" class="nf-b-main" data-kws-start tabindex="-1">Start free</button></div>
+<div class="nf-sheet" data-nf-sheet hidden><button type="button" class="nf-sback" data-nf-close aria-label="Close"></button><div class="nf-sbox" role="dialog" aria-modal="true" aria-label="Add KeepWise to your iPhone"><button type="button" class="nf-sx" data-nf-close aria-label="Close">✕</button>
+ <h3>Add KeepWise to your iPhone</h3><ol class="nf-isteps">
+ <li><span class="nf-iv nf-iv1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></span><p>In Safari, tap <b>Share</b></p></li>
+ <li><span class="nf-iv nf-iv2"><b>Add to Home Screen</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span><p>Scroll and tap <b>Add to Home Screen</b></p></li>
+ <li><span class="nf-iv nf-iv3"><i></i><i></i><i></i><img src="icons/icon-192.png" alt="" width="44" height="44"><i></i></span><p>Open <b>KeepWise</b> from your Home Screen</p></li></ol>
+ <button type="button" class="nf-b-main" data-nf-close>Got it</button></div></div>
+<footer><b>KeepWise</b><nav aria-label="Footer"><a href="https://mykeepwise.com/pricing.html">Pricing</a><a href="https://mykeepwise.com/terms.html">Terms</a><a href="https://mykeepwise.com/privacy.html">Privacy</a><a href="https://mykeepwise.com/refund.html">Refunds</a><a href="delete.html">Delete account</a><span>support@mykeepwise.com</span></nav>
+ <p class="nf-legal">KeepWise LLC, a Virginia limited liability company. KeepWise gives estimates to help you plan. It is not financial advice.</p></footer></div>
+</template>
+<style>
+.kws{position:fixed;inset:0;z-index:2147483000;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+#kws .nf-brand{display:flex;align-items:center;gap:9px;text-decoration:none}#kws .nf-brand img{border-radius:50%}
+#kws .kws-act{display:flex;gap:8px;align-items:center}
+#kws .nf-start,#kws .nf-signin{border:0;cursor:pointer;font-family:inherit}
+#kws .nf-signin{background:none;color:var(--text);font-weight:700;font-size:15px;padding:10px 6px}
+#kws button.nf-b-main,#kws button.nf-b-play{border:0;cursor:pointer;font-family:inherit}
+#kws .nf-plusx{max-width:1140px;margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;align-items:center}
+#kws .nf-px{padding:18px 20px;border-radius:20px;background:var(--soft);border:1.5px solid var(--line);display:grid;gap:4px}#kws .nf-px span{color:var(--dim);font-size:15px}
+#kws .nf-pxcta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}#kws .nf-pxcta .nf-fine{margin:0}
+@media (max-width:820px){#kws .nf-tbtn{margin-left:auto}#kws .kws-act{gap:4px}}
+@media (max-width:420px){#kws nav{padding-inline:4vw}#kws .nf-brand b{display:none}#kws .nf-signin{font-size:14px}#kws .nf-start{padding:9px 14px}}
+#kws.kws .nf-moon{background:radial-gradient(circle at 30% 34%,rgba(150,152,175,.38) 0 8%,transparent 8.6%),radial-gradient(circle at 63% 58%,rgba(150,155,178,.32) 0 12%,transparent 12.6%),radial-gradient(circle at 42% 76%,rgba(150,155,178,.28) 0 6%,transparent 6.6%),radial-gradient(circle at 74% 30%,rgba(150,155,178,.26) 0 5%,transparent 5.6%),radial-gradient(circle at 22% 58%,rgba(150,155,178,.22) 0 4%,transparent 4.6%),radial-gradient(circle at 38% 36%,#fefdf8,#e8e6de 55%,#c2c5d3);box-shadow:inset -18px -14px 40px rgba(90,95,130,.35),0 0 80px rgba(220,225,255,.35),0 0 220px rgba(170,180,255,.18)}
+#kws.kws[data-nf=light] .nf-moon{background:radial-gradient(circle at 40% 40%,#fffbe8,#ffd769 45%,#f5a623 85%);box-shadow:0 0 110px rgba(245,183,49,.55),0 0 240px rgba(245,183,49,.25)}
+#kws[data-nf=light] .nf-moon::before{content:"";position:absolute;inset:-26%;border-radius:50%;z-index:-1;background:repeating-conic-gradient(rgba(255,190,50,.6) 0 5deg,transparent 5deg 15deg);-webkit-mask:radial-gradient(circle,transparent 50%,#000 51%,#000 62%,transparent 72%);mask:radial-gradient(circle,transparent 50%,#000 51%,#000 62%,transparent 72%);animation:nf-spin 80s linear infinite}
+#kws[data-nf=light] .nf-moon::after{content:"";position:absolute;left:50%;top:-46px;width:230px;height:90px;transform:translateX(-50%);filter:drop-shadow(0 12px 18px rgba(60,90,140,.18));background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20240%20110%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%220%22%20y1%3D%2210%22%20x2%3D%220%22%20y2%3D%22106%22%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23fff%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23dde9f8%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%20fill%3D%22url%28%23g%29%22%3E%3Ccircle%20cx%3D%2258%22%20cy%3D%2274%22%20r%3D%2232%22/%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%2252%22%20r%3D%2242%22/%3E%3Ccircle%20cx%3D%22148%22%20cy%3D%2248%22%20r%3D%2238%22/%3E%3Ccircle%20cx%3D%22186%22%20cy%3D%2274%22%20r%3D%2230%22/%3E%3Crect%20x%3D%2258%22%20y%3D%2270%22%20width%3D%22128%22%20height%3D%2236%22%20rx%3D%224%22/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+#kws[data-nf=light] .nf-moon .nf-perch{top:-38px;left:calc(50% + 4px)}
+@keyframes nf-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#kws .nf-moon::before{animation:none}}
+@media (max-width:760px){#kws[data-nf=light] .nf-moon::after{width:170px;height:68px;top:-34px}#kws[data-nf=light] .nf-moon .nf-perch{top:-30px}}
+@media (min-width:761px){#kws main>.nf-sc:first-child .nf-art{padding-top:190px}}
+#kws .nf-tour{padding-top:max(96px,9vh);min-height:100vh}#kws .nf-tour h2{font-size:clamp(34px,4.2vw,58px)}#kws .nf-tour .nf-head{margin:0 auto 26px;text-align:center}#kws .nf-tour .nf-lead{margin-inline:auto}#kws .nf-tabs{margin-inline:auto}
+#kws .nf-tabs{display:flex;gap:6px;padding:6px;border-radius:999px;background:var(--soft);border:1.5px solid var(--line);width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none;margin-bottom:34px}#kws .nf-tabs::-webkit-scrollbar{display:none}
+#kws .nf-tt{position:relative;flex:none;border:0;background:none;color:var(--dim);font:700 15px "Atkinson Hyperlegible",system-ui,sans-serif;padding:11px 18px;border-radius:999px;cursor:pointer;overflow:hidden;white-space:nowrap}
+#kws .nf-tt small{font-size:11px;padding:2px 7px;border-radius:99px;background:rgba(245,183,49,.22);color:var(--honey);margin-left:4px}
+#kws[data-nf=light] .nf-tt small{color:#9a6500}
+#kws .nf-tt[aria-selected=true]{background:var(--btn);color:var(--onbtn)}
+#kws .nf-tt[aria-selected=true]::after{content:"";position:absolute;left:14px;right:14px;bottom:5px;height:2px;border-radius:2px;background:var(--mint);transform-origin:left;transform:scaleX(var(--p,0))}
+#kws .nf-stage{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6vw;align-items:center;max-width:1000px;margin:0 auto}
+#kws .nf-tp h3{font-size:clamp(32px,4vw,54px);line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
+#kws .nf-tp h3 em{font-style:normal;color:var(--honey)}#kws[data-nf=light] .nf-tp h3 em{color:#b77900}
+#kws .nf-tp h3{animation:nf-up .55s cubic-bezier(.2,.8,.2,1) both}#kws .nf-tp .nf-b-main{margin-top:26px;animation:nf-up .55s .12s cubic-bezier(.2,.8,.2,1) both}
+@keyframes nf-up{from{opacity:0;transform:translateY(18px)}}
+#kws .nf-callout{position:absolute;z-index:2;left:-58%;top:30%;max-width:220px;padding:14px 18px;border-radius:18px 18px 18px 6px;background:linear-gradient(155deg,var(--glass1),var(--glass2));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1.5px solid var(--edge);box-shadow:var(--shadow);font:700 19px "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em;color:var(--text);opacity:0;white-space:nowrap}
+#kws .nf-callout.pop{animation:nf-pop .5s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes nf-pop{0%{opacity:0;transform:translateY(10px) scale(.85)}100%{opacity:1;transform:none}}
+#kws .nf-dots{position:absolute;left:0;right:0;bottom:-30px;display:flex;justify-content:center;gap:8px}#kws .nf-dots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:all .35s}#kws .nf-dots i.on{background:var(--glow,var(--mint));width:22px;border-radius:8px}
+#kws .nf-phone{animation:nf-float 6s ease-in-out infinite}@keyframes nf-float{50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){#kws .nf-phone,#kws .nf-tp h3,#kws .nf-tp .nf-b-main,#kws .nf-callout.pop{animation:none}#kws .nf-callout{opacity:1}}
+#kws .nf-steps{list-style:none;padding:0;margin:26px 0 28px;display:grid;gap:4px;max-width:380px}
+#kws .nf-steps li{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;color:var(--dim);cursor:pointer;transition:background .3s,color .3s}
+#kws .nf-steps li i{flex:none;width:10px;height:10px;border-radius:50%;border:2px solid var(--line);transition:all .3s}
+#kws .nf-steps li.on i{background:var(--mint);border-color:var(--mint)}
+#kws .nf-steps li.now{background:var(--soft);color:var(--text)}
+#kws .nf-steps li.now i{box-shadow:0 0 0 5px color-mix(in srgb,var(--mint) 25%,transparent)}
+#kws .nf-phone{position:relative;width:clamp(220px,calc((100vh - 330px) * .462),300px);aspect-ratio:390/844;border-radius:44px;padding:10px;background:linear-gradient(155deg,#2a2f55,#0b0f26);box-shadow:var(--shadow),0 0 0 1.5px var(--edge),0 0 90px color-mix(in srgb,var(--glow,#3ef0b0) 35%,transparent);transition:box-shadow .6s}
+#kws[data-nf=light] .nf-phone{background:linear-gradient(155deg,#1d2a24,#0c1411)}
+#kws .nf-phone video{display:block;width:100%;height:100%;border-radius:34px;object-fit:cover;background:#070b20}
+#kws .nf-play{position:absolute;inset:0;margin:auto;width:72px;height:72px;border-radius:50%;border:0;background:var(--mint);color:var(--onmint);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow)}#kws .nf-play svg{width:30px;height:30px}
+@media (min-width:1100px){#kws .nf-tg{display:grid;grid-template-columns:230px minmax(0,1fr) auto;gap:4vw;align-items:center;max-width:1240px;margin:0 auto}#kws .nf-tg .nf-stage{display:contents}
+ #kws .nf-tg .nf-tabs{flex-direction:column;width:auto;border-radius:26px;margin:0;padding:8px}#kws .nf-tg .nf-tt{text-align:left;border-radius:14px;padding:8px 16px;font-size:14.5px}
+ #kws .nf-tour{padding-top:84px;padding-bottom:40px;display:grid;align-items:center}#kws .nf-tg .nf-phone{width:clamp(240px,calc((100vh - 150px) * .462),340px)}#kws .nf-tour .nf-head{margin:0 0 18px;text-align:left}#kws .nf-tour .nf-head h2{font-size:40px;white-space:nowrap}#kws .nf-thead{position:relative;padding-top:112px}#kws .nf-tour .nf-lead{margin:8px 0 0;font-size:17px}#kws .nf-callout{left:-46%}}
+@media (max-width:1099px){#kws .nf-thead{position:relative;padding-top:120px}}
+@media (max-width:860px){#kws.kws .nf-tt{padding:10px 12px;font-size:14px}#kws.kws .nf-tt small{font-size:10px;padding:2px 5px;margin-left:3px}#kws .nf-phone{width:min(280px,72vw)}#kws .nf-stage{grid-template-columns:1fr;justify-items:center;gap:52px}#kws .nf-copy2{text-align:center}#kws .nf-tabs{width:auto}#kws .nf-callout{left:auto;right:-14px;top:auto;bottom:16%;font-size:16px;border-radius:18px 18px 6px 18px}}
+#kws .nf-sc .nf-glass>*:not(.nf-perch){opacity:0;transform:translateY(14px)}
+#kws .nf-sc .nf-glass.nf-in>*:not(.nf-perch){animation:nf-in .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes nf-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#kws .nf-sc .nf-glass.nf-in>*:nth-child(2){animation-delay:.08s}#kws .nf-sc .nf-glass.nf-in>*:nth-child(3){animation-delay:.22s}#kws .nf-sc .nf-glass.nf-in>*:nth-child(4){animation-delay:.36s}#kws .nf-sc .nf-glass.nf-in>*:nth-child(5){animation-delay:.5s}#kws .nf-sc .nf-glass.nf-in>*:nth-child(6){animation-delay:.64s}#kws .nf-sc .nf-glass.nf-in>*:nth-child(7){animation-delay:.78s}
+#kws .nf-glass.nf-in .nf-ok{display:inline-block;animation:nf-tick .5s cubic-bezier(.3,1.6,.5,1) both}#kws .nf-glass.nf-in .nf-row:nth-of-type(2) .nf-ok{animation-delay:.7s}#kws .nf-glass.nf-in .nf-row:nth-of-type(3) .nf-ok{animation-delay:1.1s}
+@keyframes nf-tick{0%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:none}}
+#kws .nf-glass.nf-in .nf-pill{animation:nf-in .6s .5s both,nf-pulse 2.2s 1.2s ease-in-out infinite}@keyframes nf-pulse{50%{box-shadow:0 0 0 8px rgba(245,183,49,0)}0%{box-shadow:0 0 0 0 rgba(245,183,49,.45)}}
+
+#kws .nf-typing{display:inline-flex;gap:4px;padding:12px 14px;margin-top:8px;border-radius:18px 18px 18px 4px;background:var(--soft)}#kws .nf-typing i{width:6px;height:6px;border-radius:50%;background:var(--dim);animation:nf-dot 1s infinite}#kws .nf-typing i:nth-child(2){animation-delay:.15s}#kws .nf-typing i:nth-child(3){animation-delay:.3s}@keyframes nf-dot{50%{transform:translateY(-4px);opacity:.4}}
+@media (max-width:760px){#kws.kws .nf-feats{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -6vw;padding:6px 6vw 14px;scrollbar-width:none}#kws.kws .nf-feats::-webkit-scrollbar{display:none}
+ #kws.kws .nf-feat{flex:0 0 80%;scroll-snap-align:center;min-height:220px;padding:26px 24px;justify-content:flex-end;gap:10px;box-shadow:var(--shadow)}
+ #kws.kws .nf-feat:nth-child(5),#kws.kws .nf-feat:nth-child(7),#kws.kws .nf-feat:nth-child(8){display:none}
+ #kws.kws .nf-feat i{width:58px;height:58px;border-radius:18px;margin-bottom:auto;background:linear-gradient(155deg,color-mix(in srgb,var(--mint) 30%,transparent),color-mix(in srgb,var(--honey) 18%,transparent))}#kws.kws .nf-feat i svg{width:28px;height:28px}
+ #kws.kws .nf-feat h3{font-size:23px}#kws.kws .nf-feat p{font-size:16px}
+ #kws.kws .nf-fdots{display:flex;justify-content:center;gap:8px;margin-top:6px}#kws.kws .nf-fdots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:all .3s}#kws.kws .nf-fdots i.on{width:22px;border-radius:8px;background:var(--mint)}}
+@media (max-width:760px){#kws.kws .nf-plans{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -6vw;padding:14px 6vw 14px;scrollbar-width:none;align-items:stretch}#kws.kws .nf-plans::-webkit-scrollbar{display:none}#kws.kws .nf-plan{flex:0 0 84%;scroll-snap-align:center}}
+#kws.kws .nf-fdots{display:none}@media (max-width:760px){#kws.kws .nf-fdots{display:flex}}
+@media (min-width:761px){#kws.kws .nf-feats{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1240px}}
+#kws .nf-dock{display:none}
+@media (max-width:760px){#kws .nf-dock{display:flex;position:fixed;z-index:19;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));align-items:center;justify-content:space-between;gap:10px;padding:10px 10px 10px 18px;border-radius:22px;background:color-mix(in srgb,var(--ground) 70%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1.5px solid var(--edge);box-shadow:var(--shadow);font-size:14px;color:var(--dim);transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+ #kws .nf-dock.on{transform:none}#kws .nf-dock b{color:var(--text)}#kws .nf-dock .nf-b-main{padding:12px 18px;font-size:15px;border-radius:14px}}
+@media (prefers-reduced-motion:reduce){#kws .nf-sc .nf-glass>*:not(.nf-perch){opacity:1;transform:none;animation:none!important}#kws .nf-glass .nf-ok,#kws .nf-glass .nf-pill{animation:none!important}}
+#kws .nf-head{transform-box:view-box;transform-origin:200px 250px;transition:transform .25s ease-out}#kws .nf-look{transition:transform .12s linear}#kws .nf-lids rect{transition:height .08s}
+#kws .nf-calcin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:6vw;align-items:center;max-width:1100px;margin:0 auto}
+#kws .nf-cbox{position:relative;padding:48px 26px 26px;border-radius:28px;background:linear-gradient(155deg,var(--glass1),var(--glass2));border:1.5px solid var(--edge);box-shadow:var(--shadow);backdrop-filter:blur(8px);display:grid;gap:16px}
+#kws .nf-sl{display:grid;gap:8px}#kws .nf-sl span{display:flex;justify-content:space-between;color:var(--dim);font-size:15px}#kws .nf-sl b{color:var(--text);font-variant-numeric:tabular-nums}
+#kws .nf-sl input{-webkit-appearance:none;appearance:none;width:100%;height:10px;padding:0!important;border:0!important;box-shadow:none!important;min-height:0!important;border-radius:10px;background:linear-gradient(90deg,var(--mint) calc(13px + var(--f,.5) * (100% - 26px)),var(--soft) 0)!important;outline:none;margin:8px 0}#kws .nf-sl input:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--mint) 40%,transparent)!important}
+#kws .nf-sl input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--mint);box-shadow:0 4px 12px rgba(0,0,0,.3);cursor:grab}
+#kws .nf-sl input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--mint);cursor:grab}
+#kws .nf-cout{display:grid;gap:2px;padding:16px 18px;border-radius:20px;background:var(--soft);transition:background .4s}#kws .nf-cout small{color:var(--dim)}#kws .nf-cout b{font:700 46px/1.05 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.03em;color:var(--mint);font-variant-numeric:tabular-nums}#kws .nf-cout b.neg{color:var(--rust,#ff8f7a)}#kws .nf-cout span{color:var(--dim)}#kws .nf-cout em{font-style:normal;font-weight:700;margin-top:6px}
+#kws .nf-cnote{color:var(--dim);font-size:13px;margin-top:-4px}#kws .nf-cbox .nf-b-main{justify-content:center}
+#kws .nf-xin{max-width:1000px;margin:0 auto}#kws .nf-xhead{position:relative;padding-top:150px}@media (max-width:760px){#kws .nf-xhead{padding-top:96px}}#kws .nf-xin .nf-head{text-align:center;margin:0 auto 26px}#kws .nf-xin .nf-lead{margin-inline:auto}
+#kws .nf-xchips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+#kws .nf-xchips button{border:1.5px solid var(--edge);background:linear-gradient(155deg,var(--glass1),var(--glass2));color:var(--text);font:700 15px "Atkinson Hyperlegible",system-ui,sans-serif;padding:11px 16px;border-radius:999px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;transition:transform .15s,background .25s}
+#kws .nf-xchips button small{color:var(--dim);font-weight:400}#kws .nf-xchips button.on{background:var(--mint);color:var(--onmint);border-color:transparent;transform:scale(1.04)}#kws .nf-xchips button.on small{color:inherit;opacity:.8}
+#kws .nf-xout{margin:28px auto 10px;max-width:560px;text-align:center;display:grid;gap:12px}#kws .nf-xout small{color:var(--dim)}#kws .nf-xout b{display:block;font:700 clamp(48px,8vw,80px)/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}#kws .nf-xout span{color:var(--dim)}
+#kws .nf-xbar{height:10px;border-radius:10px;background:var(--soft);overflow:hidden}#kws .nf-xbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--honey),var(--rust,#ff8f7a));transition:width .6s}
+#kws .nf-xout p{font-weight:700;color:var(--honey);min-height:1.4em}#kws[data-nf=light] .nf-xout p{color:#9a6500}#kws .nf-xin .nf-cnote{text-align:center}
+#kws .nf-pin{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7vw;align-items:center;max-width:1050px;margin:0 auto}
+#kws .nf-pphone{position:relative;width:240px;aspect-ratio:9/17;border-radius:40px;border:3px solid var(--edge);background:linear-gradient(160deg,var(--glass1),var(--glass2));box-shadow:var(--shadow),inset 0 0 60px rgba(62,240,176,.12)}
+#kws .nf-plock{position:absolute;left:50%;top:50%;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:24px;display:grid;place-items:center;background:var(--mint);color:var(--onmint);box-shadow:0 0 0 10px color-mix(in srgb,var(--mint) 20%,transparent),0 0 60px color-mix(in srgb,var(--mint) 55%,transparent);animation:nf-breath 3s ease-in-out infinite}#kws .nf-plock svg{width:36px;height:36px}
+@keyframes nf-breath{50%{box-shadow:0 0 0 18px color-mix(in srgb,var(--mint) 8%,transparent),0 0 80px color-mix(in srgb,var(--mint) 45%,transparent)}}
+#kws .nf-pd{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);padding:6px 10px;border-radius:10px;background:var(--soft);border:1px solid var(--line);font-size:13px;font-weight:700;white-space:nowrap;animation:nf-drift 4s var(--d) ease-in-out infinite}
+@keyframes nf-drift{50%{transform:translate(-50%,calc(-50% - 6px))}}
+#kws .nf-pb{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--honey);opacity:0;animation:nf-bounce 3.6s var(--d) ease-in-out infinite}
+@keyframes nf-bounce{0%{opacity:0;transform:rotate(var(--a)) translateX(48px)}15%{opacity:1}55%{transform:rotate(var(--a)) translateX(var(--r,104px))}60%{transform:rotate(var(--a)) translateX(calc(var(--r,104px) - 8px));opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateX(30px)}}
+#kws .nf-ios{display:inline-flex;gap:8px;align-items:center;border:1.5px solid var(--edge);background:var(--soft);color:var(--text);padding:13px 18px;border-radius:16px;font:700 15px "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer}#kws .nf-ios svg{width:18px;height:18px}
+#kws .nf-plain{border:0;background:none;color:var(--mint);font:inherit;font-weight:700;padding:0;cursor:pointer;text-decoration:underline}
+#kws .nf-sheet{position:fixed;inset:0;z-index:40;display:grid;place-items:end center}#kws .nf-sheet[hidden]{display:none}#kws .nf-sback{position:absolute;inset:0;border:0;background:rgba(4,6,20,.55);backdrop-filter:blur(4px)}
+#kws .nf-sbox{position:relative;width:min(440px,100%);margin:0 0 max(16px,env(safe-area-inset-bottom));padding:26px 24px 22px;border-radius:30px;background:var(--ground);border:1.5px solid var(--edge);box-shadow:var(--shadow);display:grid;gap:16px;animation:nf-in .45s cubic-bezier(.2,.8,.2,1) both}
+@media (min-width:761px){#kws .nf-sheet{place-items:center}}
+#kws .nf-sx{position:absolute;right:16px;top:16px;width:36px;height:36px;border-radius:50%;border:0;background:var(--soft);color:var(--text);cursor:pointer}
+#kws .nf-isteps{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:s}
+#kws .nf-isteps li{display:grid;grid-template-columns:86px 1fr;gap:14px;align-items:center;padding:12px;border-radius:18px;background:var(--soft);opacity:0;animation:nf-in .5s both}#kws .nf-isteps li:nth-child(2){animation-delay:.5s}#kws .nf-isteps li:nth-child(3){animation-delay:1s}
+#kws .nf-iv{height:64px;border-radius:14px;background:var(--glass1);display:grid;place-items:center;color:#2f7bf6;position:relative;overflow:hidden}#kws .nf-iv svg{width:28px;height:28px}
+#kws .nf-iv1 svg{animation:nf-tap 1.6s ease-in-out infinite}@keyframes nf-tap{40%{transform:scale(1.25)}}
+#kws .nf-iv2{grid-auto-flow:column;gap:4px;font-size:10px;color:var(--text);padding:0 6px}#kws .nf-iv2 b{font-size:10px}#kws .nf-iv2 svg{width:18px;height:18px}#kws .nf-iv2::after{content:"";position:absolute;inset:0;background:rgba(47,123,246,.25);animation:nf-hl 1.6s 1s ease-in-out infinite;opacity:0}@keyframes nf-hl{30%,60%{opacity:1}}
+#kws .nf-iv3{grid-template-columns:repeat(3,18px);gap:4px}#kws .nf-iv3 i{width:18px;height:18px;border-radius:5px;background:var(--line)}#kws .nf-iv3 img{width:18px;height:18px;border-radius:5px;animation:nf-pop 1.6s 1.4s cubic-bezier(.3,1.6,.5,1) infinite}
+#kws .nf-isteps p{font-size:16px}
+#kws .nf-shoot{position:absolute;z-index:-1;left:10%;top:14%;width:130px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff);opacity:0;transform:rotate(-18deg);animation:nf-star 9s 3s ease-in infinite}
+#kws[data-nf=light] .nf-shoot{display:none}@keyframes nf-star{0%{opacity:0;transform:rotate(-18deg) translateX(0)}2%{opacity:1}9%{opacity:0;transform:rotate(-18deg) translateX(520px)}100%{opacity:0}}
+#kws .nf-moon.nf-rise{animation:nf-rise 1.3s cubic-bezier(.2,.8,.2,1) both}@keyframes nf-rise{from{transform:translateY(90px) scale(.9);opacity:.2}}
+#kws .nf-owl:not(.nf-flying) .nf-owlsvg>*{pointer-events:visiblePainted;cursor:pointer}
+#kws .nf-owl.nf-wave .nf-wl{animation:nf-fl .22s ease-in-out 6 alternate}#kws .nf-owl.nf-wave .nf-wr{animation:nf-fr .22s ease-in-out 6 alternate}
+#kws .nf-owl .nf-owlsvg{transition:transform .3s}#kws .nf-owl.nf-hop .nf-owlsvg{animation:nf-hop .7s cubic-bezier(.3,1.6,.5,1)}@keyframes nf-hop{40%{transform:translateY(-22px)}}
+#kws .nf-owl.nf-worry .nf-lids rect{height:30px}#kws .nf-owl.nf-worry .nf-owlsvg{animation:nf-shake .5s}@keyframes nf-shake{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+@media (max-width:860px){#kws .nf-calcin{grid-template-columns:1fr;gap:96px}#kws .nf-pin{grid-template-columns:1fr;gap:34px}#kws .nf-pb{--r:86px}#kws .nf-ctext{text-align:center}#kws .nf-ctext .nf-lead{margin-inline:auto}#kws .nf-pphone{width:200px;margin:0 auto}#kws .nf-ptext{text-align:center}#kws .nf-ptext .nf-lead{margin-inline:auto}#kws .nf-cout b{font-size:clamp(28px,8.4vw,40px);white-space:nowrap}}
+@media (prefers-reduced-motion:reduce){#kws .nf-shoot,#kws .nf-pb{display:none}#kws .nf-plock,#kws .nf-pd,#kws .nf-iv1 svg,#kws .nf-iv2::after,#kws .nf-iv3 img,#kws .nf-moon.nf-rise{animation:none}#kws .nf-isteps li{opacity:1;animation:none}}
+#kws .nf-owl:not(.nf-flying):not(.nf-wave) .nf-wl{transform:rotate(-7deg) scaleX(.86)}#kws .nf-owl:not(.nf-flying):not(.nf-wave) .nf-wr{transform:rotate(7deg) scaleX(.86)}#kws .nf-wl,#kws .nf-wr{transition:transform .3s}
+#kws.kws .nf-jar{width:220px;height:260px;border-radius:34px 34px 52px 52px;border:6px solid rgba(255,255,255,.75);background:rgba(255,255,255,.08);box-shadow:inset 0 0 40px rgba(255,255,255,.08),0 0 90px rgba(245,183,49,.35);overflow:visible;position:relative}
+#kws[data-nf=light] .nf-jar{border-color:#0f5e43;background:rgba(255,255,255,.55);box-shadow:0 20px 60px rgba(15,94,67,.18)}
+#kws .nf-lid{position:absolute;left:14px;right:14px;top:-18px;height:20px;border-radius:12px 12px 6px 6px;background:linear-gradient(#e9eef8,#b9c2d8);border:4px solid rgba(255,255,255,.75);border-bottom:0}
+#kws[data-nf=light] .nf-lid{background:linear-gradient(#1a8a62,#0f5e43);border-color:#0f5e43}
+#kws .nf-honey{position:absolute;left:0;right:0;bottom:0;height:58%;border-radius:0 0 44px 44px;background:linear-gradient(#f8c24a,#e39a12);overflow:hidden}
+#kws .nf-honey::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:rgba(255,255,255,.28);border-radius:50%}
+#kws .nf-coin{position:absolute;width:52px;height:20px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#ffe08a,#f2b53a 60%,#c98a12);box-shadow:inset 0 -3px 0 rgba(150,95,0,.35)}
+#kws .nf-coin.c1{left:30px;bottom:56%}#kws .nf-coin.c2{left:78px;bottom:57.5%}#kws .nf-coin.c3{left:124px;bottom:56.5%}#kws .nf-coin.c4{left:56px;bottom:61%}
+#kws .nf-drop{left:96px;top:14%;animation:nf-coin 3.2s cubic-bezier(.5,0,.8,.6) infinite}
+@keyframes nf-coin{0%{transform:translateY(-70px) rotate(-10deg);opacity:0}12%{opacity:1}55%{transform:translateY(46px) rotate(8deg);opacity:1}62%,100%{transform:translateY(52px);opacity:0}}
+#kws .nf-shine{position:absolute;left:18px;top:28px;width:10px;height:62%;border-radius:10px;background:linear-gradient(rgba(255,255,255,.75),rgba(255,255,255,.1))}
+#kws .nf-label{position:absolute;left:50%;bottom:22%;transform:translateX(-50%) rotate(-4deg);padding:8px 16px;border-radius:12px;background:#fff;border:3px solid #0f5e43;color:#10241c;font:700 24px/1.05 "Bricolage Grotesque",system-ui,sans-serif;text-align:center;white-space:nowrap;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+#kws .nf-label small{display:block;font:400 12px "Atkinson Hyperlegible",system-ui,sans-serif;color:#4c5f57}
+#kws .nf-art:has(.nf-jshadow){flex-direction:column;align-items:center}#kws .nf-jshadow{display:block;width:240px;height:22px;margin:14px auto 0;flex:none;border-radius:50%;background:radial-gradient(rgba(0,0,0,.35),transparent 70%)}
+@media (max-width:760px){#kws.kws .nf-jar{width:170px;height:200px}#kws .nf-coin{width:40px;height:16px}#kws .nf-coin.c1{left:20px}#kws .nf-coin.c2{left:58px}#kws .nf-coin.c3{left:96px}#kws .nf-coin.c4{left:40px}#kws .nf-drop{left:70px}#kws .nf-label{font-size:19px}#kws .nf-jshadow{width:180px}}
+@media (prefers-reduced-motion:reduce){#kws .nf-drop{animation:none;opacity:0}}
+#kws .nf-faq summary{color:var(--text)}#kws summary,#kws h1,#kws h2,#kws h3{color:var(--text)}
+.bad{color:var(--rust)!important}
+#kws{--text:#eef1ff;--dim:#aeb5dc;--honey:#f5b731;--mint:#3ef0b0;--onmint:#06281c;--glass1:rgba(255,255,255,.16);--glass2:rgba(255,255,255,.05);--edge:rgba(225,220,255,.35);--shadow:0 30px 80px rgba(0,0,0,.45);--ground:#060a1c;--btn:#eef1ff;--onbtn:#070b20;--line:rgba(255,255,255,.13);--soft:rgba(255,255,255,.08);color-scheme:dark;
+ --s0:radial-gradient(900px 600px at 75% 40%,#3a2a8a,#140f3d 55%,#070b20);--s1:linear-gradient(#070b20,#0d1a4a 50%,#0a1336);--s2:radial-gradient(900px 700px at 25% 50%,#0f4a4a,#082436 55%,#0a1336);--s3:radial-gradient(900px 700px at 75% 50%,#4a1f5a,#1a1240 55%,#082436);--s4:linear-gradient(#1a1240,#101c4f 60%,#122a5a);--s5:linear-gradient(#122a5a,#0b1840);--s6:linear-gradient(#0b1840,#0a1236);--s7:linear-gradient(#0a1236,#2a1f55);--s8:radial-gradient(900px 700px at 50% 75%,#e7a63a,#a2532e 30%,#3a2357 62%,#2a1f55);--moon:radial-gradient(circle at 35% 35%,#fff8e1,#f5d27a 45%,#d99a2b 80%);--stars:.8}
+#kws[data-nf=light]{--text:#10241c;--dim:#4c5f57;--onmint:#fff;--mint:#0f7a55;--glass1:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.6);--edge:rgba(255,255,255,.95);--shadow:0 24px 60px rgba(30,60,90,.18);--ground:#eaf4ff;--btn:#10241c;--onbtn:#fff;--line:rgba(16,36,28,.12);--soft:rgba(16,36,28,.06);color-scheme:light;
+ --s0:radial-gradient(900px 600px at 75% 40%,#fff1c9,#cfe6ff 55%,#bcdcff);--s1:linear-gradient(#bcdcff,#d8ecff);--s2:radial-gradient(900px 700px at 25% 50%,#cff3e4,#d8ecff 60%);--s3:radial-gradient(900px 700px at 75% 50%,#ffe0e6,#e9e4ff 60%);--s4:linear-gradient(#e9e4ff,#dceeff);--s5:linear-gradient(#dceeff,#f4f9ff);--s6:linear-gradient(#f4f9ff,#fff8ea);--s7:linear-gradient(#fff8ea,#ffeccc);--s8:radial-gradient(900px 700px at 50% 75%,#ffd36a,#ffe9b8 40%,#ffeccc);--moon:radial-gradient(circle at 40% 40%,#fffbe8,#ffd769 45%,#f5a623 85%);--stars:0}
+#kws *{box-sizing:border-box;margin:0;min-width:0}
+#kws{scroll-behavior:smooth;scroll-padding-top:80px}
+#kws{background:var(--ground);color:var(--text);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+#kws a{color:inherit}
+#kws h1,#kws h2,#kws h3,#kws .nf-big,#kws nav b{font-family:"Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.03em}
+#kws nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:22px;padding:16px 5vw;backdrop-filter:blur(10px);background:color-mix(in srgb,var(--ground) 55%,transparent)}
+#kws nav b{font-size:22px;font-weight:700}
+#kws nav .nf-links{display:flex;gap:22px;margin-left:auto;font-size:15px}
+#kws nav .nf-links a{text-decoration:none;color:var(--dim)}
+#kws nav .nf-links a:hover{color:var(--text)}
+#kws .nf-tbtn{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--soft);color:var(--text);cursor:pointer;display:grid;place-items:center}
+#kws .nf-tbtn svg{width:18px;height:18px}
+#kws .nf-start{background:var(--mint);color:var(--onmint);padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}
+#kws .nf-sc{isolation:isolate;position:relative;min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4vw;padding:12vh 6vw;overflow:hidden}
+#kws .nf-sc.nf-flip .nf-copy{order:2}
+#kws .nf-sc::before{content:"";position:absolute;inset:0;background:var(--sky);z-index:-2}
+#kws .nf-sc::after{content:"";position:absolute;inset:0;z-index:-1;opacity:var(--stars);background-image:radial-gradient(1px 1px at 30px 40px,#fff9,transparent),radial-gradient(1.4px 1.4px at 140px 120px,#fffa,transparent),radial-gradient(1px 1px at 260px 60px,#fff7,transparent),radial-gradient(1px 1px at 330px 170px,#fff8,transparent);background-size:380px 220px}
+#kws .nf-n{color:var(--dim);font-size:15px;margin-bottom:14px}
+#kws .nf-n em{color:var(--honey);font-style:normal;font-weight:700}
+#kws[data-nf=light] .nf-n em{color:#b77900}
+#kws h1{font-weight:650;font-size:clamp(46px,7vw,100px);line-height:.95;text-wrap:balance}
+#kws h2{font-weight:650;font-size:clamp(36px,4.8vw,66px);line-height:1;text-wrap:balance}
+#kws h3{font-size:21px;font-weight:650;letter-spacing:-.015em}
+#kws .nf-copy p,#kws .nf-lead{margin-top:18px;font-size:19px;color:var(--dim);max-width:36ch;line-height:1.5}
+#kws .nf-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:28px}
+#kws .nf-b-main,#kws .nf-b-play{display:inline-flex;align-items:center;gap:10px;padding:15px 22px;border-radius:16px;font-weight:700;text-decoration:none;font-size:16px}
+#kws .nf-b-main{background:var(--mint);color:var(--onmint)}
+#kws .nf-b-play{background:var(--btn);color:var(--onbtn)}
+#kws .nf-b-play svg{width:20px;height:20px}
+#kws .nf-fine{width:100%;color:var(--dim);font-size:14px;margin-top:4px}
+#kws .nf-art{position:relative;display:flex;justify-content:center;align-items:center;min-height:360px}
+#kws .nf-glass{position:relative;width:min(350px,84vw);border-radius:28px;padding:22px;background:linear-gradient(155deg,var(--glass1),var(--glass2));border:1.5px solid var(--edge);box-shadow:var(--shadow);backdrop-filter:blur(8px)}
+#kws .nf-glass small{color:var(--dim);font-size:14px}
+#kws .nf-big{font-size:56px;font-weight:700;margin:4px 0}
+#kws .nf-row{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+#kws .nf-row:last-child{border:0}
+#kws .nf-ok{color:var(--mint);font-weight:700}
+#kws .nf-pill{display:inline-block;margin-top:10px;padding:5px 11px;border-radius:999px;background:rgba(245,183,49,.2);color:#e3a21c;font-weight:700;font-size:13px}
+#kws .nf-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+#kws .nf-two span{text-align:center;padding:11px;border-radius:14px;font-weight:700;background:var(--soft)}
+#kws .nf-two span:first-child{background:var(--mint);color:var(--onmint)}
+#kws .nf-b1,#kws .nf-b2{padding:11px 14px;font-size:15px;max-width:86%;line-height:1.4}
+#kws .nf-b1{margin-left:auto;background:var(--mint);color:var(--onmint);border-radius:18px 18px 4px 18px}
+#kws .nf-b2{background:var(--soft);border-radius:18px 18px 18px 4px;margin-top:8px}
+#kws .nf-moon{position:relative;width:300px;height:300px;border-radius:50%;background:var(--moon);box-shadow:0 0 120px rgba(245,183,49,.5),0 0 260px rgba(245,183,49,.22)}
+#kws .nf-jar{position:relative;width:200px;height:240px;border-radius:30px 30px 46px 46px;border:5px solid rgba(255,255,255,.8);background:linear-gradient(transparent 38%,#f5b731 38%,#e09b13);box-shadow:0 0 90px rgba(245,183,49,.55)}
+#kws .nf-perch{position:absolute;left:50%;top:0;width:2px;height:2px}
+#kws .nf-wide{isolation:isolate;position:relative;padding:16vh 6vw 12vh;overflow:hidden}
+#kws .nf-wide::before{content:"";position:absolute;inset:0;background:var(--sky);z-index:-2}
+#kws .nf-wide .nf-head{position:relative;max-width:760px;margin-bottom:44px}
+#kws .nf-feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;max-width:1240px}
+#kws .nf-feat{padding:22px;border-radius:22px;background:linear-gradient(155deg,var(--glass1),var(--glass2));border:1.5px solid var(--edge);display:flex;flex-direction:column;gap:8px}
+#kws .nf-feat i{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--soft)}
+#kws .nf-feat i svg{width:22px;height:22px}
+#kws .nf-feat p{color:var(--dim);font-size:16px}
+#kws .nf-plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;max-width:1140px;align-items:stretch}
+#kws .nf-plan{position:relative;padding:26px;border-radius:26px;background:linear-gradient(155deg,var(--glass1),var(--glass2));border:1.5px solid var(--edge);display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
+#kws .nf-plan.nf-hot{border-color:var(--honey);box-shadow:var(--shadow),0 0 50px rgba(245,183,49,.25)}
+#kws .nf-price{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1}
+#kws .nf-price small{font:400 16px "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--dim);letter-spacing:0}
+#kws .nf-plan ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:9px;flex:1}
+#kws .nf-plan li{padding-left:28px;position:relative;font-size:16px}
+#kws .nf-plan li::before{content:"✓";position:absolute;left:0;top:0;color:var(--mint);font-weight:700}
+#kws .nf-plan .nf-b-main,#kws .nf-plan .nf-b-play{justify-content:center}
+#kws .nf-note{max-width:1140px;margin-top:22px;color:var(--dim);font-size:15px}
+#kws .nf-faq{max-width:820px;display:flex;flex-direction:column;gap:10px}
+#kws .nf-faq details{border-radius:18px;background:linear-gradient(155deg,var(--glass1),var(--glass2));border:1.5px solid var(--edge);padding:4px 20px}
+#kws .nf-faq summary{cursor:pointer;list-style:none;font-weight:700;font-size:18px;padding:16px 0;display:flex;justify-content:space-between;gap:14px}
+#kws .nf-faq summary::-webkit-details-marker{display:none}
+#kws .nf-faq summary::after{content:"+";font-size:24px;line-height:1;color:var(--honey)}
+#kws .nf-faq details[open] summary::after{content:"–"}
+#kws .nf-faq details p{color:var(--dim);padding:0 0 18px}
+#kws footer{padding:40px 6vw 50px;display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center;color:var(--dim);font-size:15px;background:var(--ground);border-top:1px solid var(--line)}
+#kws footer b{font-family:"Bricolage Grotesque",system-ui,sans-serif;color:var(--text);font-size:19px}
+#kws footer nav{position:static;padding:0;background:none;backdrop-filter:none;display:flex;gap:20px;flex-wrap:wrap}
+#kws footer a{text-decoration:none}
+#kws footer a:hover{text-decoration:underline}
+#kws footer .nf-legal{width:100%;font-size:13px}
+#kws .nf-owl{position:fixed;left:0;top:0;z-index:15;width:170px;height:178px;margin:-178px 0 0 -85px;pointer-events:none;will-change:transform;filter:drop-shadow(0 16px 24px rgba(0,0,0,.35))}
+#kws .nf-owlsvg{width:100%;height:100%;overflow:visible}
+#kws .nf-wl{transform-origin:120px 200px}
+#kws .nf-wr{transform-origin:280px 200px}
+#kws .nf-flying .nf-wl{animation:nf-fl .32s ease-in-out infinite alternate}
+#kws .nf-flying .nf-wr{animation:nf-fr .32s ease-in-out infinite alternate}
+@keyframes nf-fl{from{transform:rotate(15deg)}to{transform:rotate(-75deg) scaleY(1.1)}}
+@keyframes nf-fr{from{transform:rotate(-15deg)}to{transform:rotate(75deg) scaleY(1.1)}}
+#kws :focus-visible{outline:3px solid var(--honey);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){#kws .nf-flying .nf-wl,#kws .nf-flying .nf-wr{animation:none}
+#kws{scroll-behavior:auto}
+}
+@media (max-width:820px){#kws nav .nf-links{display:none}
+#kws nav{gap:10px}
+#kws .nf-tbtn{margin-left:auto}
+}
+@media (max-width:760px){#kws .nf-sc{grid-template-columns:1fr;padding:96px 7vw 10vh;gap:24px;align-content:center}
+#kws .nf-sc.nf-flip .nf-copy{order:0}
+#kws .nf-art{order:-1;min-height:280px}
+#kws main>.nf-sc:first-child{padding-top:76px}
+#kws main>.nf-sc:first-child .nf-art{padding-top:120px;min-height:330px}
+#kws .nf-moon{width:190px;height:190px}
+#kws .nf-jar{width:150px;height:180px}
+#kws .nf-big{font-size:44px}
+#kws .nf-owl{width:104px;height:110px;margin:-110px 0 0 -52px}
+#kws .nf-wide{padding:110px 6vw 10vh}
+
+}
+
+</style>
+<script>/* paint the website right away, while the rest of the page (the app) is still downloading; siteOpen() wires it up later */
+try { if (document.documentElement.classList.contains("kw-site-boot") && !(navigator.webdriver && !/[?&]site\b/.test(location.search))){ var kt = document.getElementById("site-tpl");
+  if (kt){ document.body.appendChild(kt.content.cloneNode(true)); var kr = document.getElementById("kws"), ks = null; try { ks = localStorage.getItem("kw-site-theme"); } catch(e){}
+    kr.dataset.nf = ks === "light" || ks === "dark" ? ks : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"); document.documentElement.style.overflow = "hidden";
+    var kl = document.createElement("link"); kl.rel = "stylesheet"; kl.setAttribute("data-nf-font", ""); kl.href = "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Atkinson+Hyperlegible:wght@400;700&display=swap"; document.head.appendChild(kl); } } } catch(e){}</script>
+<style>#kws:not([data-wired]) #nf-owl{opacity:0}#kws[data-wired] #nf-owl{transition:opacity .3s}</style>
 <style>html.kw-site-boot .app,html.kw-site-boot #wise,html.kw-site-boot .wise-fab{visibility:hidden}
 
 
@@ -7254,9 +7602,9 @@ addEventListener("popstate", () => { if (window.Capacitor) return; const p = sit
   if (p === "/" || SITE_PATHS[p]){ if (!root){ if (history.state && history.state.kws) siteOpen(); return; } if (SITE_PATHS[p]){ const el = root.querySelector("#" + SITE_PATHS[p]); if (el) el.scrollIntoView({behavior: "smooth"}); } else root.scrollTo({top: 0, behavior: "smooth"}); } });
 function siteOpen(){
   if (document.readyState === "loading"){ document.addEventListener("DOMContentLoaded", siteOpen, {once: true}); return; }
-  const t = document.getElementById("site-tpl"); if (!t || document.getElementById("kws")) return;
+  const t = document.getElementById("site-tpl"), pre = document.getElementById("kws"); if (!t || (pre && pre.dataset.wired)) return;
   if (!document.querySelector("link[data-nf-font]")){ const l = document.createElement("link"); l.rel = "stylesheet"; l.setAttribute("data-nf-font", ""); l.href = "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Atkinson+Hyperlegible:wght@400;700&display=swap"; document.head.appendChild(l); }
-  document.body.appendChild(t.content.cloneNode(true)); const root = document.getElementById("kws"); document.documentElement.style.overflow = "hidden"; document.documentElement.classList.remove("kw-site-boot");
+  if (!pre) document.body.appendChild(t.content.cloneNode(true)); const root = document.getElementById("kws"); root.dataset.wired = "1"; document.documentElement.style.overflow = "hidden"; document.documentElement.classList.remove("kw-site-boot");
   const close = then => { root.remove(); document.documentElement.style.overflow = ""; if (then) then(); };
   // Every section and button has its own address (/features, /pricing, /signin, /start), so Back works and links can be shared.
   const go = path => { try { if (!window.Capacitor && location.pathname !== path) history.pushState({kws: 1}, "", path + location.search); } catch(x){} };
@@ -11470,7 +11818,8 @@ if (firstRun) UI.welcome = 0;
 // mykeepwise.com in a browser, first visit: the website comes first. Start opens the app's welcome; the app itself, a home-screen
 // install, tests (navigator.webdriver) and anyone who already uses KeepWise go straight in.
 try { if (!window.Capacitor && SITE_PATHS[sitePath()]) window.KEEPWISE_SITE = true; if (!window.Capacitor && sitePath() === "/signin") setTimeout(siteSignin, 0); } catch(e){}
-try { if (/[?&]site\b/.test(location.search)) window.KEEPWISE_SITE = true; if ((firstRun || window.KEEPWISE_SITE || sitePath() === "/") && !["/app", "/business", "/start", "/signin"].includes(sitePath()) && !window.Capacitor && !STANDALONE && (!navigator.webdriver || window.KEEPWISE_SITE) && !/[?&#]app\b/.test(location.href)) siteOpen(); else document.documentElement.classList.remove("kw-site-boot"); } catch(e){ document.documentElement.classList.remove("kw-site-boot"); }
+function kwNoSite(){ document.documentElement.classList.remove("kw-site-boot"); const k = document.getElementById("kws"); if (k && !k.dataset.wired){ k.remove(); document.documentElement.style.overflow = ""; } }
+try { if (/[?&]site\b/.test(location.search)) window.KEEPWISE_SITE = true; if ((firstRun || window.KEEPWISE_SITE || sitePath() === "/") && !["/app", "/business", "/start", "/signin"].includes(sitePath()) && !window.Capacitor && !STANDALONE && (!navigator.webdriver || window.KEEPWISE_SITE) && !/[?&#]app\b/.test(location.href)) siteOpen(); else kwNoSite(); } catch(e){ kwNoSite(); }
 
 // The owl behind every screen (see .owl-bg). Eyes wander and blink on their own, look toward a finger or the pointer,
 // and rest while the app is hidden or the person prefers less motion.
@@ -11538,348 +11887,6 @@ bioAvailable().then(ok => { LOCK.bioOk = ok; if (S && S.tab === "banks" && !LOCK
 initShared();
 })();
 </script>
-<template id="site-tpl">
-<div class="kws" id="kws" data-nf="dark"><nav aria-label="Main"><a class="nf-brand" href="/" data-kws-top><img src="icons/icon-192.png" alt="" width="30" height="30"><b>KeepWise</b></a><div class="nf-links"><a href="#kws-tour">More</a><a href="#kws-feat">Features</a><a href="#kws-plus">Pricing</a><a href="#kws-faq">Questions</a></div>
- <button class="nf-tbtn" id="nf-tbtn" type="button" aria-label="Switch to light theme"></button><span class="kws-act"><button type="button" class="nf-signin" data-kws-signin>Sign in</button><button type="button" class="nf-start" data-kws-start>Start free</button></span></nav>
-<div class="nf-owl" id="nf-owl"><svg class="nf-owlsvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" aria-hidden="true">
- <g id="wingL" class="nf-wing nf-wl"><path d="M120 190 C60 200 30 270 40 330 C46 370 80 392 112 380 C128 330 134 260 120 190Z" fill="#13A26B" stroke="#0B4A35" stroke-width="6" stroke-linejoin="round"/><path d="M66 260 C62 300 68 336 84 360M88 250 C84 290 90 326 104 350" fill="none" stroke="#0B6B49" stroke-width="7" stroke-linecap="round"/></g>
- <g id="wingR" class="nf-wing nf-wr"><path d="M280 190 C340 200 370 270 360 330 C354 370 320 392 288 380 C272 330 266 260 280 190Z" fill="#13A26B" stroke="#0B4A35" stroke-width="6" stroke-linejoin="round"/><path d="M334 260 C338 300 332 336 316 360M312 250 C316 290 310 326 296 350" fill="none" stroke="#0B6B49" stroke-width="7" stroke-linecap="round"/></g>
-  <ellipse cx="200" cy="250" rx="112" ry="140" fill="#0D5A3F"/>
- <ellipse cx="200" cy="290" rx="78" ry="92" fill="#DFF5EC"/>
- <path d="M168 268l12 12 12-12M208 268l12 12 12-12M188 300l12 12 12-12" fill="none" stroke="#8EDCBE" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-<g class="nf-head"><ellipse cx="200" cy="175" rx="104" ry="82" fill="#0D5A3F"/><path d="M112 70 L150 120 L250 120 L288 70 L300 150 L100 150Z" fill="#0D5A3F"/>
- <g id="eyes">
-  <circle cx="148" cy="170" r="54" fill="#10241C"/><circle cx="252" cy="170" r="54" fill="#10241C"/>
-  <rect x="190" y="160" width="20" height="16" rx="6" fill="#10241C"/>
-  <circle cx="148" cy="170" r="42" fill="#FBFFFD"/><circle cx="252" cy="170" r="42" fill="#FBFFFD"/>
-  <g class="nf-look"><circle cx="150" cy="172" r="29" fill="#F5B731"/><circle cx="250" cy="172" r="29" fill="#F5B731"/>
-  <circle cx="150" cy="172" r="17" fill="#10241C"/><circle cx="250" cy="172" r="17" fill="#10241C"/>
-  <circle cx="158" cy="163" r="6" fill="#fff"/><circle cx="258" cy="163" r="6" fill="#fff"/></g>
-  <g class="nf-lids" fill="#0D5A3F"><rect x="104" y="126" width="88" height="0" rx="8"/><rect x="208" y="126" width="88" height="0" rx="8"/></g>
- </g>
- <ellipse cx="112" cy="232" rx="18" ry="10" fill="#EE9C8E" opacity=".9"/><ellipse cx="288" cy="232" rx="18" ry="10" fill="#EE9C8E" opacity=".9"/>
- <path d="M186 214 L214 214 L200 240Z" fill="#F5B731" stroke="#E09B13" stroke-width="3" stroke-linejoin="round"/></g>
- <g class="nf-feet" fill="none" stroke="#F5B731" stroke-width="9" stroke-linecap="round"><path d="M160 384l-8 16M170 386v16M180 384l8 16"/><path d="M220 384l-8 16M230 386v16M240 384l8 16"/></g>
-</svg>
-</div>
-<main>
-<section class="nf-sc" style="--sky:var(--s0)"><i class="nf-shoot" aria-hidden="true"></i><div class="nf-copy"><h1>Money that finally feels calm.</h1><p>A wise little owl watches your bills, subscriptions and spending, so you always know what you can spend and what you'll keep.</p>
- <div class="nf-cta"><button type="button" class="nf-b-main" data-kws-start>Start free</button><a class="nf-b-play" href="https://play.google.com/store/apps/details?id=com.mykeepwise.app"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34a853" d="M3.6 2.2 13.4 12l-9.8 9.8c-.4-.2-.6-.6-.6-1.1V3.3c0-.5.2-.9.6-1.1z"/><path fill="#fbbc04" d="m16.7 15.3-3.3-3.3 3.3-3.3 3.8 2.2c1 .6 1 1.6 0 2.2z"/><path fill="#ea4335" d="M16.7 15.3 13.4 12l-9.8 9.8c.4.2.9.2 1.4-.1z"/><path fill="#4285f4" d="M16.7 8.7 5 2.3c-.5-.3-1-.3-1.4-.1l9.8 9.8z"/></svg> Get it on Google Play</a><button type="button" class="nf-ios" data-nf-ios hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.1-1.2 2.9-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.4-.9-2.4-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>Add to your iPhone</button><span class="nf-fine">Free forever. No bank login. No ads.</span></div></div>
- <div class="nf-art"><div class="nf-moon"><i class="nf-perch"></i></div></div></section>
-<section class="nf-wide nf-calc" id="kws-calc" style="--sky:var(--s1)"><div class="nf-calcin">
- <div class="nf-ctext"><h2>What will you keep?</h2><p class="nf-lead">Move the sliders. The owl will tell you how it looks.</p></div>
- <div class="nf-cbox"><i class="nf-perch" style="left:84%;top:0"></i>
-  <label class="nf-sl"><span>Take-home pay a month <b data-o="pay"></b></span><input type="range" min="1000" max="12000" step="50" value="4200" data-k="pay" aria-label="Take-home pay a month"></label>
-  <label class="nf-sl"><span>Bills and subscriptions <b data-o="bills"></b></span><input type="range" min="0" max="8000" step="50" value="2350" data-k="bills" aria-label="Bills and subscriptions a month"></label>
-  <label class="nf-sl"><span>Everyday spending <b data-o="spend"></b></span><input type="range" min="0" max="5000" step="50" value="1100" data-k="spend" aria-label="Everyday spending a month"></label>
-  <div class="nf-cout"><small>You'd keep</small><b data-o="keep"></b><span data-o="yr"></span><em data-o="mood"></em></div>
-  <button type="button" class="nf-b-main" data-kws-start>Find my real number</button><p class="nf-cnote">A quick estimate. KeepWise works it out from your real pay and bills.</p></div>
-</div></section>
-<section class="nf-sc nf-flip" id="kws-how" style="--sky:var(--s1)"><div class="nf-copy"><div class="nf-n"><em>01</em> of 04</div><h2>Know what's safe to spend today.</h2><p>One number each morning, worked out from your pay and bills. If the coffee fits, enjoy it.</p></div>
- <div class="nf-art"><div class="nf-glass"><i class="nf-perch"></i><small>Safe to spend today</small><div class="nf-big">$71.46</div><small>$643.13 left this month, 9 days to go</small></div></div></section>
-<section class="nf-sc" style="--sky:var(--s2)"><div class="nf-copy"><div class="nf-n"><em>02</em> of 04</div><h2>Bills handled before payday.</h2><p>Rent, phone and car are set aside first. Get a heads-up before each one, and tick them off as they're paid.</p></div>
- <div class="nf-art"><div class="nf-glass"><i class="nf-perch"></i><small>Bills this month</small><div class="nf-row"><span>Rent</span><span class="nf-ok">Paid ✓</span></div><div class="nf-row"><span>Phone</span><span class="nf-ok">Paid ✓</span></div><div class="nf-row"><span>Car insurance</span><span>$142 · Dec 3</span></div><div class="nf-row"><span>Electric</span><span>$88 · Dec 6</span></div></div></div></section>
-<section class="nf-sc nf-flip" style="--sky:var(--s3)"><div class="nf-copy"><div class="nf-n"><em>03</em> of 04</div><h2>No free trial sneaks into a charge.</h2><p>Subscriptions you barely use get flagged, and you get a nudge two days before a trial ends, with the link to cancel.</p></div>
- <div class="nf-art"><div class="nf-glass"><i class="nf-perch"></i><small>Free trial</small><div class="nf-big" style="font-size:34px">Streaming trial</div><small>Ends Tuesday, then $9.99 a month</small><br><span class="nf-pill">2 days left</span><div class="nf-two"><span>Keep it</span><span>Cancel it</span></div></div></div></section>
-<section class="nf-sc" style="--sky:var(--s4)"><div class="nf-copy"><div class="nf-n"><em>04</em> of 04</div><h2>Ask the owl anything.</h2><p>It answers from your own numbers, right on your phone. Or just tell it "coffee 5" and it's logged.</p></div>
- <div class="nf-art"><div class="nf-glass"><i class="nf-perch"></i><div class="nf-b1">Can I afford $200 this weekend?</div><div class="nf-b2">Yes. You'd still have $443.13 left for 9 days, about $49 a day.</div></div></div></section>
-
-<section class="nf-wide nf-tour" id="kws-tour" style="--sky:var(--s4)" data-nftour><div class="nf-tg"><div class="nf-left"><div class="nf-head nf-thead"><h2 style="position:relative"><i class="nf-perch" style="left:44px;top:calc(.14em - 6px)"></i>There's more.</h2><p class="nf-lead">The real app, in motion.</p></div>
- <div class="nf-tabs" role="tablist" aria-label="What KeepWise does"><button type="button" role="tab" class="nf-tt" data-tt="split" id="nf-tt-split" aria-controls="nf-tp-split" aria-selected="true" tabindex="0">Splits</button><button type="button" role="tab" class="nf-tt" data-tt="trips" id="nf-tt-trips" aria-controls="nf-tp-trips" aria-selected="false" tabindex="-1">Trips</button><button type="button" role="tab" class="nf-tt" data-tt="loans" id="nf-tt-loans" aria-controls="nf-tp-loans" aria-selected="false" tabindex="-1">Loans</button><button type="button" role="tab" class="nf-tt" data-tt="biz" id="nf-tt-biz" aria-controls="nf-tp-biz" aria-selected="false" tabindex="-1">Business <small>Plus</small></button></div></div>
- <div class="nf-stage"><div class="nf-copy2"><div class="nf-tp" role="tabpanel" id="nf-tp-split" aria-labelledby="nf-tt-split" data-glow="#5aa9ff"><h3>Splits without <em>the awkward texts.</em></h3><ol class="nf-steps" hidden><li data-at="0.5">Who owes who</li><li data-at="3.0">Person by person</li><li data-at="7.3">✓ Got paid</li></ol><button type="button" class="nf-b-main" data-kws-start>Start free</button></div><div class="nf-tp" role="tabpanel" id="nf-tp-trips" aria-labelledby="nf-tt-trips" data-glow="#4cc9f0" hidden><h3>A budget for <em>every trip.</em></h3><ol class="nf-steps" hidden><li data-at="2.0">Miami, $1,200</li><li data-at="5.2">Dinner $64</li><li data-at="7.3">✓ $1,136 left</li></ol><button type="button" class="nf-b-main" data-kws-start>Start free</button></div><div class="nf-tp" role="tabpanel" id="nf-tp-loans" aria-labelledby="nf-tt-loans" data-glow="#ff8f7a" hidden><h3>See when you'll be <em>debt-free.</em></h3><ol class="nf-steps" hidden><li data-at="3.0">Debt-free Nov 2029</li><li data-at="7.6">Log $350</li><li data-at="11.0">✓ $12,250 left</li></ol><button type="button" class="nf-b-main" data-kws-start>Start free</button></div><div class="nf-tp" role="tabpanel" id="nf-tp-biz" aria-labelledby="nf-tt-biz" data-glow="#f5b731" hidden><h3>Your side business, <em>at a glance.</em></h3><ol class="nf-steps" hidden><li data-at="2.3">Profit, live</li><li data-at="4.5">Sales vs costs</li><li data-at="6.8">7 days to 6 months</li></ol><button type="button" class="nf-b-main" data-kws-plusjoin>Join the early list</button></div></div><div class="nf-phone"><div class="nf-callout" aria-live="polite"></div><video muted playsinline preload="none" poster="site/clips/split-dark.jpg" aria-label="A short clip of the app"></video><button type="button" class="nf-play" data-nftour-play aria-label="Play the clip" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button><div class="nf-dots" aria-hidden="true"><i></i><i></i><i></i></div></div></div></div></section>
-<section class="nf-wide nf-xray" id="kws-xray" style="--sky:var(--s4)"><div class="nf-xin">
- <div class="nf-head nf-xhead"><h2 style="position:relative"><i class="nf-perch" style="left:50%;top:calc(.14em - 6px)"></i>What do your subscriptions cost a year?</h2><p class="nf-lead">Tap the ones you pay for.</p></div>
- <div class="nf-xchips" data-xray></div>
- <div class="nf-xout"><div><small data-x="n">Tap a few to start</small><b data-x="yr">$0</b><span>a year</span></div><div class="nf-xbar"><i data-x="bar"></i></div><p data-x="cut"></p></div>
- <p class="nf-cnote">US prices for one common plan of each. Yours may differ.</p>
-</div></section>
-<section class="nf-wide" id="kws-feat" style="--sky:var(--s5)"><div class="nf-head"><h2 style="position:relative"><i class="nf-perch" style="left:min(90px,30%);top:calc(.14em - 6px)"></i>Everything it does, free.</h2><p class="nf-lead">No trial, no ads, no limits on the basics. Your budget stays on your phone.</p></div>
- <div class="nf-feats"><div class="nf-feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="#f5b731" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg></i><h3>Left to spend, every day</h3><p>What's safe today and what you'll keep by month end, with Why? to show the math.</p></div><div class="nf-feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="#3ef0b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9H3z"/><path d="m9 15 2 2 4-4"/></svg></i><h3>Bills and reminders</h3><p>Everything due in the next 7 days, a heads-up before payday, and a tick when it's paid.</p></div><div class="nf-feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="#ff8f7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><h3>Subscriptions and trials</h3><p>Monthly and yearly costs, unused ones flagged, trial alerts and how to cancel.</p></div><div class="nf-feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="#a99bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></i><h3>Ask the owl</h3><p>"How much will I save?" or "coffee 5". Answers and logging, worked out on your phone.</p></div><div class="nf-feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="#7cc8ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="3"/><path d="M2 10h20"/></svg></i><h3>Cards and loans</h3><p>Limits, payments and what paying a little extra saves you.</p></div><div class="nf-feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="#f5b731" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V9l6-5 6 5v11"/></svg></i><h3>Statement import</h3><p>Bring in a bank statement as CSV, PDF or a photo and see it sorted.</p></div><div class="nf-feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="#3ef0b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16l20-8M7 14l-2 6M17 10l3 6"/></svg></i><h3>Trips and events</h3><p>A budget for each trip, with your flights and a checklist before you go.</p></div><div class="nf-feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="#ff8f7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3"/><circle cx="17" cy="9" r="3"/><path d="M3 20c0-3 2-5 5-5s5 2 5 5M13 20c0-3 2-5 4-5s4 2 4 5"/></svg></i><h3>Splits</h3><p>Split a bill with friends and get the message written for you.</p></div><div class="nf-feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="#a99bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 7h6M9 11h6"/></svg></i><h3>Widget and app lock</h3><p>Your number on the home screen, and the app locked with your fingerprint.</p></div></div></section>
-
-<section class="nf-wide nf-priv" id="kws-private" style="--sky:var(--s5)"><div class="nf-pin">
- <div class="nf-pphone" aria-hidden="true"><div class="nf-plock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
-  <span class="nf-pd" style="--x:36%;--y:16%;--d:0s">Pay $4,200</span><span class="nf-pd" style="--x:64%;--y:31%;--d:.8s">Rent $1,450</span><span class="nf-pd" style="--x:36%;--y:69%;--d:1.6s">Netflix $19.99</span><span class="nf-pd" style="--x:64%;--y:84%;--d:2.4s">Coffee $5</span>
-  <i class="nf-pb" style="--a:-30deg;--d:0s"></i><i class="nf-pb" style="--a:40deg;--d:1.2s"></i><i class="nf-pb" style="--a:160deg;--d:2.1s"></i><i class="nf-pb" style="--a:220deg;--d:3s"></i></div>
- <div class="nf-ptext"><h2>Your budget stays on your phone.</h2><p class="nf-lead">No bank login needed. Nothing about your budget is sent to our servers. Sync is optional, and it's locked with your passphrase before it leaves your phone.</p></div>
-</div></section>
-<section class="nf-wide" id="kws-plus" style="--sky:var(--s6)"><div class="nf-head"><h2>Free for everyone. Plus when you want more.</h2><p class="nf-lead">Plus is coming soon. Join the early list and we'll email you the day it opens. Each paid plan will start with 7 days free.</p></div>
- <div class="nf-plans">
-  <div class="nf-plan"><h3>Free</h3><div class="nf-price">$0 <small>forever</small></div><ul><li>Your month-end number and what's safe to spend</li><li>Bills, subscriptions and free-trial reminders</li><li>Ask the owl, log a spend in seconds</li><li>Cards, loans, trips and splits</li><li>Statement import, trends and backups</li><li>Themes, home-screen widget, app lock</li></ul><button type="button" class="nf-b-main" data-kws-start>Start free</button></div>
-  <div class="nf-plan nf-hot kws-pro"><i class="nf-perch"></i><h3>Plus</h3><div class="nf-price">$9.99 <small>a month, or $79 a year</small></div><ul><li>Everything in Free</li><li>Your money on every device, kept in sync and locked with your passphrase</li><li>A business page with your logo and a Pay button</li><li>Invoices, costs and reports for a side business</li><li>Split emails sent for you</li><li>Today's prices in Cheaper</li></ul><button type="button" class="nf-b-play" data-kws-plusjoin>Join the early list</button></div>
-  <div class="nf-plan kws-ultra"><h3>Plus Ultra</h3><div class="nf-price">$19.99 <small>a month, or $159 a year</small></div><ul><li>Everything in Plus</li><li>Connect your US bank accounts, so spending comes in by itself</li><li>"Since last time": what changed since you last looked</li></ul><button type="button" class="nf-b-play" data-kws-plusjoin>Join the early list</button></div>
- </div>
- <div id="kws-plusx" class="nf-plusx"><div class="nf-px"><b>Your banks, live</b><span>Plus Ultra connects your US bank accounts, so spending comes in by itself.</span></div><div class="nf-px"><b>Run your business</b><span>A business page with your logo, invoices, costs and reports.</span></div><div class="nf-pxcta"><button type="button" class="nf-b-main" data-kws-plusjoin>Join the early list</button><span class="nf-fine">Free to join. We'll email you the day it opens.</span></div></div>
- <p class="nf-note">Plus Ultra is for the United States. Outside the US, Plus is priced for your country, and checkout shows the final amount with any local tax. <a href="https://mykeepwise.com/pricing.html">See all prices</a></p></section>
-
-<section class="nf-wide" id="kws-faq" style="--sky:var(--s7)"><div class="nf-head"><h2>Questions</h2></div><div class="nf-faq"><details><summary>Is it really free?</summary><p>Yes. Your month plan, bills, subscriptions, trips, splits and the owl are free forever, with no ads. Plus adds sync across devices and business tools, and Plus Ultra adds US bank connections.</p></details><details><summary>Do I have to connect my bank?</summary><p>No. Most people start by typing their pay and bills, which takes about a minute. Bank connections are optional, on Plus Ultra in the US.</p></details><details><summary>Where is my data?</summary><p>On your phone. Nothing about your budget is sent to our servers. If you turn on sync with Plus, it's locked with your passphrase before it leaves your device.</p></details><details><summary>How will the free trial work?</summary><p>When Plus opens, Plus and Plus Ultra will start with 7 days free. Cancel any time before the trial ends and you won't be charged.</p></details><details><summary>Does it work on iPhone?</summary><p>Yes. Open mykeepwise.com in Safari, tap Share, then Add to Home Screen. It works like an app. <button type="button" class="nf-plain" data-nf-ios-open>Show me how</button></p></details><details><summary>Is this financial advice?</summary><p>No. KeepWise gives estimates from the numbers you enter, to help you plan. It isn't financial advice.</p></details></div></section>
-
-<section class="nf-sc nf-flip" id="kws-android" style="--sky:var(--s8)"><div class="nf-copy"><h2>Fly through the month.</h2><p>Start free in your browser, or get the app on Android. Your budget never leaves your phone.</p>
- <div class="nf-cta"><button type="button" class="nf-b-main" data-kws-start>Start free</button><a class="nf-b-play" href="https://play.google.com/store/apps/details?id=com.mykeepwise.app"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34a853" d="M3.6 2.2 13.4 12l-9.8 9.8c-.4-.2-.6-.6-.6-1.1V3.3c0-.5.2-.9.6-1.1z"/><path fill="#fbbc04" d="m16.7 15.3-3.3-3.3 3.3-3.3 3.8 2.2c1 .6 1 1.6 0 2.2z"/><path fill="#ea4335" d="M16.7 15.3 13.4 12l-9.8 9.8c.4.2.9.2 1.4-.1z"/><path fill="#4285f4" d="M16.7 8.7 5 2.3c-.5-.3-1-.3-1.4-.1l9.8 9.8z"/></svg> Get it on Google Play</a></div></div>
- <div class="nf-art"><div class="nf-jar"><i class="nf-perch"></i><b class="nf-lid"></b><i class="nf-honey"></i><i class="nf-coin c1"></i><i class="nf-coin c2"></i><i class="nf-coin c3"></i><i class="nf-coin c4"></i><i class="nf-coin nf-drop"></i><i class="nf-shine"></i><span class="nf-label"><small>kept this month</small>$813.86</span></div><i class="nf-jshadow"></i></div></section>
-</main>
-<div class="nf-dock" aria-hidden="true"><span><b>Free</b> · No ads · Takes a minute</span><button type="button" class="nf-b-main" data-kws-start tabindex="-1">Start free</button></div>
-<div class="nf-sheet" data-nf-sheet hidden><button type="button" class="nf-sback" data-nf-close aria-label="Close"></button><div class="nf-sbox" role="dialog" aria-modal="true" aria-label="Add KeepWise to your iPhone"><button type="button" class="nf-sx" data-nf-close aria-label="Close">✕</button>
- <h3>Add KeepWise to your iPhone</h3><ol class="nf-isteps">
- <li><span class="nf-iv nf-iv1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></span><p>In Safari, tap <b>Share</b></p></li>
- <li><span class="nf-iv nf-iv2"><b>Add to Home Screen</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span><p>Scroll and tap <b>Add to Home Screen</b></p></li>
- <li><span class="nf-iv nf-iv3"><i></i><i></i><i></i><img src="icons/icon-192.png" alt="" width="44" height="44"><i></i></span><p>Open <b>KeepWise</b> from your Home Screen</p></li></ol>
- <button type="button" class="nf-b-main" data-nf-close>Got it</button></div></div>
-<footer><b>KeepWise</b><nav aria-label="Footer"><a href="https://mykeepwise.com/pricing.html">Pricing</a><a href="https://mykeepwise.com/terms.html">Terms</a><a href="https://mykeepwise.com/privacy.html">Privacy</a><a href="https://mykeepwise.com/refund.html">Refunds</a><a href="delete.html">Delete account</a><span>support@mykeepwise.com</span></nav>
- <p class="nf-legal">KeepWise LLC, a Virginia limited liability company. KeepWise gives estimates to help you plan. It is not financial advice.</p></footer></div>
-</template>
-<style>
-.kws{position:fixed;inset:0;z-index:2147483000;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
-#kws .nf-brand{display:flex;align-items:center;gap:9px;text-decoration:none}#kws .nf-brand img{border-radius:50%}
-#kws .kws-act{display:flex;gap:8px;align-items:center}
-#kws .nf-start,#kws .nf-signin{border:0;cursor:pointer;font-family:inherit}
-#kws .nf-signin{background:none;color:var(--text);font-weight:700;font-size:15px;padding:10px 6px}
-#kws button.nf-b-main,#kws button.nf-b-play{border:0;cursor:pointer;font-family:inherit}
-#kws .nf-plusx{max-width:1140px;margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;align-items:center}
-#kws .nf-px{padding:18px 20px;border-radius:20px;background:var(--soft);border:1.5px solid var(--line);display:grid;gap:4px}#kws .nf-px span{color:var(--dim);font-size:15px}
-#kws .nf-pxcta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}#kws .nf-pxcta .nf-fine{margin:0}
-@media (max-width:820px){#kws .nf-tbtn{margin-left:auto}#kws .kws-act{gap:4px}}
-@media (max-width:420px){#kws nav{padding-inline:4vw}#kws .nf-brand b{display:none}#kws .nf-signin{font-size:14px}#kws .nf-start{padding:9px 14px}}
-#kws.kws .nf-moon{background:radial-gradient(circle at 30% 34%,rgba(150,152,175,.38) 0 8%,transparent 8.6%),radial-gradient(circle at 63% 58%,rgba(150,155,178,.32) 0 12%,transparent 12.6%),radial-gradient(circle at 42% 76%,rgba(150,155,178,.28) 0 6%,transparent 6.6%),radial-gradient(circle at 74% 30%,rgba(150,155,178,.26) 0 5%,transparent 5.6%),radial-gradient(circle at 22% 58%,rgba(150,155,178,.22) 0 4%,transparent 4.6%),radial-gradient(circle at 38% 36%,#fefdf8,#e8e6de 55%,#c2c5d3);box-shadow:inset -18px -14px 40px rgba(90,95,130,.35),0 0 80px rgba(220,225,255,.35),0 0 220px rgba(170,180,255,.18)}
-#kws.kws[data-nf=light] .nf-moon{background:radial-gradient(circle at 40% 40%,#fffbe8,#ffd769 45%,#f5a623 85%);box-shadow:0 0 110px rgba(245,183,49,.55),0 0 240px rgba(245,183,49,.25)}
-#kws[data-nf=light] .nf-moon::before{content:"";position:absolute;inset:-26%;border-radius:50%;z-index:-1;background:repeating-conic-gradient(rgba(255,190,50,.6) 0 5deg,transparent 5deg 15deg);-webkit-mask:radial-gradient(circle,transparent 50%,#000 51%,#000 62%,transparent 72%);mask:radial-gradient(circle,transparent 50%,#000 51%,#000 62%,transparent 72%);animation:nf-spin 80s linear infinite}
-#kws[data-nf=light] .nf-moon::after{content:"";position:absolute;left:50%;top:-46px;width:230px;height:90px;transform:translateX(-50%);filter:drop-shadow(0 12px 18px rgba(60,90,140,.18));background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20240%20110%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%220%22%20y1%3D%2210%22%20x2%3D%220%22%20y2%3D%22106%22%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23fff%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23dde9f8%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%20fill%3D%22url%28%23g%29%22%3E%3Ccircle%20cx%3D%2258%22%20cy%3D%2274%22%20r%3D%2232%22/%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%2252%22%20r%3D%2242%22/%3E%3Ccircle%20cx%3D%22148%22%20cy%3D%2248%22%20r%3D%2238%22/%3E%3Ccircle%20cx%3D%22186%22%20cy%3D%2274%22%20r%3D%2230%22/%3E%3Crect%20x%3D%2258%22%20y%3D%2270%22%20width%3D%22128%22%20height%3D%2236%22%20rx%3D%224%22/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
-#kws[data-nf=light] .nf-moon .nf-perch{top:-38px;left:calc(50% + 4px)}
-@keyframes nf-spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){#kws .nf-moon::before{animation:none}}
-@media (max-width:760px){#kws[data-nf=light] .nf-moon::after{width:170px;height:68px;top:-34px}#kws[data-nf=light] .nf-moon .nf-perch{top:-30px}}
-@media (min-width:761px){#kws main>.nf-sc:first-child .nf-art{padding-top:190px}}
-#kws .nf-tour{padding-top:max(96px,9vh);min-height:100vh}#kws .nf-tour h2{font-size:clamp(34px,4.2vw,58px)}#kws .nf-tour .nf-head{margin:0 auto 26px;text-align:center}#kws .nf-tour .nf-lead{margin-inline:auto}#kws .nf-tabs{margin-inline:auto}
-#kws .nf-tabs{display:flex;gap:6px;padding:6px;border-radius:999px;background:var(--soft);border:1.5px solid var(--line);width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none;margin-bottom:34px}#kws .nf-tabs::-webkit-scrollbar{display:none}
-#kws .nf-tt{position:relative;flex:none;border:0;background:none;color:var(--dim);font:700 15px "Atkinson Hyperlegible",system-ui,sans-serif;padding:11px 18px;border-radius:999px;cursor:pointer;overflow:hidden;white-space:nowrap}
-#kws .nf-tt small{font-size:11px;padding:2px 7px;border-radius:99px;background:rgba(245,183,49,.22);color:var(--honey);margin-left:4px}
-#kws[data-nf=light] .nf-tt small{color:#9a6500}
-#kws .nf-tt[aria-selected=true]{background:var(--btn);color:var(--onbtn)}
-#kws .nf-tt[aria-selected=true]::after{content:"";position:absolute;left:14px;right:14px;bottom:5px;height:2px;border-radius:2px;background:var(--mint);transform-origin:left;transform:scaleX(var(--p,0))}
-#kws .nf-stage{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6vw;align-items:center;max-width:1000px;margin:0 auto}
-#kws .nf-tp h3{font-size:clamp(32px,4vw,54px);line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
-#kws .nf-tp h3 em{font-style:normal;color:var(--honey)}#kws[data-nf=light] .nf-tp h3 em{color:#b77900}
-#kws .nf-tp h3{animation:nf-up .55s cubic-bezier(.2,.8,.2,1) both}#kws .nf-tp .nf-b-main{margin-top:26px;animation:nf-up .55s .12s cubic-bezier(.2,.8,.2,1) both}
-@keyframes nf-up{from{opacity:0;transform:translateY(18px)}}
-#kws .nf-callout{position:absolute;z-index:2;left:-58%;top:30%;max-width:220px;padding:14px 18px;border-radius:18px 18px 18px 6px;background:linear-gradient(155deg,var(--glass1),var(--glass2));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1.5px solid var(--edge);box-shadow:var(--shadow);font:700 19px "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em;color:var(--text);opacity:0;white-space:nowrap}
-#kws .nf-callout.pop{animation:nf-pop .5s cubic-bezier(.3,1.5,.5,1) both}
-@keyframes nf-pop{0%{opacity:0;transform:translateY(10px) scale(.85)}100%{opacity:1;transform:none}}
-#kws .nf-dots{position:absolute;left:0;right:0;bottom:-30px;display:flex;justify-content:center;gap:8px}#kws .nf-dots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:all .35s}#kws .nf-dots i.on{background:var(--glow,var(--mint));width:22px;border-radius:8px}
-#kws .nf-phone{animation:nf-float 6s ease-in-out infinite}@keyframes nf-float{50%{transform:translateY(-8px)}}
-@media (prefers-reduced-motion:reduce){#kws .nf-phone,#kws .nf-tp h3,#kws .nf-tp .nf-b-main,#kws .nf-callout.pop{animation:none}#kws .nf-callout{opacity:1}}
-#kws .nf-steps{list-style:none;padding:0;margin:26px 0 28px;display:grid;gap:4px;max-width:380px}
-#kws .nf-steps li{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;color:var(--dim);cursor:pointer;transition:background .3s,color .3s}
-#kws .nf-steps li i{flex:none;width:10px;height:10px;border-radius:50%;border:2px solid var(--line);transition:all .3s}
-#kws .nf-steps li.on i{background:var(--mint);border-color:var(--mint)}
-#kws .nf-steps li.now{background:var(--soft);color:var(--text)}
-#kws .nf-steps li.now i{box-shadow:0 0 0 5px color-mix(in srgb,var(--mint) 25%,transparent)}
-#kws .nf-phone{position:relative;width:clamp(220px,calc((100vh - 330px) * .462),300px);aspect-ratio:390/844;border-radius:44px;padding:10px;background:linear-gradient(155deg,#2a2f55,#0b0f26);box-shadow:var(--shadow),0 0 0 1.5px var(--edge),0 0 90px color-mix(in srgb,var(--glow,#3ef0b0) 35%,transparent);transition:box-shadow .6s}
-#kws[data-nf=light] .nf-phone{background:linear-gradient(155deg,#1d2a24,#0c1411)}
-#kws .nf-phone video{display:block;width:100%;height:100%;border-radius:34px;object-fit:cover;background:#070b20}
-#kws .nf-play{position:absolute;inset:0;margin:auto;width:72px;height:72px;border-radius:50%;border:0;background:var(--mint);color:var(--onmint);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow)}#kws .nf-play svg{width:30px;height:30px}
-@media (min-width:1100px){#kws .nf-tg{display:grid;grid-template-columns:230px minmax(0,1fr) auto;gap:4vw;align-items:center;max-width:1240px;margin:0 auto}#kws .nf-tg .nf-stage{display:contents}
- #kws .nf-tg .nf-tabs{flex-direction:column;width:auto;border-radius:26px;margin:0;padding:8px}#kws .nf-tg .nf-tt{text-align:left;border-radius:14px;padding:8px 16px;font-size:14.5px}
- #kws .nf-tour{padding-top:84px;padding-bottom:40px;display:grid;align-items:center}#kws .nf-tg .nf-phone{width:clamp(240px,calc((100vh - 150px) * .462),340px)}#kws .nf-tour .nf-head{margin:0 0 18px;text-align:left}#kws .nf-tour .nf-head h2{font-size:40px;white-space:nowrap}#kws .nf-thead{position:relative;padding-top:112px}#kws .nf-tour .nf-lead{margin:8px 0 0;font-size:17px}#kws .nf-callout{left:-46%}}
-@media (max-width:1099px){#kws .nf-thead{position:relative;padding-top:120px}}
-@media (max-width:860px){#kws.kws .nf-tt{padding:10px 12px;font-size:14px}#kws.kws .nf-tt small{font-size:10px;padding:2px 5px;margin-left:3px}#kws .nf-phone{width:min(280px,72vw)}#kws .nf-stage{grid-template-columns:1fr;justify-items:center;gap:52px}#kws .nf-copy2{text-align:center}#kws .nf-tabs{width:auto}#kws .nf-callout{left:auto;right:-14px;top:auto;bottom:16%;font-size:16px;border-radius:18px 18px 6px 18px}}
-#kws .nf-sc .nf-glass>*:not(.nf-perch){opacity:0;transform:translateY(14px)}
-#kws .nf-sc .nf-glass.nf-in>*:not(.nf-perch){animation:nf-in .6s cubic-bezier(.2,.8,.2,1) both}
-@keyframes nf-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-#kws .nf-sc .nf-glass.nf-in>*:nth-child(2){animation-delay:.08s}#kws .nf-sc .nf-glass.nf-in>*:nth-child(3){animation-delay:.22s}#kws .nf-sc .nf-glass.nf-in>*:nth-child(4){animation-delay:.36s}#kws .nf-sc .nf-glass.nf-in>*:nth-child(5){animation-delay:.5s}#kws .nf-sc .nf-glass.nf-in>*:nth-child(6){animation-delay:.64s}#kws .nf-sc .nf-glass.nf-in>*:nth-child(7){animation-delay:.78s}
-#kws .nf-glass.nf-in .nf-ok{display:inline-block;animation:nf-tick .5s cubic-bezier(.3,1.6,.5,1) both}#kws .nf-glass.nf-in .nf-row:nth-of-type(2) .nf-ok{animation-delay:.7s}#kws .nf-glass.nf-in .nf-row:nth-of-type(3) .nf-ok{animation-delay:1.1s}
-@keyframes nf-tick{0%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:none}}
-#kws .nf-glass.nf-in .nf-pill{animation:nf-in .6s .5s both,nf-pulse 2.2s 1.2s ease-in-out infinite}@keyframes nf-pulse{50%{box-shadow:0 0 0 8px rgba(245,183,49,0)}0%{box-shadow:0 0 0 0 rgba(245,183,49,.45)}}
-
-#kws .nf-typing{display:inline-flex;gap:4px;padding:12px 14px;margin-top:8px;border-radius:18px 18px 18px 4px;background:var(--soft)}#kws .nf-typing i{width:6px;height:6px;border-radius:50%;background:var(--dim);animation:nf-dot 1s infinite}#kws .nf-typing i:nth-child(2){animation-delay:.15s}#kws .nf-typing i:nth-child(3){animation-delay:.3s}@keyframes nf-dot{50%{transform:translateY(-4px);opacity:.4}}
-@media (max-width:760px){#kws.kws .nf-feats{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -6vw;padding:6px 6vw 14px;scrollbar-width:none}#kws.kws .nf-feats::-webkit-scrollbar{display:none}
- #kws.kws .nf-feat{flex:0 0 80%;scroll-snap-align:center;min-height:220px;padding:26px 24px;justify-content:flex-end;gap:10px;box-shadow:var(--shadow)}
- #kws.kws .nf-feat:nth-child(5),#kws.kws .nf-feat:nth-child(7),#kws.kws .nf-feat:nth-child(8){display:none}
- #kws.kws .nf-feat i{width:58px;height:58px;border-radius:18px;margin-bottom:auto;background:linear-gradient(155deg,color-mix(in srgb,var(--mint) 30%,transparent),color-mix(in srgb,var(--honey) 18%,transparent))}#kws.kws .nf-feat i svg{width:28px;height:28px}
- #kws.kws .nf-feat h3{font-size:23px}#kws.kws .nf-feat p{font-size:16px}
- #kws.kws .nf-fdots{display:flex;justify-content:center;gap:8px;margin-top:6px}#kws.kws .nf-fdots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:all .3s}#kws.kws .nf-fdots i.on{width:22px;border-radius:8px;background:var(--mint)}}
-@media (max-width:760px){#kws.kws .nf-plans{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -6vw;padding:14px 6vw 14px;scrollbar-width:none;align-items:stretch}#kws.kws .nf-plans::-webkit-scrollbar{display:none}#kws.kws .nf-plan{flex:0 0 84%;scroll-snap-align:center}}
-#kws.kws .nf-fdots{display:none}@media (max-width:760px){#kws.kws .nf-fdots{display:flex}}
-@media (min-width:761px){#kws.kws .nf-feats{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1240px}}
-#kws .nf-dock{display:none}
-@media (max-width:760px){#kws .nf-dock{display:flex;position:fixed;z-index:19;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));align-items:center;justify-content:space-between;gap:10px;padding:10px 10px 10px 18px;border-radius:22px;background:color-mix(in srgb,var(--ground) 70%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1.5px solid var(--edge);box-shadow:var(--shadow);font-size:14px;color:var(--dim);transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
- #kws .nf-dock.on{transform:none}#kws .nf-dock b{color:var(--text)}#kws .nf-dock .nf-b-main{padding:12px 18px;font-size:15px;border-radius:14px}}
-@media (prefers-reduced-motion:reduce){#kws .nf-sc .nf-glass>*:not(.nf-perch){opacity:1;transform:none;animation:none!important}#kws .nf-glass .nf-ok,#kws .nf-glass .nf-pill{animation:none!important}}
-#kws .nf-head{transform-box:view-box;transform-origin:200px 250px;transition:transform .25s ease-out}#kws .nf-look{transition:transform .12s linear}#kws .nf-lids rect{transition:height .08s}
-#kws .nf-calcin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:6vw;align-items:center;max-width:1100px;margin:0 auto}
-#kws .nf-cbox{position:relative;padding:48px 26px 26px;border-radius:28px;background:linear-gradient(155deg,var(--glass1),var(--glass2));border:1.5px solid var(--edge);box-shadow:var(--shadow);backdrop-filter:blur(8px);display:grid;gap:16px}
-#kws .nf-sl{display:grid;gap:8px}#kws .nf-sl span{display:flex;justify-content:space-between;color:var(--dim);font-size:15px}#kws .nf-sl b{color:var(--text);font-variant-numeric:tabular-nums}
-#kws .nf-sl input{-webkit-appearance:none;appearance:none;width:100%;height:10px;padding:0!important;border:0!important;box-shadow:none!important;min-height:0!important;border-radius:10px;background:linear-gradient(90deg,var(--mint) calc(13px + var(--f,.5) * (100% - 26px)),var(--soft) 0)!important;outline:none;margin:8px 0}#kws .nf-sl input:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--mint) 40%,transparent)!important}
-#kws .nf-sl input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--mint);box-shadow:0 4px 12px rgba(0,0,0,.3);cursor:grab}
-#kws .nf-sl input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--mint);cursor:grab}
-#kws .nf-cout{display:grid;gap:2px;padding:16px 18px;border-radius:20px;background:var(--soft);transition:background .4s}#kws .nf-cout small{color:var(--dim)}#kws .nf-cout b{font:700 46px/1.05 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.03em;color:var(--mint);font-variant-numeric:tabular-nums}#kws .nf-cout b.neg{color:var(--rust,#ff8f7a)}#kws .nf-cout span{color:var(--dim)}#kws .nf-cout em{font-style:normal;font-weight:700;margin-top:6px}
-#kws .nf-cnote{color:var(--dim);font-size:13px;margin-top:-4px}#kws .nf-cbox .nf-b-main{justify-content:center}
-#kws .nf-xin{max-width:1000px;margin:0 auto}#kws .nf-xhead{position:relative;padding-top:150px}@media (max-width:760px){#kws .nf-xhead{padding-top:96px}}#kws .nf-xin .nf-head{text-align:center;margin:0 auto 26px}#kws .nf-xin .nf-lead{margin-inline:auto}
-#kws .nf-xchips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-#kws .nf-xchips button{border:1.5px solid var(--edge);background:linear-gradient(155deg,var(--glass1),var(--glass2));color:var(--text);font:700 15px "Atkinson Hyperlegible",system-ui,sans-serif;padding:11px 16px;border-radius:999px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;transition:transform .15s,background .25s}
-#kws .nf-xchips button small{color:var(--dim);font-weight:400}#kws .nf-xchips button.on{background:var(--mint);color:var(--onmint);border-color:transparent;transform:scale(1.04)}#kws .nf-xchips button.on small{color:inherit;opacity:.8}
-#kws .nf-xout{margin:28px auto 10px;max-width:560px;text-align:center;display:grid;gap:12px}#kws .nf-xout small{color:var(--dim)}#kws .nf-xout b{display:block;font:700 clamp(48px,8vw,80px)/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}#kws .nf-xout span{color:var(--dim)}
-#kws .nf-xbar{height:10px;border-radius:10px;background:var(--soft);overflow:hidden}#kws .nf-xbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--honey),var(--rust,#ff8f7a));transition:width .6s}
-#kws .nf-xout p{font-weight:700;color:var(--honey);min-height:1.4em}#kws[data-nf=light] .nf-xout p{color:#9a6500}#kws .nf-xin .nf-cnote{text-align:center}
-#kws .nf-pin{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7vw;align-items:center;max-width:1050px;margin:0 auto}
-#kws .nf-pphone{position:relative;width:240px;aspect-ratio:9/17;border-radius:40px;border:3px solid var(--edge);background:linear-gradient(160deg,var(--glass1),var(--glass2));box-shadow:var(--shadow),inset 0 0 60px rgba(62,240,176,.12)}
-#kws .nf-plock{position:absolute;left:50%;top:50%;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:24px;display:grid;place-items:center;background:var(--mint);color:var(--onmint);box-shadow:0 0 0 10px color-mix(in srgb,var(--mint) 20%,transparent),0 0 60px color-mix(in srgb,var(--mint) 55%,transparent);animation:nf-breath 3s ease-in-out infinite}#kws .nf-plock svg{width:36px;height:36px}
-@keyframes nf-breath{50%{box-shadow:0 0 0 18px color-mix(in srgb,var(--mint) 8%,transparent),0 0 80px color-mix(in srgb,var(--mint) 45%,transparent)}}
-#kws .nf-pd{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);padding:6px 10px;border-radius:10px;background:var(--soft);border:1px solid var(--line);font-size:13px;font-weight:700;white-space:nowrap;animation:nf-drift 4s var(--d) ease-in-out infinite}
-@keyframes nf-drift{50%{transform:translate(-50%,calc(-50% - 6px))}}
-#kws .nf-pb{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--honey);opacity:0;animation:nf-bounce 3.6s var(--d) ease-in-out infinite}
-@keyframes nf-bounce{0%{opacity:0;transform:rotate(var(--a)) translateX(48px)}15%{opacity:1}55%{transform:rotate(var(--a)) translateX(var(--r,104px))}60%{transform:rotate(var(--a)) translateX(calc(var(--r,104px) - 8px));opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateX(30px)}}
-#kws .nf-ios{display:inline-flex;gap:8px;align-items:center;border:1.5px solid var(--edge);background:var(--soft);color:var(--text);padding:13px 18px;border-radius:16px;font:700 15px "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer}#kws .nf-ios svg{width:18px;height:18px}
-#kws .nf-plain{border:0;background:none;color:var(--mint);font:inherit;font-weight:700;padding:0;cursor:pointer;text-decoration:underline}
-#kws .nf-sheet{position:fixed;inset:0;z-index:40;display:grid;place-items:end center}#kws .nf-sheet[hidden]{display:none}#kws .nf-sback{position:absolute;inset:0;border:0;background:rgba(4,6,20,.55);backdrop-filter:blur(4px)}
-#kws .nf-sbox{position:relative;width:min(440px,100%);margin:0 0 max(16px,env(safe-area-inset-bottom));padding:26px 24px 22px;border-radius:30px;background:var(--ground);border:1.5px solid var(--edge);box-shadow:var(--shadow);display:grid;gap:16px;animation:nf-in .45s cubic-bezier(.2,.8,.2,1) both}
-@media (min-width:761px){#kws .nf-sheet{place-items:center}}
-#kws .nf-sx{position:absolute;right:16px;top:16px;width:36px;height:36px;border-radius:50%;border:0;background:var(--soft);color:var(--text);cursor:pointer}
-#kws .nf-isteps{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:s}
-#kws .nf-isteps li{display:grid;grid-template-columns:86px 1fr;gap:14px;align-items:center;padding:12px;border-radius:18px;background:var(--soft);opacity:0;animation:nf-in .5s both}#kws .nf-isteps li:nth-child(2){animation-delay:.5s}#kws .nf-isteps li:nth-child(3){animation-delay:1s}
-#kws .nf-iv{height:64px;border-radius:14px;background:var(--glass1);display:grid;place-items:center;color:#2f7bf6;position:relative;overflow:hidden}#kws .nf-iv svg{width:28px;height:28px}
-#kws .nf-iv1 svg{animation:nf-tap 1.6s ease-in-out infinite}@keyframes nf-tap{40%{transform:scale(1.25)}}
-#kws .nf-iv2{grid-auto-flow:column;gap:4px;font-size:10px;color:var(--text);padding:0 6px}#kws .nf-iv2 b{font-size:10px}#kws .nf-iv2 svg{width:18px;height:18px}#kws .nf-iv2::after{content:"";position:absolute;inset:0;background:rgba(47,123,246,.25);animation:nf-hl 1.6s 1s ease-in-out infinite;opacity:0}@keyframes nf-hl{30%,60%{opacity:1}}
-#kws .nf-iv3{grid-template-columns:repeat(3,18px);gap:4px}#kws .nf-iv3 i{width:18px;height:18px;border-radius:5px;background:var(--line)}#kws .nf-iv3 img{width:18px;height:18px;border-radius:5px;animation:nf-pop 1.6s 1.4s cubic-bezier(.3,1.6,.5,1) infinite}
-#kws .nf-isteps p{font-size:16px}
-#kws .nf-shoot{position:absolute;z-index:-1;left:10%;top:14%;width:130px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff);opacity:0;transform:rotate(-18deg);animation:nf-star 9s 3s ease-in infinite}
-#kws[data-nf=light] .nf-shoot{display:none}@keyframes nf-star{0%{opacity:0;transform:rotate(-18deg) translateX(0)}2%{opacity:1}9%{opacity:0;transform:rotate(-18deg) translateX(520px)}100%{opacity:0}}
-#kws .nf-moon.nf-rise{animation:nf-rise 1.3s cubic-bezier(.2,.8,.2,1) both}@keyframes nf-rise{from{transform:translateY(90px) scale(.9);opacity:.2}}
-#kws .nf-owl:not(.nf-flying) .nf-owlsvg>*{pointer-events:visiblePainted;cursor:pointer}
-#kws .nf-owl.nf-wave .nf-wl{animation:nf-fl .22s ease-in-out 6 alternate}#kws .nf-owl.nf-wave .nf-wr{animation:nf-fr .22s ease-in-out 6 alternate}
-#kws .nf-owl .nf-owlsvg{transition:transform .3s}#kws .nf-owl.nf-hop .nf-owlsvg{animation:nf-hop .7s cubic-bezier(.3,1.6,.5,1)}@keyframes nf-hop{40%{transform:translateY(-22px)}}
-#kws .nf-owl.nf-worry .nf-lids rect{height:30px}#kws .nf-owl.nf-worry .nf-owlsvg{animation:nf-shake .5s}@keyframes nf-shake{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
-@media (max-width:860px){#kws .nf-calcin{grid-template-columns:1fr;gap:96px}#kws .nf-pin{grid-template-columns:1fr;gap:34px}#kws .nf-pb{--r:86px}#kws .nf-ctext{text-align:center}#kws .nf-ctext .nf-lead{margin-inline:auto}#kws .nf-pphone{width:200px;margin:0 auto}#kws .nf-ptext{text-align:center}#kws .nf-ptext .nf-lead{margin-inline:auto}#kws .nf-cout b{font-size:clamp(28px,8.4vw,40px);white-space:nowrap}}
-@media (prefers-reduced-motion:reduce){#kws .nf-shoot,#kws .nf-pb{display:none}#kws .nf-plock,#kws .nf-pd,#kws .nf-iv1 svg,#kws .nf-iv2::after,#kws .nf-iv3 img,#kws .nf-moon.nf-rise{animation:none}#kws .nf-isteps li{opacity:1;animation:none}}
-#kws .nf-owl:not(.nf-flying):not(.nf-wave) .nf-wl{transform:rotate(-7deg) scaleX(.86)}#kws .nf-owl:not(.nf-flying):not(.nf-wave) .nf-wr{transform:rotate(7deg) scaleX(.86)}#kws .nf-wl,#kws .nf-wr{transition:transform .3s}
-#kws.kws .nf-jar{width:220px;height:260px;border-radius:34px 34px 52px 52px;border:6px solid rgba(255,255,255,.75);background:rgba(255,255,255,.08);box-shadow:inset 0 0 40px rgba(255,255,255,.08),0 0 90px rgba(245,183,49,.35);overflow:visible;position:relative}
-#kws[data-nf=light] .nf-jar{border-color:#0f5e43;background:rgba(255,255,255,.55);box-shadow:0 20px 60px rgba(15,94,67,.18)}
-#kws .nf-lid{position:absolute;left:14px;right:14px;top:-18px;height:20px;border-radius:12px 12px 6px 6px;background:linear-gradient(#e9eef8,#b9c2d8);border:4px solid rgba(255,255,255,.75);border-bottom:0}
-#kws[data-nf=light] .nf-lid{background:linear-gradient(#1a8a62,#0f5e43);border-color:#0f5e43}
-#kws .nf-honey{position:absolute;left:0;right:0;bottom:0;height:58%;border-radius:0 0 44px 44px;background:linear-gradient(#f8c24a,#e39a12);overflow:hidden}
-#kws .nf-honey::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:rgba(255,255,255,.28);border-radius:50%}
-#kws .nf-coin{position:absolute;width:52px;height:20px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#ffe08a,#f2b53a 60%,#c98a12);box-shadow:inset 0 -3px 0 rgba(150,95,0,.35)}
-#kws .nf-coin.c1{left:30px;bottom:56%}#kws .nf-coin.c2{left:78px;bottom:57.5%}#kws .nf-coin.c3{left:124px;bottom:56.5%}#kws .nf-coin.c4{left:56px;bottom:61%}
-#kws .nf-drop{left:96px;top:14%;animation:nf-coin 3.2s cubic-bezier(.5,0,.8,.6) infinite}
-@keyframes nf-coin{0%{transform:translateY(-70px) rotate(-10deg);opacity:0}12%{opacity:1}55%{transform:translateY(46px) rotate(8deg);opacity:1}62%,100%{transform:translateY(52px);opacity:0}}
-#kws .nf-shine{position:absolute;left:18px;top:28px;width:10px;height:62%;border-radius:10px;background:linear-gradient(rgba(255,255,255,.75),rgba(255,255,255,.1))}
-#kws .nf-label{position:absolute;left:50%;bottom:22%;transform:translateX(-50%) rotate(-4deg);padding:8px 16px;border-radius:12px;background:#fff;border:3px solid #0f5e43;color:#10241c;font:700 24px/1.05 "Bricolage Grotesque",system-ui,sans-serif;text-align:center;white-space:nowrap;box-shadow:0 8px 18px rgba(0,0,0,.18)}
-#kws .nf-label small{display:block;font:400 12px "Atkinson Hyperlegible",system-ui,sans-serif;color:#4c5f57}
-#kws .nf-art:has(.nf-jshadow){flex-direction:column;align-items:center}#kws .nf-jshadow{display:block;width:240px;height:22px;margin:14px auto 0;flex:none;border-radius:50%;background:radial-gradient(rgba(0,0,0,.35),transparent 70%)}
-@media (max-width:760px){#kws.kws .nf-jar{width:170px;height:200px}#kws .nf-coin{width:40px;height:16px}#kws .nf-coin.c1{left:20px}#kws .nf-coin.c2{left:58px}#kws .nf-coin.c3{left:96px}#kws .nf-coin.c4{left:40px}#kws .nf-drop{left:70px}#kws .nf-label{font-size:19px}#kws .nf-jshadow{width:180px}}
-@media (prefers-reduced-motion:reduce){#kws .nf-drop{animation:none;opacity:0}}
-#kws .nf-faq summary{color:var(--text)}#kws summary,#kws h1,#kws h2,#kws h3{color:var(--text)}
-.bad{color:var(--rust)!important}
-#kws{--text:#eef1ff;--dim:#aeb5dc;--honey:#f5b731;--mint:#3ef0b0;--onmint:#06281c;--glass1:rgba(255,255,255,.16);--glass2:rgba(255,255,255,.05);--edge:rgba(225,220,255,.35);--shadow:0 30px 80px rgba(0,0,0,.45);--ground:#060a1c;--btn:#eef1ff;--onbtn:#070b20;--line:rgba(255,255,255,.13);--soft:rgba(255,255,255,.08);color-scheme:dark;
- --s0:radial-gradient(900px 600px at 75% 40%,#3a2a8a,#140f3d 55%,#070b20);--s1:linear-gradient(#070b20,#0d1a4a 50%,#0a1336);--s2:radial-gradient(900px 700px at 25% 50%,#0f4a4a,#082436 55%,#0a1336);--s3:radial-gradient(900px 700px at 75% 50%,#4a1f5a,#1a1240 55%,#082436);--s4:linear-gradient(#1a1240,#101c4f 60%,#122a5a);--s5:linear-gradient(#122a5a,#0b1840);--s6:linear-gradient(#0b1840,#0a1236);--s7:linear-gradient(#0a1236,#2a1f55);--s8:radial-gradient(900px 700px at 50% 75%,#e7a63a,#a2532e 30%,#3a2357 62%,#2a1f55);--moon:radial-gradient(circle at 35% 35%,#fff8e1,#f5d27a 45%,#d99a2b 80%);--stars:.8}
-#kws[data-nf=light]{--text:#10241c;--dim:#4c5f57;--onmint:#fff;--mint:#0f7a55;--glass1:rgba(255,255,255,.82);--glass2:rgba(255,255,255,.6);--edge:rgba(255,255,255,.95);--shadow:0 24px 60px rgba(30,60,90,.18);--ground:#eaf4ff;--btn:#10241c;--onbtn:#fff;--line:rgba(16,36,28,.12);--soft:rgba(16,36,28,.06);color-scheme:light;
- --s0:radial-gradient(900px 600px at 75% 40%,#fff1c9,#cfe6ff 55%,#bcdcff);--s1:linear-gradient(#bcdcff,#d8ecff);--s2:radial-gradient(900px 700px at 25% 50%,#cff3e4,#d8ecff 60%);--s3:radial-gradient(900px 700px at 75% 50%,#ffe0e6,#e9e4ff 60%);--s4:linear-gradient(#e9e4ff,#dceeff);--s5:linear-gradient(#dceeff,#f4f9ff);--s6:linear-gradient(#f4f9ff,#fff8ea);--s7:linear-gradient(#fff8ea,#ffeccc);--s8:radial-gradient(900px 700px at 50% 75%,#ffd36a,#ffe9b8 40%,#ffeccc);--moon:radial-gradient(circle at 40% 40%,#fffbe8,#ffd769 45%,#f5a623 85%);--stars:0}
-#kws *{box-sizing:border-box;margin:0;min-width:0}
-#kws{scroll-behavior:smooth;scroll-padding-top:80px}
-#kws{background:var(--ground);color:var(--text);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
-#kws a{color:inherit}
-#kws h1,#kws h2,#kws h3,#kws .nf-big,#kws nav b{font-family:"Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.03em}
-#kws nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:22px;padding:16px 5vw;backdrop-filter:blur(10px);background:color-mix(in srgb,var(--ground) 55%,transparent)}
-#kws nav b{font-size:22px;font-weight:700}
-#kws nav .nf-links{display:flex;gap:22px;margin-left:auto;font-size:15px}
-#kws nav .nf-links a{text-decoration:none;color:var(--dim)}
-#kws nav .nf-links a:hover{color:var(--text)}
-#kws .nf-tbtn{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--soft);color:var(--text);cursor:pointer;display:grid;place-items:center}
-#kws .nf-tbtn svg{width:18px;height:18px}
-#kws .nf-start{background:var(--mint);color:var(--onmint);padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}
-#kws .nf-sc{isolation:isolate;position:relative;min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4vw;padding:12vh 6vw;overflow:hidden}
-#kws .nf-sc.nf-flip .nf-copy{order:2}
-#kws .nf-sc::before{content:"";position:absolute;inset:0;background:var(--sky);z-index:-2}
-#kws .nf-sc::after{content:"";position:absolute;inset:0;z-index:-1;opacity:var(--stars);background-image:radial-gradient(1px 1px at 30px 40px,#fff9,transparent),radial-gradient(1.4px 1.4px at 140px 120px,#fffa,transparent),radial-gradient(1px 1px at 260px 60px,#fff7,transparent),radial-gradient(1px 1px at 330px 170px,#fff8,transparent);background-size:380px 220px}
-#kws .nf-n{color:var(--dim);font-size:15px;margin-bottom:14px}
-#kws .nf-n em{color:var(--honey);font-style:normal;font-weight:700}
-#kws[data-nf=light] .nf-n em{color:#b77900}
-#kws h1{font-weight:650;font-size:clamp(46px,7vw,100px);line-height:.95;text-wrap:balance}
-#kws h2{font-weight:650;font-size:clamp(36px,4.8vw,66px);line-height:1;text-wrap:balance}
-#kws h3{font-size:21px;font-weight:650;letter-spacing:-.015em}
-#kws .nf-copy p,#kws .nf-lead{margin-top:18px;font-size:19px;color:var(--dim);max-width:36ch;line-height:1.5}
-#kws .nf-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:28px}
-#kws .nf-b-main,#kws .nf-b-play{display:inline-flex;align-items:center;gap:10px;padding:15px 22px;border-radius:16px;font-weight:700;text-decoration:none;font-size:16px}
-#kws .nf-b-main{background:var(--mint);color:var(--onmint)}
-#kws .nf-b-play{background:var(--btn);color:var(--onbtn)}
-#kws .nf-b-play svg{width:20px;height:20px}
-#kws .nf-fine{width:100%;color:var(--dim);font-size:14px;margin-top:4px}
-#kws .nf-art{position:relative;display:flex;justify-content:center;align-items:center;min-height:360px}
-#kws .nf-glass{position:relative;width:min(350px,84vw);border-radius:28px;padding:22px;background:linear-gradient(155deg,var(--glass1),var(--glass2));border:1.5px solid var(--edge);box-shadow:var(--shadow);backdrop-filter:blur(8px)}
-#kws .nf-glass small{color:var(--dim);font-size:14px}
-#kws .nf-big{font-size:56px;font-weight:700;margin:4px 0}
-#kws .nf-row{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
-#kws .nf-row:last-child{border:0}
-#kws .nf-ok{color:var(--mint);font-weight:700}
-#kws .nf-pill{display:inline-block;margin-top:10px;padding:5px 11px;border-radius:999px;background:rgba(245,183,49,.2);color:#e3a21c;font-weight:700;font-size:13px}
-#kws .nf-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-#kws .nf-two span{text-align:center;padding:11px;border-radius:14px;font-weight:700;background:var(--soft)}
-#kws .nf-two span:first-child{background:var(--mint);color:var(--onmint)}
-#kws .nf-b1,#kws .nf-b2{padding:11px 14px;font-size:15px;max-width:86%;line-height:1.4}
-#kws .nf-b1{margin-left:auto;background:var(--mint);color:var(--onmint);border-radius:18px 18px 4px 18px}
-#kws .nf-b2{background:var(--soft);border-radius:18px 18px 18px 4px;margin-top:8px}
-#kws .nf-moon{position:relative;width:300px;height:300px;border-radius:50%;background:var(--moon);box-shadow:0 0 120px rgba(245,183,49,.5),0 0 260px rgba(245,183,49,.22)}
-#kws .nf-jar{position:relative;width:200px;height:240px;border-radius:30px 30px 46px 46px;border:5px solid rgba(255,255,255,.8);background:linear-gradient(transparent 38%,#f5b731 38%,#e09b13);box-shadow:0 0 90px rgba(245,183,49,.55)}
-#kws .nf-perch{position:absolute;left:50%;top:0;width:2px;height:2px}
-#kws .nf-wide{isolation:isolate;position:relative;padding:16vh 6vw 12vh;overflow:hidden}
-#kws .nf-wide::before{content:"";position:absolute;inset:0;background:var(--sky);z-index:-2}
-#kws .nf-wide .nf-head{position:relative;max-width:760px;margin-bottom:44px}
-#kws .nf-feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;max-width:1240px}
-#kws .nf-feat{padding:22px;border-radius:22px;background:linear-gradient(155deg,var(--glass1),var(--glass2));border:1.5px solid var(--edge);display:flex;flex-direction:column;gap:8px}
-#kws .nf-feat i{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--soft)}
-#kws .nf-feat i svg{width:22px;height:22px}
-#kws .nf-feat p{color:var(--dim);font-size:16px}
-#kws .nf-plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;max-width:1140px;align-items:stretch}
-#kws .nf-plan{position:relative;padding:26px;border-radius:26px;background:linear-gradient(155deg,var(--glass1),var(--glass2));border:1.5px solid var(--edge);display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
-#kws .nf-plan.nf-hot{border-color:var(--honey);box-shadow:var(--shadow),0 0 50px rgba(245,183,49,.25)}
-#kws .nf-price{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1}
-#kws .nf-price small{font:400 16px "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--dim);letter-spacing:0}
-#kws .nf-plan ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:9px;flex:1}
-#kws .nf-plan li{padding-left:28px;position:relative;font-size:16px}
-#kws .nf-plan li::before{content:"✓";position:absolute;left:0;top:0;color:var(--mint);font-weight:700}
-#kws .nf-plan .nf-b-main,#kws .nf-plan .nf-b-play{justify-content:center}
-#kws .nf-note{max-width:1140px;margin-top:22px;color:var(--dim);font-size:15px}
-#kws .nf-faq{max-width:820px;display:flex;flex-direction:column;gap:10px}
-#kws .nf-faq details{border-radius:18px;background:linear-gradient(155deg,var(--glass1),var(--glass2));border:1.5px solid var(--edge);padding:4px 20px}
-#kws .nf-faq summary{cursor:pointer;list-style:none;font-weight:700;font-size:18px;padding:16px 0;display:flex;justify-content:space-between;gap:14px}
-#kws .nf-faq summary::-webkit-details-marker{display:none}
-#kws .nf-faq summary::after{content:"+";font-size:24px;line-height:1;color:var(--honey)}
-#kws .nf-faq details[open] summary::after{content:"–"}
-#kws .nf-faq details p{color:var(--dim);padding:0 0 18px}
-#kws footer{padding:40px 6vw 50px;display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center;color:var(--dim);font-size:15px;background:var(--ground);border-top:1px solid var(--line)}
-#kws footer b{font-family:"Bricolage Grotesque",system-ui,sans-serif;color:var(--text);font-size:19px}
-#kws footer nav{position:static;padding:0;background:none;backdrop-filter:none;display:flex;gap:20px;flex-wrap:wrap}
-#kws footer a{text-decoration:none}
-#kws footer a:hover{text-decoration:underline}
-#kws footer .nf-legal{width:100%;font-size:13px}
-#kws .nf-owl{position:fixed;left:0;top:0;z-index:15;width:170px;height:178px;margin:-178px 0 0 -85px;pointer-events:none;will-change:transform;filter:drop-shadow(0 16px 24px rgba(0,0,0,.35))}
-#kws .nf-owlsvg{width:100%;height:100%;overflow:visible}
-#kws .nf-wl{transform-origin:120px 200px}
-#kws .nf-wr{transform-origin:280px 200px}
-#kws .nf-flying .nf-wl{animation:nf-fl .32s ease-in-out infinite alternate}
-#kws .nf-flying .nf-wr{animation:nf-fr .32s ease-in-out infinite alternate}
-@keyframes nf-fl{from{transform:rotate(15deg)}to{transform:rotate(-75deg) scaleY(1.1)}}
-@keyframes nf-fr{from{transform:rotate(-15deg)}to{transform:rotate(75deg) scaleY(1.1)}}
-#kws :focus-visible{outline:3px solid var(--honey);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){#kws .nf-flying .nf-wl,#kws .nf-flying .nf-wr{animation:none}
-#kws{scroll-behavior:auto}
-}
-@media (max-width:820px){#kws nav .nf-links{display:none}
-#kws nav{gap:10px}
-#kws .nf-tbtn{margin-left:auto}
-}
-@media (max-width:760px){#kws .nf-sc{grid-template-columns:1fr;padding:96px 7vw 10vh;gap:24px;align-content:center}
-#kws .nf-sc.nf-flip .nf-copy{order:0}
-#kws .nf-art{order:-1;min-height:280px}
-#kws main>.nf-sc:first-child{padding-top:76px}
-#kws main>.nf-sc:first-child .nf-art{padding-top:120px;min-height:330px}
-#kws .nf-moon{width:190px;height:190px}
-#kws .nf-jar{width:150px;height:180px}
-#kws .nf-big{font-size:44px}
-#kws .nf-owl{width:104px;height:110px;margin:-110px 0 0 -52px}
-#kws .nf-wide{padding:110px 6vw 10vh}
-
-}
-
-</style>
 
 <script>
 // Offline support for the installed web app (skipped inside the Capacitor app, which ships its files).
