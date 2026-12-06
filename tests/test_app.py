@@ -845,7 +845,7 @@ async def subscription_check_in(ctx):
     s = [x for x in (await state(pg))["subs"] if x["name"] == name][0]
     assert s["low"] is True and s["reviewedAt"]
     await tab(pg, "subs")
-    assert "You said you barely use it" in await pg.locator(f"[data-sub={s['id']}]").inner_text()
+    assert "You said you barely use it" in await pg.locator(f"[data-sub=\"{s['id']}\"]").inner_text()
     await tab(pg, "month")
     name2 = re.search(r"use (.+)\?", await pg.locator("[data-out=needs] .review").inner_text()).group(1)
     assert name2 != name, "a reviewed subscription is not asked again"
@@ -3333,7 +3333,7 @@ async def reminders_before_payday(ctx):
     await pg.evaluate(f"window.__n.listener({{actionId: 'none', notification: {{extra: {{subId: '{first}'}}}}}})"); await pg.wait_for_timeout(150)
     st = await state(pg)
     assert [x for x in st["subs"] if x["id"] == first][0]["keep"] == "drop" and st["tab"] == "subs" and st["remind"]["seen"] == "2026-10-25"
-    assert f"How to cancel {name}" in await text(pg, f"[data-sub={first}]") or "cancel" in (await text(pg, f"[data-sub={first}]")).lower()
+    assert f"How to cancel {name}" in await text(pg, f"[data-sub='{first}']") or "cancel" in (await text(pg, f"[data-sub='{first}']")).lower()
     assert "Done for this month" in await text(pg, "[data-remind]")
     await pg.clock.run_for(2000)
     p = await pg.evaluate(pending)
@@ -5784,7 +5784,7 @@ async def a_free_trial_is_free_until_it_ends_and_asks_before(ctx):
     assert abs(after - before) < 0.01, ("free this month", before, after)
     assert abs(await pg.evaluate("window.__kw.subCostIn(window.__kw.S.subs.find(s => s.name === 'Peacock'), '2026-12')") - 9.99) < 0.01, "charged the month it ends"
     card = pg.locator("[data-trial]"); assert await card.count() == 1 and "5 days left" in await card.inner_text()
-    assert "Free trial" in await pg.locator(f"[data-sub={x['id']}]").inner_text()
+    assert "Free trial" in await pg.locator(f"[data-sub=\"{x['id']}\"]").inner_text()
     assert await pg.evaluate("(window.__kw.S.remind = {on: true}, window.__kw.trialPlan().length)") == 2, "2 days before and on the day"
     assert await pg.evaluate("window.__kw.renewPlan().every(r => r.sub.name !== 'Peacock')"), "no second 'still using?' question"
     await card.locator("[data-trial-drop]").click(); await pg.wait_for_timeout(250)
